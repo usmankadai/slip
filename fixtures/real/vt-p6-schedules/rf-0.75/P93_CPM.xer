@@ -1,0 +1,792 @@
+ERMHDR	16.1	2019-03-04	Project	admin	admin	dbxDatabaseNoName	Project Management	USD
+%T	CURRTYPE
+%F	curr_id	decimal_digit_cnt	curr_symbol	decimal_symbol	digit_group_symbol	pos_curr_fmt_type	neg_curr_fmt_type	curr_type	curr_short_name	group_digit_cnt	base_exch_rate
+%R	1	2	$	.	,	#1.1	(#1.1)	US Dollar	USD	3	1
+%R	13	2	£	.	,	#1.1	(#1.1)	Pound Sterling	GBP	3	0.618603
+%R	14	2	¥	.	,	#1.1	(#1.1)	Japanese Yen	JPY	3	91.2708
+%R	15	2	€	.	,	#1.1	(#1.1)	Euro	EUR	3	0.689711
+%R	16	2	¥	.	,	#1.1	(#1.1)	Chinese Yuan Renminbi	CNY	3	6.82502
+%R	17	2	$	.	,	#1.1	(#1.1)	Canadian Dollar	CAD	3	1.03757
+%R	18	2	RUB	.	,	#1.1	(#1.1)	Russian Ruble	RUB	3	0.033948
+%R	19	2	$	.	,	#1.1	(#1.1)	Argentine Peso	ARS	3	3.79109
+%R	20	2	$b	.	,	#1.1	(#1.1)	Bolivian Boliviano	BOB	3	7.5708
+%R	21	2	R$	.	,	#1.1	(#1.1)	Brazilian Real	BRL	3	1.7665
+%R	22	2	$	.	,	#1.1	(#1.1)	Chilean Peso	CLP	3	507.58
+%R	23	2	$	.	,	#1.1	(#1.1)	Columbian Peso	COP	3	1957.74
+%R	24	2	$	.	,	#1.1	(#1.1)	Guyanese Dollar	GYD	3	202.95
+%R	25	2	Gs	.	,	#1.1	(#1.1)	Paraguayan Guarani	PYG	3	4640
+%R	26	2	S/.	.	,	#1.1	(#1.1)	Peruvian Nuevo Sol	PEN	3	2.7244
+%R	27	2	$	.	,	#1.1	(#1.1)	Surinamese Dollar	SRD	3	2.8
+%R	28	2	Bs	.	,	#1.1	(#1.1)	Venezuelan Bolivar Fuerto	VEF	3	2.1446
+%R	29	2	$U	.	,	#1.1	(#1.1)	Uruguayan Peso	UYU	3	21.247
+%T	OBS
+%F	obs_id	parent_obs_id	guid	seq_num	obs_name	obs_descr
+%R	540			0	Enterprise	?<html>  <head>      </head>  <body bgcolor=""#ffffff"">    Enterprise  </body></html>
+%R	636	540	/vImPk4L1hGwBAAGKXDliR	0	E&C	?<html>  <head>      </head>  <body>    Engineering and Construction  </body></html>
+%T	PROJECT
+%F	proj_id	fy_start_month_num	rsrc_self_add_flag	allow_complete_flag	rsrc_multi_assign_flag	checkout_flag	project_flag	step_complete_flag	cost_qty_recalc_flag	batch_sum_flag	name_sep_char	def_complete_pct_type	proj_short_name	acct_id	orig_proj_id	source_proj_id	base_type_id	clndr_id	sum_base_proj_id	task_code_base	task_code_step	priority_num	wbs_max_sum_level	strgy_priority_num	last_checksum	critical_drtn_hr_cnt	def_cost_per_qty	last_recalc_date	plan_start_date	plan_end_date	scd_end_date	add_date	last_tasksum_date	fcst_start_date	def_duration_type	task_code_prefix	guid	def_qty_type	add_by_name	web_local_root_path	proj_url	def_rate_type	add_act_remain_flag	act_this_per_link_flag	def_task_type	act_pct_link_flag	critical_path_type	task_code_prefix_flag	def_rollup_dates_flag	use_project_baseline_flag	rem_target_link_flag	reset_planned_flag	allow_neg_act_flag	sum_assign_level	last_fin_dates_id	last_baseline_update_date	cr_external_key	apply_actuals_date	location_id	loaded_scope_level	export_flag	new_fin_dates_id	baselines_to_export	baseline_names_to_export	next_data_date	close_period_flag	sum_refresh_date	trsrcsum_loaded
+%R	10619	1	Y	Y	Y	N	Y	N	N	Y	.	CP_Drtn	P93					178		0	1	10	2	500		0	0.0000	2018-12-20 00:00	2018-12-17 00:00		2020-01-10 08:00	2019-03-04 16:26			DT_FixedDUR2	A	ho1cz9ZsTvOebY6fqSif/w	QT_Hour	admin			COST_PER_QTY	N	Y	TT_Task	Y	CT_TotFloat	Y	Y	Y	Y	N	N	SL_Taskrsrc						7	Y							
+%T	CALENDAR
+%F	clndr_id	default_flag	clndr_name	proj_id	base_clndr_id	last_chng_date	clndr_type	day_hr_cnt	week_hr_cnt	month_hr_cnt	year_hr_cnt	rsrc_private	clndr_data
+%R	178	Y	Corporate - Standard Full Time			2000-05-23 16:14	CA_Base	8	40	172	2000	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|16:00|s|08:00)())))(0||3()((0||0(f|16:00|s|08:00)())))(0||4()((0||0(f|16:00|s|08:00)())))(0||5()((0||0(f|16:00|s|08:00)())))(0||6()((0||0(f|16:00|s|08:00)())))(0||7()())))(0||Exceptions()((0||0(d|41519)())(0||1(d|41155)())(0||2(d|40364)())(0||3(d|40910)())(0||4(d|41633)())(0||5(d|41094)())(0||6(d|40427)())(0||7(d|40536)())(0||8(d|41235)())(0||9(d|40179)())(0||10(d|40903)())(0||11(d|40543)())(0||12(d|40791)())(0||13(d|41421)())(0||14(d|40728)())(0||15(d|41275)())(0||16(d|41606)())(0||17(d|40329)())(0||18(d|41459)())(0||19(d|40871)())(0||20(d|40507)())(0||21(d|41057)())(0||22(d|40693)())(0||23(d|41268)())))))
+%R	5829	N	Trades -  5 Day Workweek			2000-04-26 14:11	CA_Base	8	40	172	2000	N	(0||CalendarData()((0||DaysOfWeek()((0||1()())(0||2()((0||0(f|12:00|s|08:00)())(0||1(f|17:00|s|13:00)())))(0||3()((0||0(f|12:00|s|08:00)())(0||1(f|17:00|s|13:00)())))(0||4()((0||0(f|12:00|s|08:00)())(0||1(f|17:00|s|13:00)())))(0||5()((0||0(f|12:00|s|08:00)())(0||1(f|17:00|s|13:00)())))(0||6()((0||0(f|12:00|s|08:00)())(0||1(f|17:00|s|13:00)())))(0||7()())))(0||Exceptions()((0||0(d|41275)())(0||1(d|41606)())(0||2(d|40329)())(0||3(d|41519)())(0||4(d|40910)())(0||5(d|41155)())(0||6(d|41633)())(0||7(d|40364)())(0||8(d|41094)())(0||9(d|41459)())(0||10(d|40427)())(0||11(d|40536)())(0||12(d|41235)())(0||13(d|40871)())(0||14(d|40179)())(0||15(d|40903)())(0||16(d|40507)())(0||17(d|41057)())(0||18(d|40693)())(0||19(d|40543)())(0||20(d|41268)())(0||21(d|40791)())(0||22(d|41421)())(0||23(d|40728)())))))
+%T	SCHEDOPTIONS
+%F	schedoptions_id	proj_id	sched_outer_depend_type	sched_open_critical_flag	sched_lag_early_start_flag	sched_retained_logic	sched_setplantoforecast	sched_float_type	sched_calendar_on_relationship_lag	sched_use_expect_end_flag	sched_progress_override	level_float_thrs_cnt	level_outer_assign_flag	level_outer_assign_priority	level_over_alloc_pct	level_within_float_flag	level_keep_sched_date_flag	level_all_rsrc_flag	sched_use_project_end_date_for_float	enable_multiple_longest_path_calc	limit_multiple_longest_path_calc	max_multiple_longest_path	use_total_float_multiple_longest_paths	key_activity_for_multiple_longest_paths	LevelPriorityList
+%R	1	10619	SD_Both	N	Y	Y	N	FT_FF	rcal_Predecessor	Y	N	0	N	5	25	N	Y	Y	Y	N	Y	10	Y		ACTVCODE_PN_9241|seq_num*,ASCtask_code,ASC
+%T	PROJWBS
+%F	wbs_id	proj_id	obs_id	seq_num	est_wt	proj_node_flag	sum_data_flag	status_code	wbs_short_name	wbs_name	phase_id	parent_wbs_id	ev_user_pct	ev_etc_user_value	orig_cost	indep_remain_total_cost	ann_dscnt_rate_pct	dscnt_period_type	indep_remain_work_qty	anticip_start_date	anticip_end_date	ev_compute_type	ev_etc_compute_type	guid	tmpl_guid	plan_open_state
+%R	32122	10619	636	400	1	Y	N	WS_Open	P93	P93: RCS		3063	6	0.88	0.0000	0.0000						EC_Cmp_pct	EE_PF_cpi	YeZFIZIzQ8KWvsTlu2QykQ		
+%T	RSRC
+%F	rsrc_id	parent_rsrc_id	clndr_id	role_id	shift_id	user_id	pobs_id	guid	rsrc_seq_num	email_addr	employee_code	office_phone	other_phone	rsrc_name	rsrc_short_name	rsrc_title_name	def_qty_per_hr	cost_qty_type	ot_factor	active_flag	auto_compute_act_flag	def_cost_qty_link_flag	ot_flag	curr_id	unit_id	rsrc_type	location_id	rsrc_notes	load_tasks_flag	level_flag	last_checksum
+%R	6571		5829					JVyoBhYevkmiVZ63C0O7Mw	1					E&C Resources	E&C Resources		1	QT_Hour		Y	N	Y	N	1		RT_Labor		ï»¿		N	
+%R	7004	6571	5829					w+BHJ3FTrkKlJrhDQ2kTJQ	204					Resources No. 1	R1		1	QT_Hour		Y	N	Y	N	1		RT_Labor		?		N	
+%R	7006	6571	5829					b6MskyQ7zU6K/JYIFegmHA	708					Resources No. 2	R2		1	QT_Hour		Y	Y	Y	N	1		RT_Labor		?		N	
+%R	13006	7004	5829					S4gbsF12d0SC5nMnggqUUg	0					R1	P93_R1		1	QT_Hour		Y	Y	Y	N	1		RT_Labor		?		N	
+%R	13007	7006	5829					l4bgvAI6wUKvXrPQ9GX8eg	0					R2	P93_R2		1	QT_Hour		Y	Y	Y	N	1		RT_Labor		?		N	
+%T	ACTVTYPE
+%F	actv_code_type_id	actv_short_len	seq_num	actv_code_type	proj_id	wbs_id	actv_code_type_scope
+%R	6400	7	0	PF3	10619		AS_Project
+%R	6401	7	100	Successors	10619		AS_Project
+%R	6402	7	1	PF3.1	10619		AS_Project
+%R	6403	7	2	Pn	10619		AS_Project
+%T	RSRCRATE
+%F	rsrc_rate_id	rsrc_id	max_qty_per_hr	cost_per_qty	start_date	shift_period_id	cost_per_qty2	cost_per_qty3	cost_per_qty4	cost_per_qty5
+%R	6949	6571	1	0.0000	2010-01-01 00:00		0.0000	0.0000	0.0000	0.0000
+%R	10881	13006	1.5	0.0000	2018-01-01 00:00					
+%R	10882	13007	1.375	0.0000	2018-01-01 00:00					
+%T	TASK
+%F	task_id	proj_id	wbs_id	clndr_id	phys_complete_pct	rev_fdbk_flag	est_wt	lock_plan_flag	auto_compute_act_flag	complete_pct_type	task_type	duration_type	status_code	task_code	task_name	rsrc_id	total_float_hr_cnt	free_float_hr_cnt	remain_drtn_hr_cnt	act_work_qty	remain_work_qty	target_work_qty	target_drtn_hr_cnt	target_equip_qty	act_equip_qty	remain_equip_qty	cstr_date	act_start_date	act_end_date	late_start_date	late_end_date	expect_end_date	early_start_date	early_end_date	restart_date	reend_date	target_start_date	target_end_date	rem_late_start_date	rem_late_end_date	cstr_type	priority_type	suspend_date	resume_date	float_path	float_path_order	guid	tmpl_guid	cstr_date2	cstr_type2	driving_path_flag	act_this_per_work_qty	act_this_per_equip_qty	external_early_start_date	external_late_end_date	create_date	update_date	create_user	update_user	location_id
+%R	112812	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A01	New Activity		0	0	0	0	0	0	0	0	0	0				2018-12-19 16:00	2018-12-19 16:00		2018-12-20 08:00	2018-12-20 08:00	2018-12-20 08:00	2018-12-20 08:00	2018-12-20 08:00	2018-12-20 08:00	2018-12-19 16:00	2018-12-19 16:00		PT_Normal					fqZ1viVdTlmOzf3sNK/qeA				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112813	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A02	New Activity	13006	0	0	16	0	14	14	16	0	0	0				2018-12-20 08:00	2018-12-21 16:00		2018-12-20 08:00	2018-12-21 16:00	2018-12-20 08:00	2018-12-21 16:00	2018-12-20 08:00	2018-12-21 16:00	2018-12-20 08:00	2018-12-21 16:00		PT_Normal					4K3I9+2wT6SqEhaP83xdFQ				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112814	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A03	New Activity	13006	0	0	16	0	14	14	16	0	0	0				2018-12-24 08:00	2018-12-25 16:00		2018-12-24 08:00	2018-12-25 16:00	2018-12-24 08:00	2018-12-25 16:00	2018-12-24 08:00	2018-12-25 16:00	2018-12-24 08:00	2018-12-25 16:00		PT_Normal					bNZKv4jcSqm+Q6P6LUPUWA				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112815	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A04	New Activity	13006	8	8	8	0	11	11	8	0	0	0				2018-12-25 08:00	2018-12-25 16:00		2018-12-24 08:00	2018-12-24 16:00	2018-12-24 08:00	2018-12-24 16:00	2018-12-24 08:00	2018-12-24 16:00	2018-12-25 08:00	2018-12-25 16:00		PT_Normal					Zk+sNUsPQR2+BzglX0vwWA				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112816	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A05	New Activity	13006	0	0	64	0	64	64	64	0	0	0				2018-12-26 08:00	2019-01-04 16:00		2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00		PT_Normal					Jr5S8AEFR/yokIWioi5sPg				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112817	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A06	New Activity	13006	48	0	64	0	40	40	64	0	0	0				2019-01-03 08:00	2019-01-14 16:00		2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	2019-01-03 08:00	2019-01-14 16:00		PT_Normal					PiXTaieUTe276mD4nrOptg				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112818	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A07	New Activity	13006	0	0	48	0	18	18	48	0	0	0				2019-01-07 08:00	2019-01-14 16:00		2019-01-07 08:00	2019-01-14 16:00	2019-01-07 08:00	2019-01-14 16:00	2019-01-07 08:00	2019-01-14 16:00	2019-01-07 08:00	2019-01-14 16:00		PT_Normal					NY14296CT7yeJwvJMTUqTg				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112819	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A08	New Activity	13006	0	0	24	0	60	60	24	0	0	0				2019-01-15 08:00	2019-01-17 16:00		2019-01-15 08:00	2019-01-17 16:00	2019-01-15 08:00	2019-01-17 16:00	2019-01-15 08:00	2019-01-17 16:00	2019-01-15 08:00	2019-01-17 16:00		PT_Normal					12SvNtjZQKWRPBzph1QXzw				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112820	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A09	New Activity	13006	56	56	16	0	26	26	16	0	0	0				2019-01-16 08:00	2019-01-17 16:00		2019-01-07 08:00	2019-01-08 16:00	2019-01-07 08:00	2019-01-08 16:00	2019-01-07 08:00	2019-01-08 16:00	2019-01-16 08:00	2019-01-17 16:00		PT_Normal					JOvOghmAQt63VUoskaYhvA				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112821	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A10	New Activity	13006	0	0	80	0	90	90	80	0	0	0				2019-01-18 08:00	2019-01-31 16:00		2019-01-18 08:00	2019-01-31 16:00	2019-01-18 08:00	2019-01-31 16:00	2019-01-18 08:00	2019-01-31 16:00	2019-01-18 08:00	2019-01-31 16:00		PT_Normal					mm+EDycMRD+ULhNJmyYMdw				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112822	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A11	New Activity	13006	0	0	72	0	63	63	72	0	0	0				2019-02-01 08:00	2019-02-13 16:00		2019-02-01 08:00	2019-02-13 16:00	2019-02-01 08:00	2019-02-13 16:00	2019-02-01 08:00	2019-02-13 16:00	2019-02-01 08:00	2019-02-13 16:00		PT_Normal					su95ot+GSDurOeXOskSJkg				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112823	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A12	New Activity	13006	136	136	16	0	18	18	16	0	0	0				2019-02-12 08:00	2019-02-13 16:00		2019-01-18 08:00	2019-01-21 16:00	2019-01-18 08:00	2019-01-21 16:00	2019-01-18 08:00	2019-01-21 16:00	2019-02-12 08:00	2019-02-13 16:00		PT_Normal					rqnvBFQgSUeMpzgrbFgx0w				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112824	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A13	New Activity	13006	0	0	64	0	80	80	64	0	0	0				2019-02-14 08:00	2019-02-25 16:00		2019-02-14 08:00	2019-02-25 16:00	2019-02-14 08:00	2019-02-25 16:00	2019-02-14 08:00	2019-02-25 16:00	2019-02-14 08:00	2019-02-25 16:00		PT_Normal					JAXgMjsYQJeqk6ivf5m/Eg				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112825	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A14	New Activity	13007	40	0	16	0	6	6	16	0	0	0				2019-03-05 08:00	2019-03-06 16:00		2019-02-26 08:00	2019-02-27 16:00	2019-02-26 08:00	2019-02-27 16:00	2019-02-26 08:00	2019-02-27 16:00	2019-03-05 08:00	2019-03-06 16:00		PT_Normal					kbfieXMOS1mv3rwKA4N4AQ				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112826	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A16	New Activity	13006	0	0	72	0	99	99	72	0	0	0				2019-02-26 08:00	2019-03-08 16:00		2019-02-26 08:00	2019-03-08 16:00	2019-02-26 08:00	2019-03-08 16:00	2019-02-26 08:00	2019-03-08 16:00	2019-02-26 08:00	2019-03-08 16:00		PT_Normal					T7vur/ouTSalXGHrJGi9vg				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112827	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A17	New Activity	13007	0	0	64	0	72	72	64	0	0	0				2019-03-11 08:00	2019-03-20 16:00		2019-03-11 08:00	2019-03-20 16:00	2019-03-11 08:00	2019-03-20 16:00	2019-03-11 08:00	2019-03-20 16:00	2019-03-11 08:00	2019-03-20 16:00		PT_Normal					HRzhZqgBSR6Ci3tApMDIIw				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112828	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A19	New Activity		0	0	72	0	21	21	72	0	0	0				2019-03-29 08:00	2019-04-10 16:00		2019-03-29 08:00	2019-04-10 16:00	2019-03-29 08:00	2019-04-10 16:00	2019-03-29 08:00	2019-04-10 16:00	2019-03-29 08:00	2019-04-10 16:00		PT_Normal					wwgEJyvAR12pdCYJDZL82w				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112829	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A20	New Activity	13006	48	48	72	0	153	153	72	0	0	0				2019-03-29 08:00	2019-04-10 16:00		2019-03-21 08:00	2019-04-02 16:00	2019-03-21 08:00	2019-04-02 16:00	2019-03-21 08:00	2019-04-02 16:00	2019-03-29 08:00	2019-04-10 16:00		PT_Normal					m89r/vlpTqW4R6hBe7bvLA				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112830	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A21	New Activity	13006	8	0	40	0	40	40	40	0	0	0				2019-04-12 08:00	2019-04-18 16:00		2019-04-11 08:00	2019-04-17 16:00	2019-04-11 08:00	2019-04-17 16:00	2019-04-11 08:00	2019-04-17 16:00	2019-04-12 08:00	2019-04-18 16:00		PT_Normal					jqoOy/BfTdqU/fKcqquUiA				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112831	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A22	New Activity	13006	0	0	64	0	56	56	64	0	0	0				2019-04-11 08:00	2019-04-22 16:00		2019-04-11 08:00	2019-04-22 16:00	2019-04-11 08:00	2019-04-22 16:00	2019-04-11 08:00	2019-04-22 16:00	2019-04-11 08:00	2019-04-22 16:00		PT_Normal					5j1gbpfNTBGdfzfWIlDeMg				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112832	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A23	New Activity	13006	80	16	48	0	42	42	48	0	0	0				2019-04-25 08:00	2019-05-02 16:00		2019-04-11 08:00	2019-04-18 16:00	2019-04-11 08:00	2019-04-18 16:00	2019-04-11 08:00	2019-04-18 16:00	2019-04-25 08:00	2019-05-02 16:00		PT_Normal					gocrdELTSbaxbFSPiJZvzg				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112833	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A24	New Activity	13006	0	0	64	0	112	112	64	0	0	0				2019-04-23 08:00	2019-05-02 16:00		2019-04-23 08:00	2019-05-02 16:00	2019-04-23 08:00	2019-05-02 16:00	2019-04-23 08:00	2019-05-02 16:00	2019-04-23 08:00	2019-05-02 16:00		PT_Normal					vPLtdORnTJilCo+T4EN9Lg				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112834	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A25	New Activity	13006	8	8	80	0	120	120	80	0	0	0				2019-04-19 08:00	2019-05-02 16:00		2019-04-18 08:00	2019-05-01 16:00	2019-04-18 08:00	2019-05-01 16:00	2019-04-18 08:00	2019-05-01 16:00	2019-04-19 08:00	2019-05-02 16:00		PT_Normal					TsukEzZ3Rbibcvjq7ONXvw				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112835	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A27	New Activity	13006	0	0	64	0	88	88	64	0	0	0				2019-05-07 08:00	2019-05-16 16:00		2019-05-07 08:00	2019-05-16 16:00	2019-05-07 08:00	2019-05-16 16:00	2019-05-07 08:00	2019-05-16 16:00	2019-05-07 08:00	2019-05-16 16:00		PT_Normal					NNQpwfAzTQWKHukiVjYyNA				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112836	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A28	New Activity	13006	64	64	80	0	100	100	80	0	0	0				2019-05-03 08:00	2019-05-16 16:00		2019-04-23 08:00	2019-05-06 16:00	2019-04-23 08:00	2019-05-06 16:00	2019-04-23 08:00	2019-05-06 16:00	2019-05-03 08:00	2019-05-16 16:00		PT_Normal					dI9LmaG0T0qMVlJc19FynA				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112837	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A29	New Activity	13006	0	0	40	0	30	30	40	0	0	0				2019-05-17 08:00	2019-05-23 16:00		2019-05-17 08:00	2019-05-23 16:00	2019-05-17 08:00	2019-05-23 16:00	2019-05-17 08:00	2019-05-23 16:00	2019-05-17 08:00	2019-05-23 16:00		PT_Normal					O9YfTpjBSt2dBQK3hfYYlA				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112838	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A30	New Activity		0	0	16	0	0	0	16	0	0	0				2019-05-24 08:00	2019-05-27 16:00		2019-05-24 08:00	2019-05-27 16:00	2019-05-24 08:00	2019-05-27 16:00	2019-05-24 08:00	2019-05-27 16:00	2019-05-24 08:00	2019-05-27 16:00		PT_Normal					gzEVwWhYRU2/78RlrCnN9w				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112839	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A31	New Activity	13006	0	0	56	0	21	21	56	0	0	0				2019-05-28 08:00	2019-06-05 16:00		2019-05-28 08:00	2019-06-05 16:00	2019-05-28 08:00	2019-06-05 16:00	2019-05-28 08:00	2019-06-05 16:00	2019-05-28 08:00	2019-06-05 16:00		PT_Normal					gHcSHQsBTcmxyRJz6RZmuQ				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112840	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A32	New Activity	13006	8	0	16	0	14	14	16	0	0	0				2019-06-07 08:00	2019-06-10 16:00		2019-06-06 08:00	2019-06-07 16:00	2019-06-06 08:00	2019-06-07 16:00	2019-06-06 08:00	2019-06-07 16:00	2019-06-07 08:00	2019-06-10 16:00		PT_Normal					xdt66+XmRcmzyHZEBNXjTQ				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112841	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A15	New Activity	13006	40	40	16	0	6	6	16	0	0	0				2019-03-07 08:00	2019-03-08 16:00		2019-02-28 08:00	2019-03-01 16:00	2019-02-28 08:00	2019-03-01 16:00	2019-02-28 08:00	2019-03-01 16:00	2019-03-07 08:00	2019-03-08 16:00		PT_Normal					QXSQbWjaQqS066QPVZVL+A				N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112842	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A18	New Activity	13007	0	0	48	0	24	24	48	0	0	0				2019-03-21 08:00	2019-03-28 16:00		2019-03-21 08:00	2019-03-28 16:00	2019-03-21 08:00	2019-03-28 16:00	2019-03-21 08:00	2019-03-28 16:00	2019-03-21 08:00	2019-03-28 16:00		PT_Normal					GHm4n2nVTQ664msQycIHbA				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112843	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A26	New Activity		0	0	16	0	0	0	16	0	0	0				2019-05-03 08:00	2019-05-06 16:00		2019-05-03 08:00	2019-05-06 16:00	2019-05-03 08:00	2019-05-06 16:00	2019-05-03 08:00	2019-05-06 16:00	2019-05-03 08:00	2019-05-06 16:00		PT_Normal					TqwEkH93TsibFO2FbN2gTA				Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112844	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A33	New Activity	13006	0	0	48	0	60	60	48	0	0	0				2019-06-06 08:00	2019-06-13 16:00		2019-06-06 08:00	2019-06-13 16:00	2019-06-06 08:00	2019-06-13 16:00	2019-06-06 08:00	2019-06-13 16:00	2019-06-06 08:00	2019-06-13 16:00		PT_Normal					oHzmwhx3TuSX7Kud4jRlWg	fiCl8SEURUC3NGuhSFkoVQ			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112845	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A34	New Activity	13006	0	0	56	0	21	21	56	0	0	0				2019-06-14 08:00	2019-06-24 16:00		2019-06-14 08:00	2019-06-24 16:00	2019-06-14 08:00	2019-06-24 16:00	2019-06-14 08:00	2019-06-24 16:00	2019-06-14 08:00	2019-06-24 16:00		PT_Normal					RtwQIoSBQpSMdArJ7TQrIA	4v2nGqwjQkySsFQpc4phYQ			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112846	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A35	New Activity	13007	8	8	80	0	30	30	80	0	0	0				2019-06-11 08:00	2019-06-24 16:00		2019-06-10 08:00	2019-06-21 16:00	2019-06-10 08:00	2019-06-21 16:00	2019-06-10 08:00	2019-06-21 16:00	2019-06-11 08:00	2019-06-24 16:00		PT_Normal					R4gzAPGYQ/CE5ZiuKpACFA	QtYGqea1TKOvMet48/SKRg			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112847	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A36	New Activity	13007	0	0	64	0	24	24	64	0	0	0				2019-06-25 08:00	2019-07-04 16:00		2019-06-25 08:00	2019-07-04 16:00	2019-06-25 08:00	2019-07-04 16:00	2019-06-25 08:00	2019-07-04 16:00	2019-06-25 08:00	2019-07-04 16:00		PT_Normal					0FYxyr8SS4OGc8KavWMQKw	P4YzaFndQlaPAMSldSZUFw			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112848	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A37	New Activity	13006	8	8	56	0	35	35	56	0	0	0				2019-06-26 08:00	2019-07-04 16:00		2019-06-25 08:00	2019-07-03 16:00	2019-06-25 08:00	2019-07-03 16:00	2019-06-25 08:00	2019-07-03 16:00	2019-06-26 08:00	2019-07-04 16:00		PT_Normal					kdKxDIuGT+qaZxrA1G4+Tg	lSe/ZVgFTQiHWmsxbcfPoA			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112849	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A38	New Activity	13006	8	0	40	0	35	35	40	0	0	0				2019-07-08 08:00	2019-07-12 16:00		2019-07-05 08:00	2019-07-11 16:00	2019-07-05 08:00	2019-07-11 16:00	2019-07-05 08:00	2019-07-11 16:00	2019-07-08 08:00	2019-07-12 16:00		PT_Normal					UqTrww7NSVypUGtQ/cVh7Q	MNvask/JRgOC9vms6USHQA			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112850	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A39	New Activity	13006	0	0	48	0	36	36	48	0	0	0				2019-07-05 08:00	2019-07-12 16:00		2019-07-05 08:00	2019-07-12 16:00	2019-07-05 08:00	2019-07-12 16:00	2019-07-05 08:00	2019-07-12 16:00	2019-07-05 08:00	2019-07-12 16:00		PT_Normal					sZuFqrfaRAWYFeuaw7LUxg	SqQwtw/ZQFu4CFVaHUWBSg			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112851	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A40	New Activity	13007	24	0	40	0	30	30	40	0	0	0				2019-07-17 08:00	2019-07-23 16:00		2019-07-12 08:00	2019-07-18 16:00	2019-07-12 08:00	2019-07-18 16:00	2019-07-12 08:00	2019-07-18 16:00	2019-07-17 08:00	2019-07-23 16:00		PT_Normal					iucQUHE8RmelmX/+8wpy/w	nixAM/vuTtWu6B9uOiCHew			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112852	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A41	New Activity	13006	32	32	16	0	16	16	16	0	0	0				2019-07-25 08:00	2019-07-26 16:00		2019-07-19 08:00	2019-07-22 16:00	2019-07-19 08:00	2019-07-22 16:00	2019-07-19 08:00	2019-07-22 16:00	2019-07-25 08:00	2019-07-26 16:00		PT_Normal					CbQcThtvQnevJAjVRrI8AA	4SDVpiEmTw+UeNYzaMEWbg			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112853	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A42	New Activity	13006	0	0	80	0	110	110	80	0	0	0				2019-07-15 08:00	2019-07-26 16:00		2019-07-15 08:00	2019-07-26 16:00	2019-07-15 08:00	2019-07-26 16:00	2019-07-15 08:00	2019-07-26 16:00	2019-07-15 08:00	2019-07-26 16:00		PT_Normal					x3oiLzxfT+CFjkpiSOjy5A	xpHxHC6GTwyY/Ltl9NhhrQ			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112854	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A43	New Activity	13007	0	0	8	0	7	7	8	0	0	0				2019-07-29 08:00	2019-07-29 16:00		2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00		PT_Normal					zA1UgEm1TmaWwRHb2mo1hw	dwrpA1zATbWofB9GW0cyyg			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112855	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A44	New Activity	13006	24	24	24	0	27	27	24	0	0	0				2019-07-24 08:00	2019-07-26 16:00		2019-07-19 08:00	2019-07-23 16:00	2019-07-19 08:00	2019-07-23 16:00	2019-07-19 08:00	2019-07-23 16:00	2019-07-24 08:00	2019-07-26 16:00		PT_Normal					506H+qWpTT+hS5PWuZrS2A	mq3YMp1/S+eoSvrc37/rfA			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112856	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A45	New Activity	13006	0	0	8	0	10	10	8	0	0	0				2019-07-29 08:00	2019-07-29 16:00		2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00		PT_Normal					xfEfb58WTCK58x8MPKy0Bw	nnNi6bvfSpi+rI3V4b5k7w			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112857	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A46	New Activity	13006	0	0	40	0	35	35	40	0	0	0				2019-07-30 08:00	2019-08-05 16:00		2019-07-30 08:00	2019-08-05 16:00	2019-07-30 08:00	2019-08-05 16:00	2019-07-30 08:00	2019-08-05 16:00	2019-07-30 08:00	2019-08-05 16:00		PT_Normal					TYeKqigiQhOBWjNsUI7nWg	L1k877arTfS+EPHq191g6w			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112858	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A48	New Activity	13006	64	64	16	0	18	18	16	0	0	0				2019-08-16 08:00	2019-08-19 16:00		2019-08-06 08:00	2019-08-07 16:00	2019-08-06 08:00	2019-08-07 16:00	2019-08-06 08:00	2019-08-07 16:00	2019-08-16 08:00	2019-08-19 16:00		PT_Normal					9EdVWmJtSdi/2mbku+DWUQ	yWH1DgI5TXC2biRaMxQ5MA			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112859	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A49	New Activity	13006	0	0	80	0	70	70	80	0	0	0				2019-08-06 08:00	2019-08-19 16:00		2019-08-06 08:00	2019-08-19 16:00	2019-08-06 08:00	2019-08-19 16:00	2019-08-06 08:00	2019-08-19 16:00	2019-08-06 08:00	2019-08-19 16:00		PT_Normal					8hpW8O1SQTmuqVDzI1NYOw	LZrVnJfWQVCwzlOu1e2SUw			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112860	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A51	New Activity	13006	0	0	64	0	40	40	64	0	0	0				2019-08-30 08:00	2019-09-10 16:00		2019-08-30 08:00	2019-09-10 16:00	2019-08-30 08:00	2019-09-10 16:00	2019-08-30 08:00	2019-09-10 16:00	2019-08-30 08:00	2019-09-10 16:00		PT_Normal					f6AKkqCwSESzc1aHYEclpg	TsOVXkJ+RBmu2DRlz4rdSw			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112861	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A52	New Activity	13006	16	16	16	0	8	8	16	0	0	0				2019-09-13 08:00	2019-09-16 16:00		2019-09-11 08:00	2019-09-12 16:00	2019-09-11 08:00	2019-09-12 16:00	2019-09-11 08:00	2019-09-12 16:00	2019-09-13 08:00	2019-09-16 16:00		PT_Normal					uKxbFJNyQaKeNTYCYA53DA	mFnZDyPnTayDJPy2i1iAjg			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112862	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A53	New Activity	13007	0	0	32	0	12	12	32	0	0	0				2019-09-11 08:00	2019-09-16 16:00		2019-09-11 08:00	2019-09-16 16:00	2019-09-11 08:00	2019-09-16 16:00	2019-09-11 08:00	2019-09-16 16:00	2019-09-11 08:00	2019-09-16 16:00		PT_Normal					GOWynwDvT0SlYSc7D/ZziA	BnGZDFJVQDeJpEmxjuLeWA			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112863	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A54	New Activity	13007	0	0	16	0	4	4	16	0	0	0				2019-09-17 08:00	2019-09-18 16:00		2019-09-17 08:00	2019-09-18 16:00	2019-09-17 08:00	2019-09-18 16:00	2019-09-17 08:00	2019-09-18 16:00	2019-09-17 08:00	2019-09-18 16:00		PT_Normal					Uk0t5elfTA+CVA2azfjwuA	nJFohuwiQtWTzwpcJTbgxg			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112864	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A55	New Activity	13007	0	0	40	0	35	35	40	0	0	0				2019-09-19 08:00	2019-09-25 16:00		2019-09-19 08:00	2019-09-25 16:00	2019-09-19 08:00	2019-09-25 16:00	2019-09-19 08:00	2019-09-25 16:00	2019-09-19 08:00	2019-09-25 16:00		PT_Normal					h1nBvlzHR4qs+gv6nBPWPw	P1/574AeThGGwvrH+Hx+Pg			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112865	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A56	New Activity	13006	0	0	40	0	30	30	40	0	0	0				2019-09-26 08:00	2019-10-02 16:00		2019-09-26 08:00	2019-10-02 16:00	2019-09-26 08:00	2019-10-02 16:00	2019-09-26 08:00	2019-10-02 16:00	2019-09-26 08:00	2019-10-02 16:00		PT_Normal					DN6L0bBIReey2ZUPBxPyCw	b8BoJKfiSCeLWDQ4Zb35Bw			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112866	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A57	New Activity		0	0	48	0	0	0	48	0	0	0				2019-10-03 08:00	2019-10-10 16:00		2019-10-03 08:00	2019-10-10 16:00	2019-10-03 08:00	2019-10-10 16:00	2019-10-03 08:00	2019-10-10 16:00	2019-10-03 08:00	2019-10-10 16:00		PT_Normal					dz08hFwGTKKryvA1tT7xvA	Lj2JUiaqQEWR9Q2VpU069g			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112867	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A59	New Activity	13006	0	0	16	0	22	22	16	0	0	0				2019-10-11 08:00	2019-10-14 16:00		2019-10-11 08:00	2019-10-14 16:00	2019-10-11 08:00	2019-10-14 16:00	2019-10-11 08:00	2019-10-14 16:00	2019-10-11 08:00	2019-10-14 16:00		PT_Normal					JbB2zHuBTqieOPB7ud05IA	66z3l5BWQgi1xngkZBBPxA			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112868	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A60	New Activity	13006	0	0	64	0	56	56	64	0	0	0				2019-10-15 08:00	2019-10-24 16:00		2019-10-15 08:00	2019-10-24 16:00	2019-10-15 08:00	2019-10-24 16:00	2019-10-15 08:00	2019-10-24 16:00	2019-10-15 08:00	2019-10-24 16:00		PT_Normal					iQ4/RoGSRz+wXGAcMIPAEQ	dPmuXqfQS8uhfw7I6fpYXg			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112869	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A61	New Activity		16	16	48	0	0	0	48	0	0	0				2019-10-17 08:00	2019-10-24 16:00		2019-10-15 08:00	2019-10-22 16:00	2019-10-15 08:00	2019-10-22 16:00	2019-10-15 08:00	2019-10-22 16:00	2019-10-17 08:00	2019-10-24 16:00		PT_Normal					Rd8vcqYxTwe32LEj2csIEQ	HgNWV6mFS5e79AV2ABGceA			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112870	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A62	New Activity		0	0	40	0	0	0	40	0	0	0				2019-10-25 08:00	2019-10-31 16:00		2019-10-25 08:00	2019-10-31 16:00	2019-10-25 08:00	2019-10-31 16:00	2019-10-25 08:00	2019-10-31 16:00	2019-10-25 08:00	2019-10-31 16:00		PT_Normal					cOjOg/oHQLWOADiaxzIzkw	HwVsNWmMT0Wp8yCjs6COPA			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112871	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A63	New Activity	13006	0	0	32	0	4	4	32	0	0	0				2019-11-01 08:00	2019-11-06 16:00		2019-11-01 08:00	2019-11-06 16:00	2019-11-01 08:00	2019-11-06 16:00	2019-11-01 08:00	2019-11-06 16:00	2019-11-01 08:00	2019-11-06 16:00		PT_Normal					pAjxl9VDSpmMqs5Zdgx5NA	QO/R7TQYSmyIMk6GGUXsiw			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112872	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A64	New Activity	13006	40	16	16	0	20	20	16	0	0	0				2019-11-08 08:00	2019-11-11 16:00		2019-11-01 08:00	2019-11-04 16:00	2019-11-01 08:00	2019-11-04 16:00	2019-11-01 08:00	2019-11-04 16:00	2019-11-08 08:00	2019-11-11 16:00		PT_Normal					KkMq9GULQeO8yAYZufyXwg	yfy6m94qQjCAPjdoKkk3nA			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112873	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A47	New Activity	13006	80	16	24	0	18	18	24	0	0	0				2019-08-13 08:00	2019-08-15 16:00		2019-07-30 08:00	2019-08-01 16:00	2019-07-30 08:00	2019-08-01 16:00	2019-07-30 08:00	2019-08-01 16:00	2019-08-13 08:00	2019-08-15 16:00		PT_Normal					RoFvj4u6SN6jKkT3P8rYIg	ZWSrV9g/RRG4h55G3Xh3NQ			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112874	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A50	New Activity		0	0	64	0	0	0	64	0	0	0				2019-08-20 08:00	2019-08-29 16:00		2019-08-20 08:00	2019-08-29 16:00	2019-08-20 08:00	2019-08-29 16:00	2019-08-20 08:00	2019-08-29 16:00	2019-08-20 08:00	2019-08-29 16:00		PT_Normal					EHUvAD2BSKWv5i7U/L32ng	fAuQkEd7R3qJcj1iXuA+/Q			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112875	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A58	New Activity	13006	80	80	48	0	66	66	48	0	0	0				2019-10-03 08:00	2019-10-10 16:00		2019-09-19 08:00	2019-09-26 16:00	2019-09-19 08:00	2019-09-26 16:00	2019-09-19 08:00	2019-09-26 16:00	2019-10-03 08:00	2019-10-10 16:00		PT_Normal					eI+DjMSoRmWqYYUw8h50sA	+t4F/yvBQa6dREV6W7eATw			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112876	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A65	New Activity		88	64	8	0	8	8	8	0	0	0				2019-11-11 08:00	2019-11-11 16:00		2019-10-25 08:00	2019-10-25 16:00	2019-10-25 08:00	2019-10-25 16:00	2019-10-25 08:00	2019-10-25 16:00	2019-11-11 08:00	2019-11-11 16:00		PT_Normal					vSB+9khSS5OrQBG+N6f9hg	f3INlct48E+IQFHV6IBraA			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112877	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A66	New Activity	13006	24	24	40	0	70	70	40	0	0	0				2019-11-12 08:00	2019-11-18 16:00		2019-11-07 08:00	2019-11-13 16:00	2019-11-07 08:00	2019-11-13 16:00	2019-11-07 08:00	2019-11-13 16:00	2019-11-12 08:00	2019-11-18 16:00		PT_Normal					jO07tx0XS7qugC3J4ermiQ	UgUlBweLOk+YKWr+82NBpg			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112878	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A67	New Activity	13006	0	0	64	0	64	64	64	0	0	0				2019-11-07 08:00	2019-11-18 16:00		2019-11-07 08:00	2019-11-18 16:00	2019-11-07 08:00	2019-11-18 16:00	2019-11-07 08:00	2019-11-18 16:00	2019-11-07 08:00	2019-11-18 16:00		PT_Normal					/74M+VV+STS8MD2dU21Qbg	7JdsiHtCDEOyB90QFy2+pA			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112879	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A68	New Activity	13006	0	0	56	0	63	63	56	0	0	0				2019-11-19 08:00	2019-11-27 16:00		2019-11-19 08:00	2019-11-27 16:00	2019-11-19 08:00	2019-11-27 16:00	2019-11-19 08:00	2019-11-27 16:00	2019-11-19 08:00	2019-11-27 16:00		PT_Normal					SUcVjxV7RYi2BOOr1QDGOw	6W2aG/a8DkyMj4ruR3wayA			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112880	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A70	New Activity	13006	0	0	48	0	42	42	48	0	0	0				2019-12-12 08:00	2019-12-19 16:00		2019-12-12 08:00	2019-12-19 16:00	2019-12-12 08:00	2019-12-19 16:00	2019-12-12 08:00	2019-12-19 16:00	2019-12-12 08:00	2019-12-19 16:00		PT_Normal					MGB5qr1vQE6b49ElaJrgIg	0SlMvonMVkaXea/jRzCT5Q			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112881	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A71	New Activity	13006	0	0	24	0	33	33	24	0	0	0				2019-12-20 08:00	2019-12-24 16:00		2019-12-20 08:00	2019-12-24 16:00	2019-12-20 08:00	2019-12-24 16:00	2019-12-20 08:00	2019-12-24 16:00	2019-12-20 08:00	2019-12-24 16:00		PT_Normal					6h7ZDXvvQayvAEfBkTroFg	XG+iHtUz0E+gFhEiv+9ykg			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112882	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A72	New Activity	13006	0	0	64	0	24	24	64	0	0	0				2019-12-25 08:00	2020-01-03 16:00		2019-12-25 08:00	2020-01-03 16:00	2019-12-25 08:00	2020-01-03 16:00	2019-12-25 08:00	2020-01-03 16:00	2019-12-25 08:00	2020-01-03 16:00		PT_Normal					z2GV1Eo1Q36QBoQCxXDiWQ	evLy0keFJUS+GP2No79JwQ			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112883	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A73	New Activity	13006	8	8	56	0	119	119	56	0	0	0				2019-12-26 08:00	2020-01-03 16:00		2019-12-25 08:00	2020-01-02 16:00	2019-12-25 08:00	2020-01-02 16:00	2019-12-25 08:00	2020-01-02 16:00	2019-12-26 08:00	2020-01-03 16:00		PT_Normal					3qmygRraQzarp/1pyBJ/ag	LFRbsmLqCkC+3YbLG0Erxw			N	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112884	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A74	New Activity	13006	0	0	32	0	56	56	32	0	0	0				2020-01-06 08:00	2020-01-09 16:00		2020-01-06 08:00	2020-01-09 16:00	2020-01-06 08:00	2020-01-09 16:00	2020-01-06 08:00	2020-01-09 16:00	2020-01-06 08:00	2020-01-09 16:00		PT_Normal					WioiX/ajTFin4rMfqEHAAA	GIRKknFA60O59D2sKGGjFw			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112885	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A75	New Activity		0	0	0	0	0	0	0	0	0	0				2020-01-09 16:00	2020-01-09 16:00		2020-01-10 08:00	2020-01-10 08:00	2020-01-10 08:00	2020-01-10 08:00	2020-01-10 08:00	2020-01-10 08:00	2020-01-09 16:00	2020-01-09 16:00		PT_Normal					YJcSFZg7Rq6r8df/O3vwvg	Lg78oNcztkKRMc/Dw9mJHQ			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%R	112886	10619	32122	178	0	N	1	N	N	CP_Drtn	TT_Task	DT_FixedDUR2	TK_NotStart	A69	New Activity	13006	0	0	80	0	180	180	80	0	0	0				2019-11-28 08:00	2019-12-11 16:00		2019-11-28 08:00	2019-12-11 16:00	2019-11-28 08:00	2019-12-11 16:00	2019-11-28 08:00	2019-12-11 16:00	2019-11-28 08:00	2019-12-11 16:00		PT_Normal					ztXPnKy7QhK8SD7oNKILHw	VFKKxRMsiUqeEdaz4NcV8A			Y	0	0			2019-03-04 16:26	2019-03-04 16:26	admin	admin	
+%T	ACTVCODE
+%F	actv_code_id	parent_actv_code_id	actv_code_type_id	actv_code_name	short_name	seq_num	color	total_assignments
+%R	22238		6400	(New Code Value)	0.000	0	0000FF	2
+%R	22239		6400	(New Code Value)	0.600	100	0000FF	1
+%R	22240		6400	(New Code Value)	1.050	200	0000FF	1
+%R	22241		6400	(New Code Value)	1.063	300	0000FF	1
+%R	22242		6400	(New Code Value)	1.100	400	0000FF	2
+%R	22243		6400	(New Code Value)	1.250	500	0000FF	1
+%R	22244		6400	(New Code Value)	1.500	600	0000FF	2
+%R	22245		6400	(New Code Value)	1.571	700	0000FF	1
+%R	22246		6400	(New Code Value)	1.600	800	0000FF	1
+%R	22247		6400	(New Code Value)	1.625	900	0000FF	1
+%R	22248		6400	(New Code Value)	2.000	1000	0000FF	10
+%R	22249		6400	(New Code Value)	2.063	1100	0000FF	1
+%R	22250		6400	(New Code Value)	2.500	1200	0000FF	1
+%R	22251		6400	(New Code Value)	2.550	1300	0000FF	1
+%R	22252		6400	(New Code Value)	2.571	1400	0000FF	3
+%R	22253		6400	(New Code Value)	2.625	1500	0000FF	1
+%R	22254		6400	(New Code Value)	3.000	1600	0000FF	3
+%R	22255		6400	(New Code Value)	3.056	1700	0000FF	2
+%R	22256		6400	(New Code Value)	3.100	1800	0000FF	1
+%R	22257		6400	(New Code Value)	3.167	1900	0000FF	1
+%R	22258		6400	(New Code Value)	3.500	2000	0000FF	3
+%R	22259		6400	(New Code Value)	3.563	2100	0000FF	1
+%R	22260		6400	(New Code Value)	3.600	2200	0000FF	1
+%R	22261		6400	(New Code Value)	4.000	2300	0000FF	6
+%R	22262		6400	(New Code Value)	4.050	2400	0000FF	1
+%R	22263		6400	(New Code Value)	4.063	2500	0000FF	1
+%R	22264		6400	(New Code Value)	4.071	2600	0000FF	1
+%R	22265		6400	(New Code Value)	4.083	2700	0000FF	1
+%R	22266		6400	(New Code Value)	4.500	2800	0000FF	3
+%R	22267		6400	(New Code Value)	4.550	2900	0000FF	1
+%R	22268		6400	(New Code Value)	5.000	3000	0000FF	8
+%R	22269		6400	(New Code Value)	5.063	3100	0000FF	1
+%R	22270		6400	(New Code Value)	5.167	3200	0000FF	1
+%R	22271		6400	(New Code Value)	5.250	3300	0000FF	1
+%R	22272		6400	(New Code Value)	5.500	3400	0000FF	3
+%R	22273		6400	(New Code Value)	6.000	3500	0000FF	4
+%R	22274		6400	(New Code Value)	0.667	101	0000FF	1
+%R	22275		6401	(New Code Value)	0	0	0000FF	1
+%R	22276		6401	(New Code Value)	1	100	0000FF	40
+%R	22277		6401	(New Code Value)	2	200	0000FF	31
+%R	22278		6401	(New Code Value)	3	300	0000FF	3
+%R	22279		6402	(New Code Value)	0.000	0	0000FF	2
+%R	22280		6402	(New Code Value)	1.500	100	0000FF	3
+%R	22281		6402	(New Code Value)	1.700	200	0000FF	1
+%R	22282		6402	(New Code Value)	1.750	300	0000FF	1
+%R	22283		6402	(New Code Value)	2.000	400	0000FF	11
+%R	22284		6402	(New Code Value)	3.000	500	0000FF	3
+%R	22285		6402	(New Code Value)	2.214	402	0000FF	1
+%R	22286		6402	(New Code Value)	2.500	403	0000FF	2
+%R	22287		6402	(New Code Value)	2.700	404	0000FF	1
+%R	22288		6402	(New Code Value)	2.750	405	0000FF	2
+%R	22289		6402	(New Code Value)	3.066	600	0000FF	1
+%R	22290		6402	(New Code Value)	3.214	700	0000FF	2
+%R	22291		6402	(New Code Value)	3.500	800	0000FF	3
+%R	22292		6402	(New Code Value)	3.667	900	0000FF	1
+%R	22293		6402	(New Code Value)	3.968	1000	0000FF	1
+%R	22294		6402	(New Code Value)	4.000	1100	0000FF	7
+%R	22295		6402	(New Code Value)	4.125	1200	0000FF	1
+%R	22296		6402	(New Code Value)	4.500	1300	0000FF	2
+%R	22297		6402	(New Code Value)	4.600	1400	0000FF	1
+%R	22298		6402	(New Code Value)	4.625	1500	0000FF	1
+%R	22299		6402	(New Code Value)	4.700	1600	0000FF	1
+%R	22300		6402	(New Code Value)	4.857	1700	0000FF	1
+%R	22301		6402	(New Code Value)	5.000	1800	0000FF	11
+%R	22302		6402	(New Code Value)	5.500	1900	0000FF	3
+%R	22303		6402	(New Code Value)	5.750	2000	0000FF	1
+%R	22304		6402	(New Code Value)	6.000	2100	0000FF	4
+%R	22305		6402	(New Code Value)	6.667	2200	0000FF	1
+%R	22306		6402	(New Code Value)	8.000	2300	0000FF	1
+%R	22307		6402	(New Code Value)	8.500	2400	0000FF	1
+%R	22308		6402	(New Code Value)	9.500	2500	0000FF	1
+%R	22309		6402	(New Code Value)	10.00	2600	0000FF	1
+%R	22310		6402	(New Code Value)	3.588	801	0000FF	1
+%R	22311		6402	(New Code Value)	2.200	401	0000FF	1
+%R	22312		6403	(New Code Value)	0.000	0	0000FF	2
+%R	22313		6403		0.211	1	0000FF	5
+%R	22314		6403		0.250	1	0000FF	1
+%R	22315		6403		4.912	1	0000FF	1
+%R	22316		6403		0.133	1	0000FF	1
+%R	22317		6403		5.368	1	0000FF	1
+%R	22318		6403		2.211	1	0000FF	1
+%R	22319		6403		0.029	1	0000FF	1
+%R	22320		6403		3.158	1	0000FF	1
+%R	22321		6403		9.474	1	0000FF	1
+%R	22322		6403		0.012	1	0000FF	1
+%R	22323		6403		0.702	1	0000FF	1
+%R	22324		6403		0.040	1	0000FF	1
+%R	22325		6403		0.947	1	0000FF	2
+%R	22326		6403		0.842	1	0000FF	7
+%R	22327		6403		0.632	1	0000FF	3
+%R	22328		6403		0.150	1	0000FF	1
+%R	22329		6403		0.417	1	0000FF	1
+%R	22330		6403		0.310	1	0000FF	1
+%R	22331		6403		7.018	1	0000FF	1
+%R	22332		6403		1.000	1	0000FF	2
+%R	22333		6403		6.737	1	0000FF	1
+%R	22334		6403		0.833	1	0000FF	1
+%R	22335		6403		0.526	1	0000FF	3
+%R	22336		6403		0.614	1	0000FF	1
+%R	22337		6403		1.579	1	0000FF	1
+%R	22338		6403		0.737	1	0000FF	1
+%R	22339		6403		1.667	1	0000FF	1
+%R	22340		6403		4.500	1		
+%R	22341		6403		1.167	1	0000FF	2
+%R	22342		6403		0.208	1	0000FF	1
+%R	22343		6403		0.100	1	0000FF	2
+%R	22344		6403		0.120	1		1
+%R	22345		6403		0.167	1		1
+%R	22346		6403		4.211	1	0000FF	1
+%R	22347		6403		0.421	1	0000FF	2
+%R	22348		6403		5.263	1	0000FF	1
+%R	22349		6403		4.649	1	0000FF	1
+%R	22350		6403		0.060	1	0000FF	1
+%R	22351		6403		0.300	1		1
+%R	22352		6403		0.009	1		1
+%R	22353		6403		5.895	1	0000FF	1
+%R	22354		6403		1.316	1	0000FF	1
+%R	22355		6403		0.917	1		
+%R	22356		6403		2.917	1		1
+%R	22357		6403		2.667	1		
+%R	22358		6403	(New Code Value)	0.067	101	0000FF	1
+%R	22359		6403	(New Code Value)	0.200	5	0000FF	1
+%R	22360		6403	(New Code Value)	0.700	3	0000FF	1
+%R	22361		6403	(New Code Value)	4.737	4	0000FF	1
+%R	22362		6403	(New Code Value)	1.754	2	0000FF	1
+%R	22363		6403		0.105	1	0000FF	1
+%R	22364		6403		0.439	1		1
+%R	22365		6403		1.053	1	0000FF	3
+%R	22366		6403		0.400	1	0000FF	1
+%R	22367		6403		2.807	1		1
+%T	TASKPRED
+%F	task_pred_id	task_id	pred_task_id	proj_id	pred_proj_id	pred_type	lag_hr_cnt	float_path	aref	arls
+%R	56196	112813	112812	10619	10619	PR_FS	0		2018-12-20 08:00	2018-12-20 08:00
+%R	56197	112815	112813	10619	10619	PR_FS	0		2018-12-21 16:00	2018-12-25 08:00
+%R	56198	112814	112813	10619	10619	PR_FS	0		2018-12-21 16:00	2018-12-24 08:00
+%R	56199	112817	112814	10619	10619	PR_FS	0		2018-12-25 16:00	2019-01-03 08:00
+%R	56200	112816	112814	10619	10619	PR_FS	0		2018-12-25 16:00	2018-12-26 08:00
+%R	56201	112816	112815	10619	10619	PR_FS	0		2018-12-24 16:00	2018-12-26 08:00
+%R	56202	112820	112816	10619	10619	PR_FS	0		2019-01-04 16:00	2019-01-16 08:00
+%R	56203	112818	112816	10619	10619	PR_FS	0		2019-01-04 16:00	2019-01-07 08:00
+%R	56204	112820	112817	10619	10619	PR_FS	0		2019-01-04 16:00	2019-01-16 08:00
+%R	56205	112819	112817	10619	10619	PR_FS	0		2019-01-04 16:00	2019-01-15 08:00
+%R	56206	112819	112818	10619	10619	PR_FS	0		2019-01-14 16:00	2019-01-15 08:00
+%R	56207	112823	112819	10619	10619	PR_FS	0		2019-01-17 16:00	2019-02-12 08:00
+%R	56208	112821	112819	10619	10619	PR_FS	0		2019-01-17 16:00	2019-01-18 08:00
+%R	56209	112823	112820	10619	10619	PR_FS	0		2019-01-08 16:00	2019-02-12 08:00
+%R	56210	112821	112820	10619	10619	PR_FS	0		2019-01-08 16:00	2019-01-18 08:00
+%R	56211	112822	112821	10619	10619	PR_FS	0		2019-01-31 16:00	2019-02-01 08:00
+%R	56212	112824	112822	10619	10619	PR_FS	0		2019-02-13 16:00	2019-02-14 08:00
+%R	56213	112824	112823	10619	10619	PR_FS	0		2019-01-21 16:00	2019-02-14 08:00
+%R	56214	112825	112824	10619	10619	PR_FS	0		2019-02-25 16:00	2019-03-05 08:00
+%R	56215	112826	112824	10619	10619	PR_FS	0		2019-02-25 16:00	2019-02-26 08:00
+%R	56216	112841	112825	10619	10619	PR_FS	0		2019-02-27 16:00	2019-03-07 08:00
+%R	56217	112827	112841	10619	10619	PR_FS	0		2019-03-01 16:00	2019-03-11 08:00
+%R	56218	112827	112826	10619	10619	PR_FS	0		2019-03-08 16:00	2019-03-11 08:00
+%R	56219	112842	112827	10619	10619	PR_FS	0		2019-03-20 16:00	2019-03-21 08:00
+%R	56220	112829	112827	10619	10619	PR_FS	0		2019-03-20 16:00	2019-03-29 08:00
+%R	56221	112828	112842	10619	10619	PR_FS	0		2019-03-28 16:00	2019-03-29 08:00
+%R	56222	112830	112828	10619	10619	PR_FS	0		2019-04-10 16:00	2019-04-12 08:00
+%R	56223	112831	112828	10619	10619	PR_FS	0		2019-04-10 16:00	2019-04-11 08:00
+%R	56224	112832	112828	10619	10619	PR_FS	0		2019-04-10 16:00	2019-04-25 08:00
+%R	56225	112831	112829	10619	10619	PR_FS	0		2019-04-02 16:00	2019-04-11 08:00
+%R	56226	112832	112829	10619	10619	PR_FS	0		2019-04-02 16:00	2019-04-25 08:00
+%R	56227	112833	112830	10619	10619	PR_FS	0		2019-04-17 16:00	2019-04-23 08:00
+%R	56228	112834	112830	10619	10619	PR_FS	0		2019-04-17 16:00	2019-04-19 08:00
+%R	56229	112836	112830	10619	10619	PR_FS	0		2019-04-17 16:00	2019-05-03 08:00
+%R	56230	112833	112831	10619	10619	PR_FS	0		2019-04-22 16:00	2019-04-23 08:00
+%R	56231	112836	112831	10619	10619	PR_FS	0		2019-04-22 16:00	2019-05-03 08:00
+%R	56232	112836	112832	10619	10619	PR_FS	0		2019-04-18 16:00	2019-05-03 08:00
+%R	56233	112843	112832	10619	10619	PR_FS	0		2019-04-18 16:00	2019-05-03 08:00
+%R	56234	112843	112833	10619	10619	PR_FS	0		2019-05-02 16:00	2019-05-03 08:00
+%R	56235	112843	112834	10619	10619	PR_FS	0		2019-05-01 16:00	2019-05-03 08:00
+%R	56236	112835	112843	10619	10619	PR_FS	0		2019-05-06 16:00	2019-05-07 08:00
+%R	56237	112837	112835	10619	10619	PR_FS	0		2019-05-16 16:00	2019-05-17 08:00
+%R	56238	112837	112836	10619	10619	PR_FS	0		2019-05-06 16:00	2019-05-17 08:00
+%R	56239	112838	112837	10619	10619	PR_FS	0		2019-05-23 16:00	2019-05-24 08:00
+%R	56240	112839	112838	10619	10619	PR_FS	0		2019-05-27 16:00	2019-05-28 08:00
+%R	56241	112844	112839	10619	10619	PR_FS	0		2019-06-05 16:00	2019-06-06 08:00
+%R	56242	112840	112839	10619	10619	PR_FS	0		2019-06-05 16:00	2019-06-07 08:00
+%R	56243	112846	112840	10619	10619	PR_FS	0		2019-06-07 16:00	2019-06-11 08:00
+%R	56244	112845	112840	10619	10619	PR_FS	0		2019-06-07 16:00	2019-06-14 08:00
+%R	56245	112845	112844	10619	10619	PR_FS	0		2019-06-13 16:00	2019-06-14 08:00
+%R	56246	112848	112845	10619	10619	PR_FS	0		2019-06-24 16:00	2019-06-26 08:00
+%R	56247	112847	112845	10619	10619	PR_FS	0		2019-06-24 16:00	2019-06-25 08:00
+%R	56248	112848	112846	10619	10619	PR_FS	0		2019-06-21 16:00	2019-06-26 08:00
+%R	56249	112847	112846	10619	10619	PR_FS	0		2019-06-21 16:00	2019-06-25 08:00
+%R	56250	112849	112847	10619	10619	PR_FS	0		2019-07-04 16:00	2019-07-08 08:00
+%R	56251	112850	112847	10619	10619	PR_FS	0		2019-07-04 16:00	2019-07-05 08:00
+%R	56252	112850	112848	10619	10619	PR_FS	0		2019-07-03 16:00	2019-07-05 08:00
+%R	56253	112849	112848	10619	10619	PR_FS	0		2019-07-03 16:00	2019-07-08 08:00
+%R	56254	112853	112849	10619	10619	PR_FS	0		2019-07-11 16:00	2019-07-15 08:00
+%R	56255	112851	112849	10619	10619	PR_FS	0		2019-07-11 16:00	2019-07-17 08:00
+%R	56256	112852	112850	10619	10619	PR_FS	0		2019-07-12 16:00	2019-07-25 08:00
+%R	56257	112853	112850	10619	10619	PR_FS	0		2019-07-12 16:00	2019-07-15 08:00
+%R	56258	112855	112850	10619	10619	PR_FS	0		2019-07-12 16:00	2019-07-24 08:00
+%R	56259	112855	112851	10619	10619	PR_FS	0		2019-07-18 16:00	2019-07-24 08:00
+%R	56260	112852	112851	10619	10619	PR_FS	0		2019-07-18 16:00	2019-07-25 08:00
+%R	56261	112854	112852	10619	10619	PR_FS	0		2019-07-22 16:00	2019-07-29 08:00
+%R	56262	112856	112852	10619	10619	PR_FS	0		2019-07-22 16:00	2019-07-29 08:00
+%R	56263	112854	112853	10619	10619	PR_FS	0		2019-07-26 16:00	2019-07-29 08:00
+%R	56264	112856	112853	10619	10619	PR_FS	0		2019-07-26 16:00	2019-07-29 08:00
+%R	56265	112857	112854	10619	10619	PR_FS	0		2019-07-29 16:00	2019-07-30 08:00
+%R	56266	112873	112854	10619	10619	PR_FS	0		2019-07-29 16:00	2019-08-13 08:00
+%R	56267	112856	112855	10619	10619	PR_FS	0		2019-07-23 16:00	2019-07-29 08:00
+%R	56268	112857	112856	10619	10619	PR_FS	0		2019-07-29 16:00	2019-07-30 08:00
+%R	56269	112858	112857	10619	10619	PR_FS	0		2019-08-05 16:00	2019-08-16 08:00
+%R	56270	112859	112857	10619	10619	PR_FS	0		2019-08-05 16:00	2019-08-06 08:00
+%R	56271	112858	112873	10619	10619	PR_FS	0		2019-08-01 16:00	2019-08-16 08:00
+%R	56272	112874	112858	10619	10619	PR_FS	0		2019-08-07 16:00	2019-08-20 08:00
+%R	56273	112874	112859	10619	10619	PR_FS	0		2019-08-19 16:00	2019-08-20 08:00
+%R	56274	112860	112874	10619	10619	PR_FS	0		2019-08-29 16:00	2019-08-30 08:00
+%R	56275	112862	112860	10619	10619	PR_FS	0		2019-09-10 16:00	2019-09-11 08:00
+%R	56276	112861	112860	10619	10619	PR_FS	0		2019-09-10 16:00	2019-09-13 08:00
+%R	56277	112863	112861	10619	10619	PR_FS	0		2019-09-12 16:00	2019-09-17 08:00
+%R	56278	112863	112862	10619	10619	PR_FS	0		2019-09-16 16:00	2019-09-17 08:00
+%R	56279	112864	112863	10619	10619	PR_FS	0		2019-09-18 16:00	2019-09-19 08:00
+%R	56280	112875	112863	10619	10619	PR_FS	0		2019-09-18 16:00	2019-10-03 08:00
+%R	56281	112865	112864	10619	10619	PR_FS	0		2019-09-25 16:00	2019-09-26 08:00
+%R	56282	112866	112865	10619	10619	PR_FS	0		2019-10-02 16:00	2019-10-03 08:00
+%R	56283	112867	112866	10619	10619	PR_FS	0		2019-10-10 16:00	2019-10-11 08:00
+%R	56284	112867	112875	10619	10619	PR_FS	0		2019-09-26 16:00	2019-10-11 08:00
+%R	56285	112868	112867	10619	10619	PR_FS	0		2019-10-14 16:00	2019-10-15 08:00
+%R	56286	112869	112867	10619	10619	PR_FS	0		2019-10-14 16:00	2019-10-17 08:00
+%R	56287	112870	112868	10619	10619	PR_FS	0		2019-10-24 16:00	2019-10-25 08:00
+%R	56288	112876	112868	10619	10619	PR_FS	0		2019-10-24 16:00	2019-11-11 08:00
+%R	56289	112870	112869	10619	10619	PR_FS	0		2019-10-22 16:00	2019-10-25 08:00
+%R	56290	112876	112869	10619	10619	PR_FS	0		2019-10-22 16:00	2019-11-11 08:00
+%R	56291	112871	112870	10619	10619	PR_FS	0		2019-10-31 16:00	2019-11-01 08:00
+%R	56292	112872	112870	10619	10619	PR_FS	0		2019-10-31 16:00	2019-11-08 08:00
+%R	56293	112877	112871	10619	10619	PR_FS	0		2019-11-06 16:00	2019-11-12 08:00
+%R	56294	112878	112871	10619	10619	PR_FS	0		2019-11-06 16:00	2019-11-07 08:00
+%R	56295	112877	112872	10619	10619	PR_FS	0		2019-11-04 16:00	2019-11-12 08:00
+%R	56296	112877	112876	10619	10619	PR_FS	0		2019-10-25 16:00	2019-11-12 08:00
+%R	56297	112879	112877	10619	10619	PR_FS	0		2019-11-13 16:00	2019-11-19 08:00
+%R	56298	112879	112878	10619	10619	PR_FS	0		2019-11-18 16:00	2019-11-19 08:00
+%R	56299	112886	112879	10619	10619	PR_FS	0		2019-11-27 16:00	2019-11-28 08:00
+%R	56300	112880	112886	10619	10619	PR_FS	0		2019-12-11 16:00	2019-12-12 08:00
+%R	56301	112881	112880	10619	10619	PR_FS	0		2019-12-19 16:00	2019-12-20 08:00
+%R	56302	112883	112881	10619	10619	PR_FS	0		2019-12-24 16:00	2019-12-26 08:00
+%R	56303	112882	112881	10619	10619	PR_FS	0		2019-12-24 16:00	2019-12-25 08:00
+%R	56304	112884	112882	10619	10619	PR_FS	0		2020-01-03 16:00	2020-01-06 08:00
+%R	56305	112884	112883	10619	10619	PR_FS	0		2020-01-02 16:00	2020-01-06 08:00
+%R	56306	112885	112884	10619	10619	PR_FS	0		2020-01-09 16:00	2020-01-09 16:00
+%T	TASKRSRC
+%F	taskrsrc_id	task_id	proj_id	cost_qty_link_flag	role_id	acct_id	rsrc_id	pobs_id	skill_level	remain_qty	target_qty	remain_qty_per_hr	target_lag_drtn_hr_cnt	target_qty_per_hr	act_ot_qty	act_reg_qty	relag_drtn_hr_cnt	ot_factor	cost_per_qty	target_cost	act_reg_cost	act_ot_cost	remain_cost	act_start_date	act_end_date	restart_date	reend_date	target_start_date	target_end_date	rem_late_start_date	rem_late_end_date	rollup_dates_flag	target_crv	remain_crv	actual_crv	ts_pend_act_end_flag	guid	rate_type	act_this_per_cost	act_this_per_qty	curv_id	rsrc_type	cost_per_qty_source_type	create_user	create_date	has_rsrchours	taskrsrc_sum_id
+%R	95847	112813	10619	Y			13006			14	14	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2018-12-20 08:00	2018-12-21 16:00	2018-12-20 08:00	2018-12-21 16:00	2018-12-20 08:00	2018-12-21 16:00	Y				N	OdY0HsXAlEmH61Nwh5IKsw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:32		
+%R	95848	112814	10619	Y			13006			14	14	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2018-12-24 08:00	2018-12-25 16:00	2018-12-24 08:00	2018-12-25 16:00	2018-12-24 08:00	2018-12-25 16:00	Y				N	HmrzEm1ixkO5F+4rYU7Tpg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:32		
+%R	95849	112815	10619	Y			13006			7	7	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2018-12-24 08:00	2018-12-24 16:00	2018-12-24 08:00	2018-12-24 16:00	2018-12-25 08:00	2018-12-25 16:00	Y				N	IV88koJulk6zMsYYxrc8hQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:32		
+%R	95850	112815	10619	Y			13007			4	4	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2018-12-24 08:00	2018-12-24 16:00	2018-12-24 08:00	2018-12-24 16:00	2018-12-25 08:00	2018-12-25 16:00	Y				N	PC4xQyWmh02zfMxzBBi0WQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:32		
+%R	95851	112816	10619	Y			13006			40	40	0.625	0	0.625	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	Y				N	nz8vrJHwsU+l8yi6gQzcgw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:32		
+%R	95852	112816	10619	Y			13007			24	24	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	Y				N	LjsrojXT2U6xDWr+gNpxOw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:32		
+%R	95853	112817	10619	Y			13006			16	16	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	2019-01-03 08:00	2019-01-14 16:00	Y				N	OIcgq8S3C0mP2KlrSI2QUQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95854	112817	10619	Y			13007			24	24	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2018-12-26 08:00	2019-01-04 16:00	2018-12-26 08:00	2019-01-04 16:00	2019-01-03 08:00	2019-01-14 16:00	Y				N	xbmsO+fQw0apF8pMoks+5Q	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95855	112818	10619	Y			13006			6	6	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-01-07 08:00	2019-01-14 16:00	2019-01-07 08:00	2019-01-14 16:00	2019-01-07 08:00	2019-01-14 16:00	Y				N	S5zVf4mt2keQST3Z65S/SQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95856	112818	10619	Y			13007			12	12	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-01-07 08:00	2019-01-14 16:00	2019-01-07 08:00	2019-01-14 16:00	2019-01-07 08:00	2019-01-14 16:00	Y				N	lFePwlY9vUK1Mpyalo3d0A	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95857	112819	10619	Y			13006			30	30	1.25	0	1.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-01-15 08:00	2019-01-17 16:00	2019-01-15 08:00	2019-01-17 16:00	2019-01-15 08:00	2019-01-17 16:00	Y				N	JGZl9wR8f0C7FNk4ZSqWUA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95858	112819	10619	Y			13007			30	30	1.25	0	1.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-01-15 08:00	2019-01-17 16:00	2019-01-15 08:00	2019-01-17 16:00	2019-01-15 08:00	2019-01-17 16:00	Y				N	FplQhrsqtU2+GBKGC/wwOA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95859	112820	10619	Y			13006			16	16	1	0	1	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-01-07 08:00	2019-01-08 16:00	2019-01-07 08:00	2019-01-08 16:00	2019-01-16 08:00	2019-01-17 16:00	Y				N	pGIJMiaLVk+lsyxP3iLjdQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc				
+%R	95860	112820	10619	Y			13007			10	10	0.625	0	0.625	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-01-07 08:00	2019-01-08 16:00	2019-01-07 08:00	2019-01-08 16:00	2019-01-16 08:00	2019-01-17 16:00	Y				N	s8CfTNx/i06kk57RNjN36w	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95861	112821	10619	Y			13006			80	80	1	0	1	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-01-18 08:00	2019-01-31 16:00	2019-01-18 08:00	2019-01-31 16:00	2019-01-18 08:00	2019-01-31 16:00	Y				N	WSQRI1WkmkyMB20BAletAA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc				
+%R	95862	112821	10619	Y			13007			10	10	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-01-18 08:00	2019-01-31 16:00	2019-01-18 08:00	2019-01-31 16:00	2019-01-18 08:00	2019-01-31 16:00	Y				N	rVHuoCMe7kKlom3no8HNFA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95863	112822	10619	Y			13006			54	54	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-02-01 08:00	2019-02-13 16:00	2019-02-01 08:00	2019-02-13 16:00	2019-02-01 08:00	2019-02-13 16:00	Y				N	rN06JwU420qKnK1UItNlsw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95864	112822	10619	Y			13007			9	9	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-02-01 08:00	2019-02-13 16:00	2019-02-01 08:00	2019-02-13 16:00	2019-02-01 08:00	2019-02-13 16:00	Y				N	NZNzMHVQlUyIA6143/UQnw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:33		
+%R	95865	112823	10619	Y			13006			18	18	1.125	0	1.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-01-18 08:00	2019-01-21 16:00	2019-01-18 08:00	2019-01-21 16:00	2019-02-12 08:00	2019-02-13 16:00	Y				N	dWQhpHaoGUG5/ssC65E8RA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:34		
+%R	95866	112824	10619	Y			13006			16	16	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-02-14 08:00	2019-02-25 16:00	2019-02-14 08:00	2019-02-25 16:00	2019-02-14 08:00	2019-02-25 16:00	Y				N	TUgnEaDQiEaC/C6Arrpe7w	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:34		
+%R	95867	112824	10619	Y			13007			64	64	1	0	1	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-02-14 08:00	2019-02-25 16:00	2019-02-14 08:00	2019-02-25 16:00	2019-02-14 08:00	2019-02-25 16:00	Y				N	6qC5tEBSGke+fJ+SK2VcTw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc				
+%R	95868	112825	10619	Y			13007			6	6	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-02-26 08:00	2019-02-27 16:00	2019-02-26 08:00	2019-02-27 16:00	2019-03-05 08:00	2019-03-06 16:00	Y				N	UMIl1MMCL0qGTKF6H4HCcA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:34		
+%R	95869	112841	10619	Y			13006			2	2	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-02-28 08:00	2019-03-01 16:00	2019-02-28 08:00	2019-03-01 16:00	2019-03-07 08:00	2019-03-08 16:00	Y				N	XgjYyXQiske63DRDnxXHsw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:34		
+%R	95870	112841	10619	Y			13007			4	4	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-02-28 08:00	2019-03-01 16:00	2019-02-28 08:00	2019-03-01 16:00	2019-03-07 08:00	2019-03-08 16:00	Y				N	1bta422ngUG0Fe0wXUpBzw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:34		
+%R	95871	112826	10619	Y			13006			36	36	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-02-26 08:00	2019-03-08 16:00	2019-02-26 08:00	2019-03-08 16:00	2019-02-26 08:00	2019-03-08 16:00	Y				N	jlHXkY/9002FtgV6yLdlkA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:34		
+%R	95872	112826	10619	Y			13007			63	63	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-02-26 08:00	2019-03-08 16:00	2019-02-26 08:00	2019-03-08 16:00	2019-02-26 08:00	2019-03-08 16:00	Y				N	3IdHa+E6a0m8WDbqhjJ2zw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:34		
+%R	95873	112827	10619	Y			13007			72	72	1.125	0	1.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-03-11 08:00	2019-03-20 16:00	2019-03-11 08:00	2019-03-20 16:00	2019-03-11 08:00	2019-03-20 16:00	Y				N	uSGoIYufSka7oI9T2D//wA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:34		
+%R	95874	112842	10619	Y			13007			24	24	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-03-21 08:00	2019-03-28 16:00	2019-03-21 08:00	2019-03-28 16:00	2019-03-21 08:00	2019-03-28 16:00	Y				N	D/eGvnzCgE+aQK4BOu7xJg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:34		
+%R	95875	112829	10619	Y			13006			72	72	1	0	1	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-03-21 08:00	2019-04-02 16:00	2019-03-21 08:00	2019-04-02 16:00	2019-03-29 08:00	2019-04-10 16:00	Y				N	56ZGCLgxskGmCaXG4DIutg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc				
+%R	95876	112829	10619	Y			13007			81	81	1.125	0	1.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-03-21 08:00	2019-04-02 16:00	2019-03-21 08:00	2019-04-02 16:00	2019-03-29 08:00	2019-04-10 16:00	Y				N	jJrP0g38jUKdfsCHEXPkqA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:36		
+%R	95877	112830	10619	Y			13006			30	30	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-11 08:00	2019-04-17 16:00	2019-04-11 08:00	2019-04-17 16:00	2019-04-12 08:00	2019-04-18 16:00	Y				N	qY+wCuriEUqHpIzv8E9v+w	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:36		
+%R	95878	112830	10619	Y			13007			10	10	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-11 08:00	2019-04-17 16:00	2019-04-11 08:00	2019-04-17 16:00	2019-04-12 08:00	2019-04-18 16:00	Y				N	IXSoK6av7UywhWLTyRqVag	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:36		
+%R	95879	112831	10619	Y			13006			32	32	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-11 08:00	2019-04-22 16:00	2019-04-11 08:00	2019-04-22 16:00	2019-04-11 08:00	2019-04-22 16:00	Y				N	7RFsrJlMnU2dgMaCZs7OmQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:36		
+%R	95880	112831	10619	Y			13007			24	24	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-11 08:00	2019-04-22 16:00	2019-04-11 08:00	2019-04-22 16:00	2019-04-11 08:00	2019-04-22 16:00	Y				N	fnn9O7/CKUO67GNp1A0HmQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:36		
+%R	95881	112832	10619	Y			13006			24	24	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-11 08:00	2019-04-18 16:00	2019-04-11 08:00	2019-04-18 16:00	2019-04-25 08:00	2019-05-02 16:00	Y				N	892TtALYA0eeRqxy1ehoRQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:36		
+%R	95882	112832	10619	Y			13007			18	18	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-11 08:00	2019-04-18 16:00	2019-04-11 08:00	2019-04-18 16:00	2019-04-25 08:00	2019-05-02 16:00	Y				N	YIEA06cfZkmnNktb+RogvQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:36		
+%R	95883	112833	10619	Y			13006			72	72	1.125	0	1.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-23 08:00	2019-05-02 16:00	2019-04-23 08:00	2019-05-02 16:00	2019-04-23 08:00	2019-05-02 16:00	Y				N	56RqFf4P3kWTouuKDKJDqQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:37		
+%R	95884	112833	10619	Y			13007			40	40	0.625	0	0.625	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-23 08:00	2019-05-02 16:00	2019-04-23 08:00	2019-05-02 16:00	2019-04-23 08:00	2019-05-02 16:00	Y				N	51Kgcqrc7UGGerRtfyrBpw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:37		
+%R	95885	112834	10619	Y			13006			60	60	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-18 08:00	2019-05-01 16:00	2019-04-18 08:00	2019-05-01 16:00	2019-04-19 08:00	2019-05-02 16:00	Y				N	GNd2rHxbhEKwDxro8E4QZg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:37		
+%R	95886	112834	10619	Y			13007			60	60	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-18 08:00	2019-05-01 16:00	2019-04-18 08:00	2019-05-01 16:00	2019-04-19 08:00	2019-05-02 16:00	Y				N	P33Ep0Ynukm6Rbq2BCBlxw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:37		
+%R	95887	112835	10619	Y			13006			24	24	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-05-07 08:00	2019-05-16 16:00	2019-05-07 08:00	2019-05-16 16:00	2019-05-07 08:00	2019-05-16 16:00	Y				N	G+HJHqvDWEqNgM3aBwhU6A	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:37		
+%R	95888	112835	10619	Y			13007			64	64	1	0	1	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-05-07 08:00	2019-05-16 16:00	2019-05-07 08:00	2019-05-16 16:00	2019-05-07 08:00	2019-05-16 16:00	Y				N	7hKtRhthxkuju2nKtw32eA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc				
+%R	95889	112836	10619	Y			13006			40	40	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-23 08:00	2019-05-06 16:00	2019-04-23 08:00	2019-05-06 16:00	2019-05-03 08:00	2019-05-16 16:00	Y				N	SQStjd3IikuuYuw/morTrQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:37		
+%R	95890	112836	10619	Y			13007			60	60	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-04-23 08:00	2019-05-06 16:00	2019-04-23 08:00	2019-05-06 16:00	2019-05-03 08:00	2019-05-16 16:00	Y				N	VjesCK8ypU21mijxN+IbXQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:37		
+%R	95891	112837	10619	Y			13006			30	30	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-05-17 08:00	2019-05-23 16:00	2019-05-17 08:00	2019-05-23 16:00	2019-05-17 08:00	2019-05-23 16:00	Y				N	6NQHyu4ROUe1zft0435Auw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:37		
+%R	95892	112839	10619	Y			13006			21	21	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-05-28 08:00	2019-06-05 16:00	2019-05-28 08:00	2019-06-05 16:00	2019-05-28 08:00	2019-06-05 16:00	Y				N	S0TYdlPfH0mulb/XJ0KIpA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:38		
+%R	95893	112840	10619	Y			13006			8	8	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-06-06 08:00	2019-06-07 16:00	2019-06-06 08:00	2019-06-07 16:00	2019-06-07 08:00	2019-06-10 16:00	Y				N	rs46n9sZB0GfaDU1VfOV+A	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:38		
+%R	95894	112840	10619	Y			13007			6	6	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-06-06 08:00	2019-06-07 16:00	2019-06-06 08:00	2019-06-07 16:00	2019-06-07 08:00	2019-06-10 16:00	Y				N	xBOJgjXG5UOIacA4q6hdNg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:38		
+%R	95895	112844	10619	Y			13006			24	24	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-06-06 08:00	2019-06-13 16:00	2019-06-06 08:00	2019-06-13 16:00	2019-06-06 08:00	2019-06-13 16:00	Y				N	g4vrLJGQhUCwGvd5yb5dRA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:38		
+%R	95896	112844	10619	Y			13007			36	36	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-06-06 08:00	2019-06-13 16:00	2019-06-06 08:00	2019-06-13 16:00	2019-06-06 08:00	2019-06-13 16:00	Y				N	1IZWwJQ6GUuGCZIVyTRa6w	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:38		
+%R	95897	112845	10619	Y			13006			21	21	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-06-14 08:00	2019-06-24 16:00	2019-06-14 08:00	2019-06-24 16:00	2019-06-14 08:00	2019-06-24 16:00	Y				N	UHaXy15u6kitje2FnEtLKg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:38		
+%R	95898	112846	10619	Y			13007			30	30	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-06-10 08:00	2019-06-21 16:00	2019-06-10 08:00	2019-06-21 16:00	2019-06-11 08:00	2019-06-24 16:00	Y				N	ODfKQgChhE+RXoVHPu8XAA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:38		
+%R	95899	112847	10619	Y			13007			24	24	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-06-25 08:00	2019-07-04 16:00	2019-06-25 08:00	2019-07-04 16:00	2019-06-25 08:00	2019-07-04 16:00	Y				N	LSEXujpTh0CsDtcA01A/Gw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:38		
+%R	95900	112848	10619	Y			13006			28	28	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-06-25 08:00	2019-07-03 16:00	2019-06-25 08:00	2019-07-03 16:00	2019-06-26 08:00	2019-07-04 16:00	Y				N	+iECxY4ZTUarJihk+K67Bg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:39		
+%R	95901	112848	10619	Y			13007			7	7	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-06-25 08:00	2019-07-03 16:00	2019-06-25 08:00	2019-07-03 16:00	2019-06-26 08:00	2019-07-04 16:00	Y				N	mwCL54lub0+pNPXKruvdqQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:39		
+%R	95902	112849	10619	Y			13006			35	35	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-05 08:00	2019-07-11 16:00	2019-07-05 08:00	2019-07-11 16:00	2019-07-08 08:00	2019-07-12 16:00	Y				N	muuw5k5DVEqCBh6qgZSmvw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:39		
+%R	95903	112850	10619	Y			13006			6	6	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-05 08:00	2019-07-12 16:00	2019-07-05 08:00	2019-07-12 16:00	2019-07-05 08:00	2019-07-12 16:00	Y				N	Pht6MzlDQky7NcaUHGiVWQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:39		
+%R	95904	112850	10619	Y			13007			30	30	0.625	0	0.625	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-05 08:00	2019-07-12 16:00	2019-07-05 08:00	2019-07-12 16:00	2019-07-05 08:00	2019-07-12 16:00	Y				N	Avbcx5w2jEGwQFfOq5ZZbg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:39		
+%R	95905	112851	10619	Y			13007			30	30	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-12 08:00	2019-07-18 16:00	2019-07-12 08:00	2019-07-18 16:00	2019-07-17 08:00	2019-07-23 16:00	Y				N	OhsTV/WrQUujoPE2uJX9xQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:39		
+%R	95906	112852	10619	Y			13006			14	14	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-19 08:00	2019-07-22 16:00	2019-07-19 08:00	2019-07-22 16:00	2019-07-25 08:00	2019-07-26 16:00	Y				N	s0izG2VZJU+2B7kXLmd0EA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:39		
+%R	95907	112852	10619	Y			13007			2	2	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-19 08:00	2019-07-22 16:00	2019-07-19 08:00	2019-07-22 16:00	2019-07-25 08:00	2019-07-26 16:00	Y				N	mBnzFzRHB0u0if45pn/wDg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:39		
+%R	95908	112853	10619	Y			13006			70	70	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-15 08:00	2019-07-26 16:00	2019-07-15 08:00	2019-07-26 16:00	2019-07-15 08:00	2019-07-26 16:00	Y				N	6Hnee3DycU2fQfWkTzcpgQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:40		
+%R	95909	112853	10619	Y			13007			40	40	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-15 08:00	2019-07-26 16:00	2019-07-15 08:00	2019-07-26 16:00	2019-07-15 08:00	2019-07-26 16:00	Y				N	iub3p12r202m1qRuha7ubA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:40		
+%R	95910	112854	10619	Y			13007			7	7	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	Y				N	7krMm6dgQ0egJgI5Kyh8zw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:40		
+%R	95911	112855	10619	Y			13006			9	9	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-19 08:00	2019-07-23 16:00	2019-07-19 08:00	2019-07-23 16:00	2019-07-24 08:00	2019-07-26 16:00	Y				N	wmRv7O2IrEu9YjHDKlMMgg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:40		
+%R	95912	112855	10619	Y			13007			18	18	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-19 08:00	2019-07-23 16:00	2019-07-19 08:00	2019-07-23 16:00	2019-07-24 08:00	2019-07-26 16:00	Y				N	19q4o+K0E0SqjUCwYQBB5g	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:40		
+%R	95913	112856	10619	Y			13006			4	4	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	Y				N	vId6pIGDZ0S8UKB63usQkw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:40		
+%R	95914	112856	10619	Y			13007			6	6	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	2019-07-29 08:00	2019-07-29 16:00	Y				N	K7ZK0MUIq0qqfQ1HaLndHQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:40		
+%R	95915	112857	10619	Y			13006			15	15	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-30 08:00	2019-08-05 16:00	2019-07-30 08:00	2019-08-05 16:00	2019-07-30 08:00	2019-08-05 16:00	Y				N	3kfN+qSWmkGXXJu8coa0bA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:40		
+%R	95916	112857	10619	Y			13007			20	20	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-30 08:00	2019-08-05 16:00	2019-07-30 08:00	2019-08-05 16:00	2019-07-30 08:00	2019-08-05 16:00	Y				N	a0nyG5yBCE+v7lEBdQSx/A	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:40		
+%R	95917	112873	10619	Y			13006			9	9	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-30 08:00	2019-08-01 16:00	2019-07-30 08:00	2019-08-01 16:00	2019-08-13 08:00	2019-08-15 16:00	Y				N	u2pO7PpY302DzdUWpGknIA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:41		
+%R	95918	112873	10619	Y			13007			9	9	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-07-30 08:00	2019-08-01 16:00	2019-07-30 08:00	2019-08-01 16:00	2019-08-13 08:00	2019-08-15 16:00	Y				N	y1vpTz/8M02413NpSXeTqg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:41		
+%R	95919	112858	10619	Y			13006			4	4	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-08-06 08:00	2019-08-07 16:00	2019-08-06 08:00	2019-08-07 16:00	2019-08-16 08:00	2019-08-19 16:00	Y				N	7KethQ9Bh0qB1kieMoxPBA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:41		
+%R	95920	112858	10619	Y			13007			14	14	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-08-06 08:00	2019-08-07 16:00	2019-08-06 08:00	2019-08-07 16:00	2019-08-16 08:00	2019-08-19 16:00	Y				N	mpyUMJ4xu0yH+8C4n5fPVA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:41		
+%R	95921	112859	10619	Y			13006			70	70	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-08-06 08:00	2019-08-19 16:00	2019-08-06 08:00	2019-08-19 16:00	2019-08-06 08:00	2019-08-19 16:00	Y				N	thNoknn1wkWF/qP9q6xcXA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:42		
+%R	95922	112860	10619	Y			13006			32	32	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-08-30 08:00	2019-09-10 16:00	2019-08-30 08:00	2019-09-10 16:00	2019-08-30 08:00	2019-09-10 16:00	Y				N	9MNAYOvQ1kKnxfwk+94kHQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:42		
+%R	95923	112860	10619	Y			13007			8	8	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-08-30 08:00	2019-09-10 16:00	2019-08-30 08:00	2019-09-10 16:00	2019-08-30 08:00	2019-09-10 16:00	Y				N	qX44q+kjXUyaISQjDhNVLg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:42		
+%R	95924	112861	10619	Y			13006			8	8	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-09-11 08:00	2019-09-12 16:00	2019-09-11 08:00	2019-09-12 16:00	2019-09-13 08:00	2019-09-16 16:00	Y				N	9iIVBJ9wL0uPVrifSZOoBQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:42		
+%R	95925	112862	10619	Y			13007			12	12	0.375	0	0.375	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-09-11 08:00	2019-09-16 16:00	2019-09-11 08:00	2019-09-16 16:00	2019-09-11 08:00	2019-09-16 16:00	Y				N	GLg8jmaBPEWG2hllV9WYxA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:42		
+%R	95926	112863	10619	Y			13007			4	4	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-09-17 08:00	2019-09-18 16:00	2019-09-17 08:00	2019-09-18 16:00	2019-09-17 08:00	2019-09-18 16:00	Y				N	UDj2kDvnyUG1qdXEvwSOAQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:42		
+%R	95927	112864	10619	Y			13007			35	35	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-09-19 08:00	2019-09-25 16:00	2019-09-19 08:00	2019-09-25 16:00	2019-09-19 08:00	2019-09-25 16:00	Y				N	ZRU4T6bUSked8oSy5pBcFw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:43		
+%R	95928	112865	10619	Y			13006			20	20	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-09-26 08:00	2019-10-02 16:00	2019-09-26 08:00	2019-10-02 16:00	2019-09-26 08:00	2019-10-02 16:00	Y				N	jUWS15Gj7UmRwHQ6jc5AjA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:43		
+%R	95929	112865	10619	Y			13007			10	10	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-09-26 08:00	2019-10-02 16:00	2019-09-26 08:00	2019-10-02 16:00	2019-09-26 08:00	2019-10-02 16:00	Y				N	446i0HrIjUWEM6qLQzwbMw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:43		
+%R	95930	112875	10619	Y			13006			24	24	0.5	0	0.5	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-09-19 08:00	2019-09-26 16:00	2019-09-19 08:00	2019-09-26 16:00	2019-10-03 08:00	2019-10-10 16:00	Y				N	mD/WoyF4tUWnsOCcpgGMaQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:43		
+%R	95931	112875	10619	Y			13007			42	42	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-09-19 08:00	2019-09-26 16:00	2019-09-19 08:00	2019-09-26 16:00	2019-10-03 08:00	2019-10-10 16:00	Y				N	XUAJWLPm80mMT7YDVuQWxQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:43		
+%R	95932	112867	10619	Y			13006			12	12	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-10-11 08:00	2019-10-14 16:00	2019-10-11 08:00	2019-10-14 16:00	2019-10-11 08:00	2019-10-14 16:00	Y				N	rR5Pqr8DrkiRQDBt3kx9Cw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:43		
+%R	95933	112867	10619	Y			13007			10	10	0.625	0	0.625	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-10-11 08:00	2019-10-14 16:00	2019-10-11 08:00	2019-10-14 16:00	2019-10-11 08:00	2019-10-14 16:00	Y				N	hnQ1IlQ2A0q6W8SUwTFwzQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:43		
+%R	95934	112868	10619	Y			13006			40	40	0.625	0	0.625	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-10-15 08:00	2019-10-24 16:00	2019-10-15 08:00	2019-10-24 16:00	2019-10-15 08:00	2019-10-24 16:00	Y				N	Oa6rOOMCd0ydT8NPWxsNgQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:43		
+%R	95935	112868	10619	Y			13007			16	16	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-10-15 08:00	2019-10-24 16:00	2019-10-15 08:00	2019-10-24 16:00	2019-10-15 08:00	2019-10-24 16:00	Y				N	k+Hz06MlTk+E483J91NoXA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:44		
+%R	95936	112871	10619	Y			13006			4	4	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-01 08:00	2019-11-06 16:00	2019-11-01 08:00	2019-11-06 16:00	2019-11-01 08:00	2019-11-06 16:00	Y				N	uokPhCvJyUKHOIp3hn5rBg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:44		
+%R	95937	112872	10619	Y			13006			10	10	0.625	0	0.625	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-01 08:00	2019-11-04 16:00	2019-11-01 08:00	2019-11-04 16:00	2019-11-08 08:00	2019-11-11 16:00	Y				N	Op1I3xUNgE2+yRM7T3PXsg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:44		
+%R	95938	112872	10619	Y			13007			10	10	0.625	0	0.625	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-01 08:00	2019-11-04 16:00	2019-11-01 08:00	2019-11-04 16:00	2019-11-08 08:00	2019-11-11 16:00	Y				N	uKaDWNhE1UK7X5loI5rfQw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:44		
+%R	95939	112877	10619	Y			13006			35	35	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-07 08:00	2019-11-13 16:00	2019-11-07 08:00	2019-11-13 16:00	2019-11-12 08:00	2019-11-18 16:00	Y				N	e6EB/WlyMkCmTiWGBhyLOg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95940	112877	10619	Y			13007			35	35	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-07 08:00	2019-11-13 16:00	2019-11-07 08:00	2019-11-13 16:00	2019-11-12 08:00	2019-11-18 16:00	Y				N	ZOiEeL7uKUyvfUPrNOmkyg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95941	112878	10619	Y			13006			64	64	1	0	1	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-07 08:00	2019-11-18 16:00	2019-11-07 08:00	2019-11-18 16:00	2019-11-07 08:00	2019-11-18 16:00	Y				N	pfRxw9hjCkeQ/khHPb05lw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc				
+%R	95942	112879	10619	Y			13006			14	14	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-19 08:00	2019-11-27 16:00	2019-11-19 08:00	2019-11-27 16:00	2019-11-19 08:00	2019-11-27 16:00	Y				N	6O4lINjhSEKRGQuE9rh5dg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95943	112879	10619	Y			13007			49	49	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-19 08:00	2019-11-27 16:00	2019-11-19 08:00	2019-11-27 16:00	2019-11-19 08:00	2019-11-27 16:00	Y				N	DFvex+CDaUa+SNVZ8/JMwg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95944	112886	10619	Y			13006			100	100	1.25	0	1.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-28 08:00	2019-12-11 16:00	2019-11-28 08:00	2019-12-11 16:00	2019-11-28 08:00	2019-12-11 16:00	Y				N	S8czjOTnkUanWXJYMp5jwg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95945	112886	10619	Y			13007			80	80	1	0	1	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-11-28 08:00	2019-12-11 16:00	2019-11-28 08:00	2019-12-11 16:00	2019-11-28 08:00	2019-12-11 16:00	Y				N	+axZ56O6gUirJQC5HgGt/w	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95946	112880	10619	Y			13006			36	36	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-12-12 08:00	2019-12-19 16:00	2019-12-12 08:00	2019-12-19 16:00	2019-12-12 08:00	2019-12-19 16:00	Y				N	wbdrAekDIEO1W+1SvqidBA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95947	112880	10619	Y			13007			6	6	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-12-12 08:00	2019-12-19 16:00	2019-12-12 08:00	2019-12-19 16:00	2019-12-12 08:00	2019-12-19 16:00	Y				N	CvZCaSL/okWSllQEmAfPAQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95948	112881	10619	Y			13006			18	18	0.75	0	0.75	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-12-20 08:00	2019-12-24 16:00	2019-12-20 08:00	2019-12-24 16:00	2019-12-20 08:00	2019-12-24 16:00	Y				N	Ogv2mPQMUEi0O9crCo7oOQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95949	112881	10619	Y			13007			15	15	0.625	0	0.625	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-12-20 08:00	2019-12-24 16:00	2019-12-20 08:00	2019-12-24 16:00	2019-12-20 08:00	2019-12-24 16:00	Y				N	AkYwrkmndUebVVXJeuQ9sw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95950	112882	10619	Y			13006			8	8	0.125	0	0.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-12-25 08:00	2020-01-03 16:00	2019-12-25 08:00	2020-01-03 16:00	2019-12-25 08:00	2020-01-03 16:00	Y				N	GXaemnPhv0m/pHDDlcOViw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95951	112882	10619	Y			13007			16	16	0.25	0	0.25	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-12-25 08:00	2020-01-03 16:00	2019-12-25 08:00	2020-01-03 16:00	2019-12-25 08:00	2020-01-03 16:00	Y				N	3nlMgynZ6kWbyobEJvEvDw	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95952	112883	10619	Y			13006			63	63	1.125	0	1.125	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-12-25 08:00	2020-01-02 16:00	2019-12-25 08:00	2020-01-02 16:00	2019-12-26 08:00	2020-01-03 16:00	Y				N	cmrzxfkfa0eJRuETkdMU9A	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95953	112883	10619	Y			13007			56	56	1	0	1	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2019-12-25 08:00	2020-01-02 16:00	2019-12-25 08:00	2020-01-02 16:00	2019-12-26 08:00	2020-01-03 16:00	Y				N	Ox4JrUpwYEeAHUiY18NjUA	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:45		
+%R	95954	112884	10619	Y			13006			28	28	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2020-01-06 08:00	2020-01-09 16:00	2020-01-06 08:00	2020-01-09 16:00	2020-01-06 08:00	2020-01-09 16:00	Y				N	YM2QLO2VaUu0hEf0ZuXGqg	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:46		
+%R	95955	112884	10619	Y			13007			28	28	0.875	0	0.875	0	0	0		0.0000	0.0000	0.0000	0.0000	0.0000			2020-01-06 08:00	2020-01-09 16:00	2020-01-06 08:00	2020-01-09 16:00	2020-01-06 08:00	2020-01-09 16:00	Y				N	vJ1QkNatjEqrgY2PTeqgJQ	COST_PER_QTY	0.0000	0		RT_Labor	ST_Rsrc	admin	2019-03-04 16:46		
+%T	TASKACTV
+%F	task_id	actv_code_type_id	actv_code_id	proj_id
+%R	112812	6400	22238	10619
+%R	112812	6401	22276	10619
+%R	112812	6402	22279	10619
+%R	112812	6403	22312	10619
+%R	112813	6400	22248	10619
+%R	112813	6401	22277	10619
+%R	112813	6402	22283	10619
+%R	112813	6403	22313	10619
+%R	112814	6400	22248	10619
+%R	112814	6401	22277	10619
+%R	112814	6402	22283	10619
+%R	112814	6403	22313	10619
+%R	112815	6400	22274	10619
+%R	112815	6401	22276	10619
+%R	112815	6402	22286	10619
+%R	112815	6403	22314	10619
+%R	112816	6400	22264	10619
+%R	112816	6401	22277	10619
+%R	112816	6402	22300	10619
+%R	112816	6403	22315	10619
+%R	112817	6400	22268	10619
+%R	112817	6401	22277	10619
+%R	112817	6402	22301	10619
+%R	112817	6403	22316	10619
+%R	112818	6400	22255	10619
+%R	112818	6401	22276	10619
+%R	112818	6402	22310	10619
+%R	112818	6403	22317	10619
+%R	112819	6400	22245	10619
+%R	112819	6401	22277	10619
+%R	112819	6402	22285	10619
+%R	112819	6403	22318	10619
+%R	112820	6400	22248	10619
+%R	112820	6401	22277	10619
+%R	112820	6402	22283	10619
+%R	112820	6403	22319	10619
+%R	112821	6400	22270	10619
+%R	112821	6401	22276	10619
+%R	112821	6402	22305	10619
+%R	112821	6403	22320	10619
+%R	112822	6400	22267	10619
+%R	112822	6401	22276	10619
+%R	112822	6402	22301	10619
+%R	112822	6403	22321	10619
+%R	112823	6400	22248	10619
+%R	112823	6401	22276	10619
+%R	112823	6402	22283	10619
+%R	112823	6403	22322	10619
+%R	112824	6400	22266	10619
+%R	112824	6401	22277	10619
+%R	112824	6402	22309	10619
+%R	112824	6403	22323	10619
+%R	112825	6400	22248	10619
+%R	112825	6401	22276	10619
+%R	112825	6402	22283	10619
+%R	112825	6403	22324	10619
+%R	112826	6400	22272	10619
+%R	112826	6401	22276	10619
+%R	112826	6402	22302	10619
+%R	112826	6403	22325	10619
+%R	112827	6400	22268	10619
+%R	112827	6401	22277	10619
+%R	112827	6402	22301	10619
+%R	112827	6403	22326	10619
+%R	112828	6400	22272	10619
+%R	112828	6401	22278	10619
+%R	112828	6402	22302	10619
+%R	112828	6403	22325	10619
+%R	112829	6400	22272	10619
+%R	112829	6401	22277	10619
+%R	112829	6402	22302	10619
+%R	112829	6403	22328	10619
+%R	112830	6400	22254	10619
+%R	112830	6401	22278	10619
+%R	112830	6402	22307	10619
+%R	112830	6403	22329	10619
+%R	112831	6400	22268	10619
+%R	112831	6401	22277	10619
+%R	112831	6402	22301	10619
+%R	112831	6403	22326	10619
+%R	112832	6400	22256	10619
+%R	112832	6401	22277	10619
+%R	112832	6402	22293	10619
+%R	112832	6403	22330	10619
+%R	112833	6400	22262	10619
+%R	112833	6401	22276	10619
+%R	112833	6402	22297	10619
+%R	112833	6403	22331	10619
+%R	112834	6400	22273	10619
+%R	112834	6401	22276	10619
+%R	112834	6402	22304	10619
+%R	112834	6403	22332	10619
+%R	112835	6400	22263	10619
+%R	112835	6401	22276	10619
+%R	112835	6402	22298	10619
+%R	112835	6403	22333	10619
+%R	112836	6400	22269	10619
+%R	112836	6401	22276	10619
+%R	112836	6402	22303	10619
+%R	112836	6403	22334	10619
+%R	112837	6400	22258	10619
+%R	112837	6401	22276	10619
+%R	112837	6402	22291	10619
+%R	112837	6403	22335	10619
+%R	112838	6400	22248	10619
+%R	112838	6401	22276	10619
+%R	112838	6402	22283	10619
+%R	112838	6403	22313	10619
+%R	112839	6400	22261	10619
+%R	112839	6401	22277	10619
+%R	112839	6402	22308	10619
+%R	112839	6403	22336	10619
+%R	112840	6400	22248	10619
+%R	112840	6401	22277	10619
+%R	112840	6402	22283	10619
+%R	112840	6403	22359	10619
+%R	112841	6400	22243	10619
+%R	112841	6401	22276	10619
+%R	112841	6402	22294	10619
+%R	112841	6403	22358	10619
+%R	112842	6400	22261	10619
+%R	112842	6401	22276	10619
+%R	112842	6402	22294	10619
+%R	112842	6403	22327	10619
+%R	112843	6400	22248	10619
+%R	112843	6401	22276	10619
+%R	112843	6402	22283	10619
+%R	112843	6403	22313	10619
+%R	112844	6400	22257	10619
+%R	112844	6401	22276	10619
+%R	112844	6402	22301	10619
+%R	112844	6403	22337	10619
+%R	112845	6400	22266	10619
+%R	112845	6401	22277	10619
+%R	112845	6402	22296	10619
+%R	112845	6403	22338	10619
+%R	112846	6400	22273	10619
+%R	112846	6401	22277	10619
+%R	112846	6402	22304	10619
+%R	112846	6403	22332	10619
+%R	112847	6400	22268	10619
+%R	112847	6401	22277	10619
+%R	112847	6402	22301	10619
+%R	112847	6403	22326	10619
+%R	112848	6400	22266	10619
+%R	112848	6401	22277	10619
+%R	112848	6402	22296	10619
+%R	112848	6403	22360	10619
+%R	112849	6400	22253	10619
+%R	112849	6401	22277	10619
+%R	112849	6402	22294	10619
+%R	112849	6403	22339	10619
+%R	112850	6400	22255	10619
+%R	112850	6401	22278	10619
+%R	112850	6402	22292	10619
+%R	112850	6403	22361	10619
+%R	112851	6400	22252	10619
+%R	112851	6401	22277	10619
+%R	112851	6402	22290	10619
+%R	112851	6403	22341	10619
+%R	112852	6400	22242	10619
+%R	112852	6401	22277	10619
+%R	112852	6402	22311	10619
+%R	112852	6403	22342	10619
+%R	112853	6400	22271	10619
+%R	112853	6401	22277	10619
+%R	112853	6402	22306	10619
+%R	112853	6403	22362	10619
+%R	112854	6400	22244	10619
+%R	112854	6401	22277	10619
+%R	112854	6402	22280	10619
+%R	112854	6403	22343	10619
+%R	112855	6400	22250	10619
+%R	112855	6401	22276	10619
+%R	112855	6402	22286	10619
+%R	112855	6403	22363	10619
+%R	112856	6400	22239	10619
+%R	112856	6401	22276	10619
+%R	112856	6402	22281	10619
+%R	112856	6403	22364	10619
+%R	112857	6400	22258	10619
+%R	112857	6401	22277	10619
+%R	112857	6402	22291	10619
+%R	112857	6403	22335	10619
+%R	112858	6400	22241	10619
+%R	112858	6401	22276	10619
+%R	112858	6402	22282	10619
+%R	112858	6403	22345	10619
+%R	112859	6400	22273	10619
+%R	112859	6401	22276	10619
+%R	112859	6402	22304	10619
+%R	112859	6403	22365	10619
+%R	112860	6400	22265	10619
+%R	112860	6401	22277	10619
+%R	112860	6402	22301	10619
+%R	112860	6403	22346	10619
+%R	112861	6400	22248	10619
+%R	112861	6401	22276	10619
+%R	112861	6402	22283	10619
+%R	112861	6403	22343	10619
+%R	112862	6400	22254	10619
+%R	112862	6401	22276	10619
+%R	112862	6402	22284	10619
+%R	112862	6403	22347	10619
+%R	112863	6400	22242	10619
+%R	112863	6401	22277	10619
+%R	112863	6402	22283	10619
+%R	112863	6403	22365	10619
+%R	112864	6400	22251	10619
+%R	112864	6401	22276	10619
+%R	112864	6402	22284	10619
+%R	112864	6403	22348	10619
+%R	112865	6400	22252	10619
+%R	112865	6401	22276	10619
+%R	112865	6402	22289	10619
+%R	112865	6403	22349	10619
+%R	112866	6400	22261	10619
+%R	112866	6401	22276	10619
+%R	112866	6402	22294	10619
+%R	112866	6403	22327	10619
+%R	112867	6400	22248	10619
+%R	112867	6401	22277	10619
+%R	112867	6402	22283	10619
+%R	112867	6403	22313	10619
+%R	112868	6400	22268	10619
+%R	112868	6401	22277	10619
+%R	112868	6402	22301	10619
+%R	112868	6403	22326	10619
+%R	112869	6400	22261	10619
+%R	112869	6401	22277	10619
+%R	112869	6402	22294	10619
+%R	112869	6403	22351	10619
+%R	112870	6400	22254	10619
+%R	112870	6401	22277	10619
+%R	112870	6402	22284	10619
+%R	112870	6403	22335	10619
+%R	112871	6400	22258	10619
+%R	112871	6401	22277	10619
+%R	112871	6402	22291	10619
+%R	112871	6403	22347	10619
+%R	112872	6400	22240	10619
+%R	112872	6401	22276	10619
+%R	112872	6402	22280	10619
+%R	112872	6403	22366	10619
+%R	112873	6400	22247	10619
+%R	112873	6401	22276	10619
+%R	112873	6402	22288	10619
+%R	112873	6403	22344	10619
+%R	112874	6400	22268	10619
+%R	112874	6401	22276	10619
+%R	112874	6402	22301	10619
+%R	112874	6403	22326	10619
+%R	112875	6400	22261	10619
+%R	112875	6401	22276	10619
+%R	112875	6402	22294	10619
+%R	112875	6403	22350	10619
+%R	112876	6400	22244	10619
+%R	112876	6401	22276	10619
+%R	112876	6402	22280	10619
+%R	112876	6403	22352	10619
+%R	112877	6400	22252	10619
+%R	112877	6401	22276	10619
+%R	112877	6402	22290	10619
+%R	112877	6403	22341	10619
+%R	112878	6400	22268	10619
+%R	112878	6401	22276	10619
+%R	112878	6402	22301	10619
+%R	112878	6403	22326	10619
+%R	112879	6400	22259	10619
+%R	112879	6401	22276	10619
+%R	112879	6402	22295	10619
+%R	112879	6403	22353	10619
+%R	112880	6400	22261	10619
+%R	112880	6401	22276	10619
+%R	112880	6402	22294	10619
+%R	112880	6403	22327	10619
+%R	112881	6400	22246	10619
+%R	112881	6401	22277	10619
+%R	112881	6402	22287	10619
+%R	112881	6403	22354	10619
+%R	112882	6400	22268	10619
+%R	112882	6401	22276	10619
+%R	112882	6402	22301	10619
+%R	112882	6403	22326	10619
+%R	112883	6400	22260	10619
+%R	112883	6401	22276	10619
+%R	112883	6402	22299	10619
+%R	112883	6403	22356	10619
+%R	112884	6400	22249	10619
+%R	112884	6401	22276	10619
+%R	112884	6402	22288	10619
+%R	112884	6403	22367	10619
+%R	112885	6400	22238	10619
+%R	112885	6401	22275	10619
+%R	112885	6402	22279	10619
+%R	112885	6403	22312	10619
+%R	112886	6400	22273	10619
+%R	112886	6401	22276	10619
+%R	112886	6402	22304	10619
+%R	112886	6403	22365	10619
+%E
