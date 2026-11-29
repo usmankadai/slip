@@ -209,6 +209,11 @@ export function App() {
   const [reopening, setReopening] = useState<'checking' | 'reopening' | 'failed' | ''>(
     SHOW_HARNESS ? '' : 'checking',
   );
+  /** "Could not reopen" is about the old pair: it goes once the planner loads something else. */
+  const clearFailedReopen = useCallback(
+    () => setReopening((now) => (now === 'failed' ? '' : now)),
+    [],
+  );
   const [reopeningName, setReopeningName] = useState('');
   useEffect(() => {
     if (SHOW_HARNESS) return;
@@ -497,7 +502,7 @@ export function App() {
               </Notice>
             </div>
           ) : null}
-          <ImportScreen onCompare={compare} />
+          <ImportScreen onCompare={compare} onStarted={clearFailedReopen} />
         </div>
       )}
       {pair && !reopening ? (

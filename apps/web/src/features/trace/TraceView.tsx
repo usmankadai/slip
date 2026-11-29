@@ -10,6 +10,29 @@ import {
 } from './model.ts';
 import styles from './trace.module.css';
 
+/** "65 working days", "1 working day", "2.5 working days": for a sentence, where "+65d" reads oddly. */
+export function workingDaysWords(days: number): string {
+  const size = Math.round(Math.abs(days) * 10) / 10;
+  return `${size.toLocaleString('en-GB', { maximumFractionDigits: 1 })} working ${size === 1 ? 'day' : 'days'}`;
+}
+
+/** The part of the slip the causes do not account for, said as a fact rather than as a minus. */
+export function unexplainedWords(gap: number): string {
+  if (gap > 0) {
+    return `${workingDaysWords(gap)} of the slip ${Math.round(gap * 10) === 10 ? 'is' : 'are'} not explained by these activities.`;
+  }
+  return `These causes add up to ${workingDaysWords(gap)} more than the slip.`;
+}
+
+/** The small causes folded into one line. */
+export function minorWords(count: number, under: number, days: number): string {
+  const many = count === 1 ? '1 more activity' : `${count} more activities`;
+  const each = count === 1 ? `under ${under} days` : `each under ${under} days`;
+  return Math.abs(days) < 0.05
+    ? `${many}, ${each}: together they cancel out.`
+    : `${many}, ${each}, ${formatDelta(days)} together.`;
+}
+
 export interface TraceTarget {
   code: string;
   name: string;
@@ -127,7 +150,7 @@ function Ready({ trace }: { trace: Trace }) {
           {Math.abs(trace.slipDays) < 0.05
             ? 'This activity finishes when it did in the last update. There is no slip to explain.'
             : 'Slip found no activity on the driving path that added to this slip.'}
-          {trace.unexplained ? ` ${formatDelta(trace.unexplained)} is not explained.` : ''}
+          {trace.unexplained ? ` ${unexplainedWords(trace.unexplained)}` : ''}
         </p>
       </section>
     );
@@ -169,7 +192,7 @@ function Ready({ trace }: { trace: Trace }) {
           <p className={styles.foot}>
             {showMinor
               ? `Including ${plural(trace.minor.length, 'activity', 'activities')} under ${MINOR_DAYS} days each.`
-              : `${plural(trace.minor.length, 'more activity', 'more activities')}, each under ${MINOR_DAYS} days, ${formatDelta(trace.minorDays)} in all.`}{' '}
+              : minorWords(trace.minor.length, MINOR_DAYS, trace.minorDays)}{' '}
             <Button
               variant="quiet"
               aria-expanded={showMinor}
@@ -181,9 +204,7 @@ function Ready({ trace }: { trace: Trace }) {
         ) : null}
         <p className={styles.foot}>
           Share is each cause&apos;s part of the slip that was added.
-          {trace.unexplained
-            ? ` ${formatDelta(trace.unexplained)} of the slip is not explained by these activities.`
-            : ''}
+          {trace.unexplained ? ` ${unexplainedWords(trace.unexplained)}` : ''}
         </p>
       </section>
 
@@ -233,7 +254,7 @@ export function TraceView({
             {target.name || 'Activity with no name'}{' '}
             <span className={styles.titleCode}>{target.code}</span>
             {slip !== null && Math.abs(slip) >= 0.05
-              ? ` finishes ${formatDelta(slip)} ${slip > 0 ? 'later' : 'earlier'}`
+              ? ` finishes ${workingDaysWords(slip)} ${slip > 0 ? 'later' : 'earlier'}`
               : ''}
           </h1>
           <p className={styles.period}>

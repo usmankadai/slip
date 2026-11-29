@@ -5,6 +5,7 @@ import {
   escapeMarkdown,
   generateBlocks,
   markOf,
+  namesFor,
   ownBlock,
   toMarkdown,
   type Block,
@@ -273,5 +274,21 @@ describe('Markdown export', () => {
     );
     // An empty paragraph of the planner's own is left out.
     expect(markdown.match(/## Your note/g)).toHaveLength(1);
+  });
+});
+
+describe('naming activities in a sentence', () => {
+  it('adds the code only where two activities share a name', () => {
+    expect(
+      namesFor([
+        { name: 'Excavate platform edge, section 2', code: 'P07-A002-STN-0100' },
+        { name: 'Test cable troughing, section 2', code: 'P07-A002-OLE-0050' },
+        { name: 'Excavate platform edge, section 2', code: 'P07-A002-OLE-0220' },
+      ]),
+    ).toEqual([
+      'Excavate platform edge, section 2 P07-A002-STN-0100',
+      'Test cable troughing, section 2',
+      'Excavate platform edge, section 2 P07-A002-OLE-0220',
+    ]);
   });
 });

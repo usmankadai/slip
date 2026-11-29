@@ -172,6 +172,21 @@ describe('compareHealth', () => {
     expect(lags.worse[0]!.change).toBe('+1.0 points (+1 relationship)');
   });
 
+  it('says plainly when the share rises while fewer activities fail', () => {
+    const missing = compareHealth(
+      [check(1, { pass: false, value: 15.2, count: 120 })],
+      [check(1, { pass: false, value: 15.6, count: 105 })],
+    );
+    expect(missing.worse[0]!.change).toBe('+0.4 points as a share, though 15 fewer activities');
+    const lags = compareHealth(
+      [check(3, { pass: true, value: 4, count: 10 })],
+      [check(3, { pass: true, value: 3.5, count: 12 })],
+    );
+    expect(lags.better[0]?.change ?? lags.rest[0]!.change).toBe(
+      '−0.5 points as a share, though 2 more relationships',
+    );
+  });
+
   it('has a headline for every outcome', () => {
     expect(healthHeadline(compareHealth([check(1)], [check(1)]))).toBe(
       'No check got worse or better',

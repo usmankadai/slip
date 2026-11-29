@@ -2,6 +2,26 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 29 November 2026: the copy fixes from the design review
+
+**Done**
+
+Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.md):
+
+- **Import:** a line on what Slip is above the two slots until a file is loaded; "Generate a sample pair" is a button rather than a link; "Slip could not reopen" goes once something else starts loading.
+- **Trace:** "finishes 65 working days later" in place of "finishes +65d later"; "These causes add up to 2 working days more than the slip" in place of "−2d of the slip is not explained"; small causes that cancel out say so instead of "0d in all".
+- **Health:** a share that rises while fewer activities fail now says "+0.4 points as a share, though 15 fewer activities"; the pass or fail column follows the figures.
+- **Narrative:** where two activities in one sentence share a name, each has its code beside it.
+- Checked in the app; tests for each wording.
+
+**Usman decided or designed**
+
+- To fix findings 5 to 8, with the wording the review proposed.
+
+**The agent (Claude) generated**
+
+- The wording, the code and the tests. One change from the proposal: the trace does not say why the causes add up to more than the slip, because it cannot know; it says only that they do.
+
 ## 29 November 2026: a design review, and three fixes from it
 
 **Done**

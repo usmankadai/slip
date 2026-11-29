@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { TraceEnd } from '@slip/engine';
 import { ALWAYS_LISTED, buildTrace, passedOnSentence, type TraceInput } from './model.ts';
+import { minorWords, unexplainedWords, workingDaysWords } from './TraceView.tsx';
 
 /** A straight path of activities 10, 11, 12, ... leading to the milestone, activity 1. */
 function chain(own: number[], extra: Partial<TraceInput> = {}): TraceInput {
@@ -155,5 +156,31 @@ describe('the driving path', () => {
     expect(
       buildTrace({ ...input, slipDays }).path.find((step) => step.code === 'A11')?.inherited,
     ).toBeNull();
+  });
+});
+
+describe('the trace in words', () => {
+  it('writes slip in working days in a sentence, not as +65d', () => {
+    expect(workingDaysWords(65)).toBe('65 working days');
+    expect(workingDaysWords(-1)).toBe('1 working day');
+    expect(workingDaysWords(2.5)).toBe('2.5 working days');
+  });
+
+  it('says what the causes do not account for as a fact, not as a minus', () => {
+    expect(unexplainedWords(3)).toBe(
+      '3 working days of the slip are not explained by these activities.',
+    );
+    expect(unexplainedWords(1)).toBe(
+      '1 working day of the slip is not explained by these activities.',
+    );
+    expect(unexplainedWords(-2)).toBe('These causes add up to 2 working days more than the slip.');
+  });
+
+  it('folds the small causes into a line that reads when they cancel out', () => {
+    expect(minorWords(3, 3, 0)).toBe(
+      '3 more activities, each under 3 days: together they cancel out.',
+    );
+    expect(minorWords(2, 3, 2)).toBe('2 more activities, each under 3 days, +2d together.');
+    expect(minorWords(1, 3, -1)).toBe('1 more activity, under 3 days, −1d together.');
   });
 });
