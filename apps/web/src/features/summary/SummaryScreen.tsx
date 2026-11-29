@@ -16,8 +16,6 @@ export function SummaryScreen({
   onChanges,
   onTrace,
   onHealth,
-  onNarrative,
-  onAudit,
   appliedEdits,
   droppedEdits,
   onUndoEdits,
@@ -27,8 +25,6 @@ export function SummaryScreen({
   onChanges: (kind: ChangeKind) => void;
   onTrace: (target: TraceTarget) => void;
   onHealth: () => void;
-  onNarrative: () => void;
-  onAudit: () => void;
   /** Changes the planner approved that are in force. */
   appliedEdits: number;
   /** Saved changes that could not be applied when the pair was opened. */
@@ -58,8 +54,6 @@ export function SummaryScreen({
       onChanges={onChanges}
       onTrace={onTrace}
       onHealth={onHealth}
-      onNarrative={onNarrative}
-      onAudit={onAudit}
     />
   );
 }

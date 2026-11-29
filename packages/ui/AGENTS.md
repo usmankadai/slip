@@ -47,6 +47,7 @@ Each has a contract in its README. The one-line version:
 | `Dialog`           | Something opened to read or answer, then closed to go back: where your data goes                                                   | A message that should stay on screen; activity detail beside the grid |
 | `TabBar`           | Switching what one panel shows, between parts about the same thing; the first tab holds the answer                                 | Filtering a list; moving between screens                              |
 | `MentionInput`     | The assistant's question box: `#` lists activities and WBS, and writes the chosen one into the text                                | Searching a screen; picking from a fixed set                          |
+| `AppBar`           | The frame of every screen once a pair is open: project, pair, the screens as tabs, Ask                                             | Switching what one panel shows; the import screen                     |
 
 ## Density
 

@@ -2,7 +2,20 @@
   min-height: 100vh;
   display: grid;
   grid-template-rows: 1fr auto;
+}
+
+/* With a pair open the top bar is the first row (exploration 13, option A). */
+.framed {
+  grid-template-rows: auto 1fr auto;
+  /* The bar and its rule, for screens that fill the window to take off their height. */
+  --app-bar-height: calc(var(--space-8) + var(--space-4) + 1px);
+}
+
+/* The screens: one shows, the changes grid may wait out of sight behind a trace. */
+.area {
   position: relative;
+  display: grid;
+  min-width: 0;
 }
 
 .inPlace {

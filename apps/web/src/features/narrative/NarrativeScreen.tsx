@@ -29,7 +29,6 @@ export function NarrativeScreen({
   blocks,
   onBlocks,
   onEvidence,
-  onBack,
   onAudit,
   saved,
   restoring,
@@ -39,7 +38,6 @@ export function NarrativeScreen({
   blocks: Block[] | null;
   onBlocks: (update: (blocks: Block[]) => Block[]) => void;
   onEvidence: (evidence: Evidence) => void;
-  onBack: () => void;
   /** Records something the planner did, in the audit log. */
   onAudit: (type: AuditType, summary: string) => void;
   /** Whether the paragraphs are kept in this browser: null while not known yet. */
@@ -163,7 +161,6 @@ export function NarrativeScreen({
       }}
       onEvidence={onEvidence}
       onRetry={write}
-      onBack={onBack}
       saved={saved}
     />
   );

@@ -12,7 +12,7 @@ import { NarrativeScreen } from './features/narrative/NarrativeScreen.tsx';
 import { SummaryScreen, type ComparedPair } from './features/summary/SummaryScreen.tsx';
 import { TraceScreen } from './features/trace/TraceScreen.tsx';
 import type { TraceTarget } from './features/trace/TraceView.tsx';
-import { count } from './shared/format.ts';
+import { count, longDate } from './shared/format.ts';
 import { appendAudit, type AuditType } from './storage/auditLog.ts';
 import { askToPersist, pairKey } from './storage/db.ts';
 import { reopenSchedule } from './storage/reopen.ts';
@@ -30,12 +30,21 @@ import {
   type UrlView,
 } from './app/urlState.ts';
 import { NONE } from '@slip/xer';
-import { Button, Notice } from '@slip/ui';
+import { AppBar, Button, Notice } from '@slip/ui';
 import { loadNarrative, saveNarrative } from './storage/narrativeStore.ts';
 import styles from './App.module.css';
 
 /** Loaded the first time it is shown, so it adds nothing to the page until then. */
 const PerformanceHud = lazy(() => import('./app/hud/PerformanceHud.tsx'));
+
+/** The screens in the top bar, in the order of the flow. */
+const SCREENS = [
+  { id: 'summary', label: 'Summary' },
+  { id: 'changes', label: 'Changes' },
+  { id: 'health', label: 'Health' },
+  { id: 'finish', label: 'Finish update' },
+] as const;
+type Screen = (typeof SCREENS)[number]['id'];
 
 /** True when a key press is meant for a text field, not for a shortcut. */
 const typing = (target: EventTarget | null) =>
@@ -95,6 +104,13 @@ export function App() {
   const [trace, setTrace] = useState<TraceTarget | null>(null);
   /** True while the activity log is showing. */
   const [auditOpen, setAuditOpen] = useState(false);
+  /** True while the assistant's panel is open. Ask is in the top bar. */
+  const [asking, setAsking] = useState(false);
+  /** The changes grid as the planner last left it, so its tab opens it again the same way. */
+  const lastChanges = useRef<typeof changes>(null);
+  useEffect(() => {
+    if (changes) lastChanges.current = changes;
+  }, [changes]);
   /** The key work is saved under: the two files and the project read from each. */
   const key = pair ? pairKey(pair.a, pair.b) : '';
   /** True while a saved narrative for this pair is being looked for. */
@@ -347,6 +363,33 @@ export function App() {
         log('incomplete-used', `Used update ${name} as it is, though the file stopped early.`);
     }
   };
+  /** The screen beneath anything opened over it: what the top bar's tabs say. */
+  const screenNow: Screen = changes
+    ? 'changes'
+    : narrative
+      ? 'finish'
+      : health
+        ? 'health'
+        : 'summary';
+  /** Shows one screen, as its tab in the top bar asks (exploration 13, option A). */
+  const showScreen = (screen: Screen) => {
+    setTrace(null);
+    setAuditOpen(false);
+    if (screen === 'changes') {
+      setChanges((open) => open ?? lastChanges.current ?? { kind: 'all' });
+    } else {
+      setChanges(null);
+    }
+    setHealth(screen === 'health');
+    setNarrative(screen === 'finish');
+  };
+  const closePair = () => {
+    void clearOpenPair();
+    setPair(null);
+    setAsking(false);
+  };
+  const screenLabel = SCREENS.find((screen) => screen.id === screenNow)!.label;
+
   if (SHOW_HARNESS) {
     return (
       <main>
@@ -356,163 +399,183 @@ export function App() {
     );
   }
   return (
-    <div className={styles.shell}>
-      {pair && trace ? (
-        <TraceScreen
-          key={edits.version}
-          projectName={pair.b.projectName}
-          target={trace}
-          backLabel={changes ? 'changes' : 'summary'}
-          onBack={() => setTrace(null)}
+    <div className={`${styles.shell} ${pair && !reopening ? styles.framed : ''}`}>
+      {pair && !reopening ? (
+        <AppBar
+          project={pair.b.projectName}
+          pair={`${longDate(pair.b.dataDate)} against ${longDate(pair.a.dataDate)}`}
+          screens={SCREENS}
+          current={trace || auditOpen ? null : screenNow}
+          onScreen={showScreen}
+          onChangeFiles={closePair}
+          path={
+            auditOpen
+              ? { from: screenLabel, onBack: () => setAuditOpen(false), here: 'Activity log' }
+              : trace
+                ? {
+                    from: screenLabel,
+                    onBack: () => setTrace(null),
+                    here: `Trace of ${trace.name || trace.code}`,
+                  }
+                : null
+          }
+          actions={
+            <>
+              <Button
+                variant="quiet"
+                onClick={() => {
+                  setTrace(null);
+                  setAuditOpen(true);
+                }}
+              >
+                Activity log
+              </Button>
+              <Button variant="primary" aria-expanded={asking} onClick={() => setAsking(!asking)}>
+                Ask
+              </Button>
+            </>
+          }
         />
       ) : null}
-      {pair && changes ? (
-        // Kept in place, out of sight, while a trace is open, so the planner comes back to
-        // the same rows, selection and scroll position.
-        <div className={trace ? styles.setAside : styles.inPlace}>
-          <ChangesScreen
+      <div className={styles.area}>
+        {pair && trace && !auditOpen ? (
+          <TraceScreen key={edits.version} projectName={pair.b.projectName} target={trace} />
+        ) : null}
+        {pair && changes ? (
+          // Kept in place, out of sight, while a trace is open, so the planner comes back to
+          // the same rows, selection and scroll position.
+          <div className={trace || auditOpen ? styles.setAside : styles.inPlace}>
+            <ChangesScreen
+              key={edits.version}
+              pair={pair}
+              initialKind={changes.kind}
+              check={changes.check}
+              initialText={changes.text}
+              initialSelected={changes.sel}
+              initialGrid={changes.grid}
+              onGrid={(grid) =>
+                setChanges((open) => {
+                  if (!open) return open;
+                  const next = { ...open };
+                  if (Object.keys(grid).length > 0) next.grid = grid;
+                  else delete next.grid;
+                  return next;
+                })
+              }
+              onSelect={(code) =>
+                setChanges((open) => {
+                  if (!open || open.sel === (code ?? undefined)) return open;
+                  const next = { ...open };
+                  if (code) next.sel = code;
+                  else delete next.sel;
+                  return next;
+                })
+              }
+              onTrace={setTrace}
+              onFilter={({ kind, check, code }) =>
+                setChanges((open) =>
+                  open
+                    ? {
+                        kind,
+                        ...(check && open.check ? { check: open.check } : {}),
+                        ...(code && open.text ? { text: open.text } : {}),
+                        ...(open.sel ? { sel: open.sel } : {}),
+                        ...(open.grid ? { grid: open.grid } : {}),
+                      }
+                    : open,
+                )
+              }
+            />
+          </div>
+        ) : null}
+        {pair && narrative && !changes && !trace && !auditOpen ? (
+          <NarrativeScreen
+            pair={pair}
+            blocks={blocks}
+            onBlocks={onBlocks}
+            onEvidence={openEvidence}
+            onAudit={audit}
+            saved={saved}
+            restoring={restoring}
+          />
+        ) : null}
+        {pair && auditOpen ? <AuditScreen pair={pair} pairKey={key} persisted={persisted} /> : null}
+        {pair && health && !narrative && !changes && !trace && !auditOpen ? (
+          <HealthScreen
             key={edits.version}
             pair={pair}
-            initialKind={changes.kind}
-            check={changes.check}
-            initialText={changes.text}
-            initialSelected={changes.sel}
-            initialGrid={changes.grid}
-            onGrid={(grid) =>
-              setChanges((open) => {
-                if (!open) return open;
-                const next = { ...open };
-                if (Object.keys(grid).length > 0) next.grid = grid;
-                else delete next.grid;
-                return next;
-              })
-            }
-            onSelect={(code) =>
-              setChanges((open) => {
-                if (!open || open.sel === (code ?? undefined)) return open;
-                const next = { ...open };
-                if (code) next.sel = code;
-                else delete next.sel;
-                return next;
-              })
-            }
-            backLabel={narrative ? 'Finish update' : health ? 'health' : 'summary'}
-            onBack={() => setChanges(null)}
-            onTrace={setTrace}
-            onFilter={({ kind, check, code }) =>
-              setChanges((open) =>
-                open
-                  ? {
-                      kind,
-                      ...(check && open.check ? { check: open.check } : {}),
-                      ...(code && open.text ? { text: open.text } : {}),
-                      ...(open.sel ? { sel: open.sel } : {}),
-                      ...(open.grid ? { grid: open.grid } : {}),
-                    }
-                  : open,
-              )
-            }
+            onActivities={(check) => setChanges({ kind: null, check })}
           />
-        </div>
-      ) : null}
-      {pair && narrative && !changes && !trace ? (
-        <NarrativeScreen
-          pair={pair}
-          blocks={blocks}
-          onBlocks={onBlocks}
-          onEvidence={openEvidence}
-          onBack={() => setNarrative(false)}
-          onAudit={audit}
-          saved={saved}
-          restoring={restoring}
-        />
-      ) : null}
-      {pair && auditOpen ? (
-        <AuditScreen
-          pair={pair}
-          pairKey={key}
-          persisted={persisted}
-          onBack={() => setAuditOpen(false)}
-        />
-      ) : null}
-      {pair && health && !narrative && !changes && !trace ? (
-        <HealthScreen
-          key={edits.version}
-          pair={pair}
-          onBack={() => setHealth(false)}
-          onActivities={(check) => setChanges({ kind: null, check })}
-        />
-      ) : null}
-      {pair && !auditOpen && !health && !narrative && !changes && !trace ? (
-        <SummaryScreen
-          key={edits.version}
-          pair={pair}
-          appliedEdits={edits.count}
-          droppedEdits={droppedEdits}
-          onUndoEdits={() => void edits.undoAll()}
-          onBack={() => {
-            void clearOpenPair();
-            setPair(null);
-          }}
-          onChanges={(kind) => setChanges({ kind })}
-          onHealth={() => setHealth(true)}
-          onNarrative={() => setNarrative(true)}
-          onAudit={() => setAuditOpen(true)}
-          onTrace={setTrace}
-        />
-      ) : null}
-      {reopening === 'checking' ? <main /> : null}
-      {reopening === 'reopening' ? (
-        <main className={styles.reopening} aria-busy="true">
-          <Notice title={`Reopening ${reopeningName || 'the updates you had open'}`}>
-            Reading both updates back from this browser&apos;s copy.
-          </Notice>
-        </main>
-      ) : null}
-      {pair || reopening === 'checking' || reopening === 'reopening' ? null : (
-        // One block, so a notice above the import screen sits on top of it, not in a row of its own.
-        <div className={styles.stack}>
-          {wanted?.pair ? (
-            <div className={styles.reopening}>
-              <Notice
-                title="This link is for two updates this browser does not have open"
-                action={
-                  <Button
-                    variant="quiet"
-                    onClick={() => {
-                      setWanted(null);
-                      history.replaceState(null, '', location.pathname);
-                    }}
-                  >
-                    Start without the link
-                  </Button>
-                }
-              >
-                Drop the two files it was made from, and Slip will open the view the link points to.
-                Files are matched by their content, not their names: update A is{' '}
-                <code>{wanted.pair.a}</code> and update B is <code>{wanted.pair.b}</code>.
-              </Notice>
-            </div>
-          ) : null}
-          {reopening === 'failed' ? (
-            <div className={styles.reopening}>
-              <Notice title="Slip could not reopen the updates you had open">
-                This browser no longer has its copy of them. Drop the two files again; your
-                narrative and activity log are kept and will come back.
-              </Notice>
-            </div>
-          ) : null}
-          <ImportScreen onCompare={compare} onStarted={clearFailedReopen} />
-        </div>
-      )}
+        ) : null}
+        {pair && !auditOpen && !health && !narrative && !changes && !trace ? (
+          <SummaryScreen
+            key={edits.version}
+            pair={pair}
+            appliedEdits={edits.count}
+            droppedEdits={droppedEdits}
+            onUndoEdits={() => void edits.undoAll()}
+            onBack={closePair}
+            onChanges={(kind) => setChanges({ kind })}
+            onHealth={() => setHealth(true)}
+            onTrace={setTrace}
+          />
+        ) : null}
+        {reopening === 'checking' ? <main /> : null}
+        {reopening === 'reopening' ? (
+          <main className={styles.reopening} aria-busy="true">
+            <Notice title={`Reopening ${reopeningName || 'the updates you had open'}`}>
+              Reading both updates back from this browser&apos;s copy.
+            </Notice>
+          </main>
+        ) : null}
+        {pair || reopening === 'checking' || reopening === 'reopening' ? null : (
+          // One block, so a notice above the import screen sits on top of it, not in a row of its own.
+          <div className={styles.stack}>
+            {wanted?.pair ? (
+              <div className={styles.reopening}>
+                <Notice
+                  title="This link is for two updates this browser does not have open"
+                  action={
+                    <Button
+                      variant="quiet"
+                      onClick={() => {
+                        setWanted(null);
+                        history.replaceState(null, '', location.pathname);
+                      }}
+                    >
+                      Start without the link
+                    </Button>
+                  }
+                >
+                  Drop the two files it was made from, and Slip will open the view the link points
+                  to. Files are matched by their content, not their names: update A is{' '}
+                  <code>{wanted.pair.a}</code> and update B is <code>{wanted.pair.b}</code>.
+                </Notice>
+              </div>
+            ) : null}
+            {reopening === 'failed' ? (
+              <div className={styles.reopening}>
+                <Notice title="Slip could not reopen the updates you had open">
+                  This browser no longer has its copy of them. Drop the two files again; your
+                  narrative and activity log are kept and will come back.
+                </Notice>
+              </div>
+            ) : null}
+            <ImportScreen onCompare={compare} onStarted={clearFailedReopen} />
+          </div>
+        )}
+      </div>
       {pair && !reopening ? (
         <AgentDock
+          open={asking}
+          onClose={() => setAsking(false)}
           key={key}
           edits={edits}
           selected={changes?.sel}
           onAudit={audit}
           onOpenActivity={(code) => {
             setTrace(null);
+            setAuditOpen(false);
             setChanges({ kind: null, text: code });
           }}
         />

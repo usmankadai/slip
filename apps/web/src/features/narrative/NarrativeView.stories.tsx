@@ -132,7 +132,6 @@ const meta: Meta<typeof NarrativeView> = {
     onExportPdf: noop,
     onEvidence: noop,
     onRetry: noop,
-    onBack: noop,
     saved: true,
   },
 };

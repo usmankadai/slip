@@ -48,3 +48,4 @@ export {
   type MentionOption,
 } from './components/MentionInput/MentionInput.tsx';
 export { insertMention, mentionAt, type Mention } from './components/MentionInput/mention.ts';
+export { AppBar, type AppBarProps, type AppBarScreen } from './components/AppBar/AppBar.tsx';

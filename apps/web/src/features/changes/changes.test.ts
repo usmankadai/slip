@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Change } from '@slip/engine';
 import {
@@ -223,5 +225,30 @@ describe('the grid layout kept for the address bar', () => {
       zoom: 'years',
     });
     expect(sortOf(view)).toEqual({ column: 'totalFloatDays', direction: 'asc' });
+  });
+});
+
+describe('the grid scrolled sideways', () => {
+  // The rows are drawn in a layer that clips them top and bottom. If that layer is only as wide
+  // as the pane, a pane narrower than a row cuts off the columns past its edge when scrolled.
+  const css = readFileSync(resolve(import.meta.dirname, 'changes.module.css'), 'utf8');
+  const block = (selector: string) =>
+    new RegExp(`\\n${selector.replace('.', '\\.')} \\{([^}]*)\\}`).exec(css)?.[1] ?? '';
+
+  it('makes the rows, the layer that clips them and the spacer the same width', () => {
+    expect(block('.scroller')).toMatch(/--grid-row-width: \d+px;/);
+    for (const selector of ['.row', '.spacer', '.layer']) {
+      expect(block(selector), selector).toContain('min-width: var(--grid-row-width);');
+    }
+  });
+
+  it('keeps that width equal to the columns at their narrowest', () => {
+    const columns = /grid-template-columns: ([^;]+);/.exec(block('.row'))![1]!;
+    // Each column at its narrowest: a fixed width, or the first value of a minmax().
+    const narrowest = (columns.match(/minmax\([^)]*\)|\S+/g) ?? [])
+      .map((column) => Number(/(\d+)px/.exec(column)?.[1] ?? 0))
+      .reduce((sum, width) => sum + width, 0);
+    const width = Number(/--grid-row-width: (\d+)px;/.exec(block('.scroller'))![1]);
+    expect(width).toBe(narrowest);
   });
 });

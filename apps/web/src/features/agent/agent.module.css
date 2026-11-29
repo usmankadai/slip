@@ -1,6 +1,7 @@
 .panel {
   position: fixed;
-  top: 0;
+  /* Below the top bar, so its tabs and the Ask button that closes the panel stay in reach. */
+  top: var(--app-bar-height, 0);
   right: 0;
   bottom: 0;
   z-index: var(--z-drawer);
@@ -124,14 +125,6 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
-}
-
-.open {
-  position: fixed;
-  right: var(--space-6);
-  bottom: var(--space-8);
-  z-index: var(--z-drawer);
-  box-shadow: var(--shadow-floating);
 }
 
 /* "Send activity names to the assistant", under the question box. */
