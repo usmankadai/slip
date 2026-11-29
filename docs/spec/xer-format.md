@@ -24,7 +24,19 @@ Tables we read (ignore the rest, but do not crash on them):
 | `ACTVTYPE`, `ACTVCODE`, `TASKACTV` | activity code types, values, assignments |
 | `RSRC`, `TASKRSRC` | resource names and assignments (only needed for the DCMA resources check) |
 
-Confirm the exact `SCHEDOPTIONS` field names against a real export in `fixtures/real/` before relying on them, and record them here.
+`SCHEDOPTIONS` field names, confirmed against the real exports in `fixtures/real/` (P6 16.1 and 22.12, [D28](../decisions/D28-cpm-against-real-p6-exports.md)):
+
+| Field | Meaning | Value in every real file so far |
+|---|---|---|
+| `sched_retained_logic` | `Y` for retained logic | `Y` |
+| `sched_progress_override` | `Y` for progress override | `N` |
+| `sched_calendar_on_relationship_lag` | Which calendar lags are counted on | `rcal_Predecessor` |
+| `sched_float_type` | How total float is computed; `FT_FF` is finish float | `FT_FF` |
+| `sched_open_critical_flag` | Open ended activities made critical | `N` |
+| `sched_use_project_end_date_for_float` | Float measured to the project finish | `Y` |
+| `sched_outer_depend_type` | Links to other projects | `SD_Both` |
+
+Retained logic is `sched_retained_logic = Y`. Progress override is expected to be `sched_progress_override = Y`, and actual dates both `N`, but no such file has been seen yet. Only the values in the table have been seen in a file; the codes P6 writes for its other settings are still to be confirmed.
 
 Enumerations:
 - `task_type`: `TT_Task`, `TT_Rsrc`, `TT_Mile` (start milestone), `TT_FinMile`, `TT_LOE`, `TT_WBS`

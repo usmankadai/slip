@@ -2,6 +2,31 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 29 November 2026: CPM checked against real P6 exports
+
+**Done**
+
+- **143 real P6 exports** in `fixtures/real/`: 142 research networks from Virginia Tech (CC BY 3.0 US) and one five-house demo (MIT). Source, licence and a SHA-256 hash for every file in `fixtures/real/SOURCE.md` and `SHA256SUMS`; none is a client's schedule.
+- **`compareWithFile` and `staleStoredDates`** in the engine, and a test that recalculates every real file on each `pnpm check`.
+- **Result:** every file whose stored dates are current matches P6 to the minute, on early and late dates and float: 9,336 activities in 142 files. One file's stored dates are out of date (its durations were changed after it was last scheduled), which brings the total to 99.08% within one working day, against a target of 99%.
+- The `SCHEDOPTIONS` field names are confirmed and recorded in the XER format spec. D28 records the method, the results and what these files do not test.
+
+**Usman decided or designed**
+
+- To do this next, from the list of what was left.
+- Approved downloading the three named files after seeing each one's source, size and licence.
+- Asked whether single files are enough, since they are not update pairs. They are enough for the CPM; the diff on real pairs is still untested, and whether to derive pairs from real files is his call.
+
+**The agent (Claude) generated**
+
+- Found and checked the sources, wrote the comparison, the test, D28 and the docs, and worked out why P116 differs.
+- Engineering choices made without asking, recorded in D28: committing every file rather than a sample, measuring in working time, and keeping the check in the engine so it runs in CI.
+
+**Not done**
+
+- Real files with progress, constraints or holidays inside their dates, and real update pairs.
+- A warning on import when a file's stored dates are out of date, and the warning for scheduling options other than retained logic.
+
 ## 29 November 2026: the assistant as a side panel, and Slip on tablets and phones
 
 **Done**

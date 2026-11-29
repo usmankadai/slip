@@ -41,7 +41,7 @@ Built in `apps/web/src/features/import`. Checked by hand against a sample pair, 
 | Same data date in both | Added: not in the table above. Has its own wording and does not block |
 | Duplicate codes, missing tasks, missing calendar or WBS, field counts, unknown values | Reported by the parser and shown in the import report, grouped (exploration 08) |
 | Logic loops | Not in the import report. They are found when dates are calculated |
-| Non-retained-logic scheduling options | Not done. The `SCHEDOPTIONS` field names have not been confirmed against a real export |
+| Non-retained-logic scheduling options | Not done. The `SCHEDOPTIONS` field names are now confirmed against real exports ([xer format](xer-format.md)); the warning is not built |
 | Export of the report, and writing it to the audit log | Not done |
 | Fixtures in `fixtures/malformed/` and the fuzz test | Not done. The folder is empty |
 
