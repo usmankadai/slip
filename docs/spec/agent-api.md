@@ -109,4 +109,8 @@ The client keeps the set of task codes that appeared in tool results for the cur
 
 - Typing `#` in the question opens a list of activities in update B whose code or name contains what follows, sorted by finish slip, six at a time, with how many matched (exploration 12, option A). Choosing one writes `#CODE` into the question, so the model receives exactly what the planner reads.
 - With nothing after `#`, the activity selected in the grid comes first, then the activities that slipped most.
-- It is `MentionInput` in `packages/ui`, fed by `useMentions`, which uses the grid's `rows` search in the engine. Activities only; WBS mentions wait for a WBS name search.
+- It is `MentionInput` in `packages/ui`, fed by `useMentions`, which uses the grid's `rows` search in the engine.
+- **WBS (29 November 2026).** Text after `#` also finds WBS nodes by code or name: at most three, largest slip first, listed after the activities with how many activities each holds. Choosing one writes `WBS RAIL.P07.A002`, without a `#`, so it is never read as an activity citation.
+  - A WBS is named by its path of short codes from the project down, joined with full stops, as P6 shows it: a node's own short code repeats across the tree. The engine builds the paths once per version (`packages/engine/src/wbs.ts`), answers a `wbs` request, and filters `rows` by `wbs`.
+  - `search_activities` takes `wbs`, a full WBS code, and keeps the activities in it and under it; an unknown code is said to the model. `get_activity` gives `wbs` as the path and `wbs_name` as the name, which is withheld with activity names.
+  - **The tool definitions changed, so the live evals must be rerun** (the rule above). Not done in this change: they run in the next one, with Usman's go-ahead, and the report is committed then.

@@ -2,7 +2,7 @@
 
 ## Contract
 
-- **Use for** a question box where the planner names activities: the assistant's input. Typing `#` opens a list of activities; choosing one writes `#CODE` into the text (exploration 12, option A).
+- **Use for** a question box where the planner names activities or WBS: the assistant's input. Typing `#` opens a list of activities, then any WBS that match; choosing one writes `#CODE`, or the option's own `insert` such as `WBS RAIL.P07.A002`, into the text (exploration 12, option A).
 - **Do not use for** searching or filtering a screen (the grid's search box), or picking one value from a fixed set (`SegmentedControl`).
 - **Props:** `id`, `value`, `onChange`, `onSubmit`, `onMentionQuery`, `list`, and `placeholder`, `maxLength`, `rows`, `disabled` passed to the textarea.
 - **Rules:**

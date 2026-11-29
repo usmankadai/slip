@@ -14,7 +14,8 @@ The security spec asks for a setting, "Send activity names to the agent", on by 
 
 ## Decision
 
-- `runTool(engine, name, input, { names: false })` leaves activity names out of every result: search results, an activity and its relationships, the trace and its causes, the milestones in the change summary, and a proposal. The key is left out, not emptied. Each such result carries `names_withheld`, a sentence telling the model to refer to activities by code and not guess their names. Health check names stay: they are DCMA's words, not schedule content. WBS codes stay, as codes.
+- `runTool(engine, name, input, { names: false })` leaves activity names out of every result: search results, an activity and its relationships, the trace and its causes, the milestones in the change summary, and a proposal. The key is left out, not emptied. Each such result carries `names_withheld`, a sentence telling the model to refer to activities by code and not guess their names. Health check names stay: they are DCMA's words, not schedule content.
+- **Corrected on 29 November 2026.** This record first said WBS codes stayed, as codes. In fact `get_activity` sent the WBS node's name, which is schedule text, even with names off. It now sends the WBS path of short codes (`wbs`), and the name (`wbs_name`) only when names are on. The test that checks nothing leaks now looks for WBS names as well as activity names.
 - The switch shows in live mode only. Scripted answers never leave the browser and are written from the names, so they always have them.
 - Changing the setting starts a new conversation with the model: earlier results are not resent. The answers stay on screen, and the note under the switch says so.
 - The choice is remembered in this browser (`localStorage`). If storage is blocked it lasts for the page.

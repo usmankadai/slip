@@ -21,6 +21,7 @@ function detail(over: Partial<ActivityDetail> = {}): ActivityDetail {
     taskCode: 'P01-A001-TRK-1000',
     name: 'Install catenary, section 2',
     wbs: 'Section 2',
+    wbsPath: 'RAIL.P01.A002',
     type: TaskType.Task,
     status: Status.NotStarted,
     calendar: 0,

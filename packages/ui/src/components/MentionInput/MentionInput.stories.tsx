@@ -64,3 +64,34 @@ export const Error: Story = {
   },
 };
 export const Closed: Story = { args: { start: 'Why did the project slip?', list: null } };
+
+/** A search that matches WBS as well: they follow the activities, and choosing one writes `WBS <code>`. */
+export const WithWbs: Story = {
+  args: {
+    start: 'Why did #section',
+    list: {
+      state: 'ready',
+      options: MATCHES.slice(0, 3),
+      total: 1204,
+      wbs: {
+        options: [
+          {
+            code: 'RAIL.P07.A002',
+            name: 'Section 2',
+            slipDays: 91,
+            note: '214 activities',
+            insert: 'WBS RAIL.P07.A002',
+          },
+          {
+            code: 'RAIL.P03.A002',
+            name: 'Section 2',
+            slipDays: 18,
+            note: '187 activities',
+            insert: 'WBS RAIL.P03.A002',
+          },
+        ],
+        total: 9,
+      },
+    },
+  },
+};

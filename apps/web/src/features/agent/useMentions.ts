@@ -9,9 +9,11 @@ import type { MentionList, MentionOption } from '@slip/ui';
 import { NONE } from '@slip/xer';
 import { engine } from '../../app/engine.ts';
 import { EngineRequestError } from '../../workers/engineClient.ts';
+import { plural } from '../../shared/format.ts';
 
-/** How many options the list shows. */
+/** How many options the list shows: activities, then WBS. */
 export const SHOWN = 6;
+export const SHOWN_WBS = 3;
 /** Waits this long after the last key before searching, so a fast typist does not queue searches. */
 const PAUSE_MS = 120;
 
@@ -44,8 +46,35 @@ const search = (text: string, range: [number, number], sorted: boolean) =>
  * What to list for a mention. With nothing typed after `#`, the activity selected in the grid
  * comes first and the activities that slipped most fill the rest.
  */
+/** WBS nodes whose code or name contains the text. Choosing one writes `WBS <code>`. */
+async function findWbs(query: string): Promise<{ options: MentionOption[]; total: number }> {
+  const found = await engine().request(
+    { type: 'wbs', text: query, limit: SHOWN_WBS },
+    { supersedes: 'mention-wbs' },
+  );
+  return {
+    total: found.total,
+    options: found.nodes.map((node) => ({
+      code: node.path,
+      name: node.name,
+      slipDays: node.largestSlip === NONE ? null : node.largestSlip / 100,
+      note: plural(node.activities, 'activity', 'activities'),
+      insert: `WBS ${node.path}`,
+    })),
+  };
+}
+
 async function find(query: string, selected: string | undefined): Promise<MentionList> {
-  if (query !== '' || !selected) {
+  if (query !== '') {
+    const [result, wbs] = await Promise.all([search(query, [0, SHOWN], true), findWbs(query)]);
+    return {
+      state: 'ready',
+      options: optionsOf(result),
+      total: result.total,
+      ...(wbs.total > 0 ? { wbs } : {}),
+    };
+  }
+  if (!selected) {
     const result = await search(query, [0, SHOWN], true);
     return { state: 'ready', options: optionsOf(result), total: result.total };
   }

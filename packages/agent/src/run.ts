@@ -196,30 +196,39 @@ async function searchActivities(
         : sortBy
           ? ({ column: sortBy, direction: 'asc' } as const)
           : null;
-  const rows = await engine.request({
-    type: 'rows',
-    slot: 'b',
-    range: [0, input.limit ?? 20],
-    columns: [
-      'code',
-      'name',
-      'status',
-      'start',
-      'finish',
-      'finishDelta',
-      'totalFloat',
-      'flags',
-      'calendar',
-    ],
-    filter: {
-      ...(input.query ? { text: input.query } : {}),
-      ...(input.changed_only ? { changedOnly: true } : {}),
-      ...(flagsAny ? { flagsAny } : {}),
-      ...(input.critical_only ? { critical: true } : {}),
-      ...(input.status ? { status: input.status.map((name) => STATUS_VALUES[name]!) } : {}),
-    },
-    sort,
-  });
+  let rows: Extract<EngineResult, { type: 'rows' }>;
+  try {
+    rows = await engine.request({
+      type: 'rows',
+      slot: 'b',
+      range: [0, input.limit ?? 20],
+      columns: [
+        'code',
+        'name',
+        'status',
+        'start',
+        'finish',
+        'finishDelta',
+        'totalFloat',
+        'flags',
+        'calendar',
+      ],
+      filter: {
+        ...(input.query ? { text: input.query } : {}),
+        ...(input.changed_only ? { changedOnly: true } : {}),
+        ...(flagsAny ? { flagsAny } : {}),
+        ...(input.critical_only ? { critical: true } : {}),
+        ...(input.wbs ? { wbs: input.wbs } : {}),
+        ...(input.status ? { status: input.status.map((name) => STATUS_VALUES[name]!) } : {}),
+      },
+      sort,
+    });
+  } catch (error) {
+    // An unknown WBS code is the engine's refusal, said to the model so it can look again.
+    const message = refusal(error);
+    if (message === null) throw error;
+    return failed(`${message} Use the WBS code exactly as get_activity gives it.`);
+  }
   const n = rows.numbers;
   const list = Array.from(rows.indices, (_, k) => {
     const dayMinutes = dayMinutesFor(info, n.calendar![k]!);
@@ -260,7 +269,8 @@ function shapeActivity(
   });
   return {
     name: nameIf(names, detail.name),
-    wbs: detail.wbs,
+    wbs: detail.wbsPath,
+    wbs_name: nameIf(names, detail.wbs),
     type: TYPE_NAMES[detail.type] ?? 'unknown',
     status: STATUS_NAMES[detail.status] ?? 'unknown',
     start: date(detail.start),

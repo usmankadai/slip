@@ -401,6 +401,11 @@ describe('with activity names withheld', () => {
       const name = stringAt(data.strings, data.taskName[i]!);
       if (name.length > 3) allNames.add(name);
     }
+    // WBS names are schedule text too.
+    for (let w = 0; w < data.wbs.n; w++) {
+      const name = stringAt(data.strings, data.wbs.name[w]!);
+      if (name.length > 3) allNames.add(name);
+    }
   }
   const leaked = (outcome: ToolOutcome) =>
     [...allNames].filter((name) => outcome.content.includes(JSON.stringify(name).slice(1, -1)));
@@ -444,5 +449,29 @@ describe('with activity names withheld', () => {
   it('leaves the health check names, which are not schedule content', async () => {
     const outcome = await runTool(engine, 'health_summary', { update: 'current' }, withheld);
     expect(read(outcome).checks[0].name).toBeTruthy();
+  });
+});
+
+describe('search_activities by WBS', () => {
+  it('finds the activities under a WBS code as get_activity gives it', async () => {
+    const found = read(await runTool(engine, 'get_activity', { task_code: driver.code }));
+    const area = (found.current.wbs as string).split('.').slice(0, 3).join('.');
+    expect(found.current.wbs_name).toBeTruthy();
+    const outcome = await runTool(engine, 'search_activities', { wbs: area, limit: 50 });
+    expect(outcome.isError).toBe(false);
+    const result = read(outcome);
+    expect(result.rows.length).toBeGreaterThan(0);
+    expect(outcome.codes).toContain(driver.code);
+  });
+
+  it('says plainly when there is no WBS with that code', async () => {
+    const outcome = await runTool(engine, 'search_activities', { wbs: 'NO.SUCH.WBS' });
+    expect(outcome.isError).toBe(true);
+    expect(read(outcome).error).toMatch(/no WBS with that code/);
+  });
+
+  it('refuses a WBS code that is not printable text', async () => {
+    const outcome = await runTool(engine, 'search_activities', { wbs: 'RAIL\u0000' });
+    expect(outcome.isError).toBe(true);
   });
 });

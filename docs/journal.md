@@ -2,6 +2,28 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 29 November 2026: WBS in the mention picker
+
+**Done**
+
+- Typing `#` and some text now also finds WBS nodes, by code or name: up to three, largest slip first, after the activities, each with how many activities it holds. Choosing one writes `WBS RAIL.P07.A002` into the question.
+- The engine names a WBS by its path of short codes from the project down, as P6 shows it, because a node's short code repeats across the tree. It answers a new `wbs` request and filters rows by WBS.
+- The assistant's `search_activities` takes a `wbs` filter, and `get_activity` gives the WBS path.
+- **Fixed a leak found on the way:** `get_activity` sent the WBS name even with "Send activity names" off. It now sends the name only when names are on, and the test that checks for leaks covers WBS names too. D27 corrected.
+- Checked in the app: `#p07.a002` listed eight WBS, `RAIL.P07.A002` first with 154 activities and +91d, and Enter wrote it into the question.
+
+**Usman decided or designed**
+
+- To build WBS mentions now, and to run the paid live evals in the next pull request.
+
+**The agent (Claude) generated**
+
+- How WBS are listed and written (after the activities, `WBS <code>` without a `#` so it is not read as an activity citation), the engine search and filter, the tool change, the tests and the docs.
+
+**Worth Usman's attention**
+
+- The tool definitions changed, so the spec's rule says the live evals must be rerun. That is the next pull request, about 28 paid questions.
+
 ## 17 November 2026: the grid's layout in the address bar
 
 **Done**

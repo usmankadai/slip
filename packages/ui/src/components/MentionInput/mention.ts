@@ -27,14 +27,17 @@ export function mentionAt(text: string, caret: number): Mention | null {
   return { start, end, query: text.slice(start + 1, end) };
 }
 
-/** Replaces the mention with `#code` and one space, and gives where the caret goes after it. */
+/**
+ * Replaces the mention with `written` (such as `#P01-A001` or `WBS RAIL.P07`) and one space, and
+ * gives where the caret goes after it.
+ */
 export function insertMention(
   text: string,
   mention: Mention,
-  code: string,
+  inserted: string,
 ): { text: string; caret: number } {
   const after = text.slice(mention.end);
-  const written = `#${code}${after.startsWith(' ') ? '' : ' '}`;
+  const written = `${inserted}${after.startsWith(' ') ? '' : ' '}`;
   return {
     text: text.slice(0, mention.start) + written + after,
     caret: mention.start + written.length + (after.startsWith(' ') ? 1 : 0),
