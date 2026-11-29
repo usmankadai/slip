@@ -534,8 +534,7 @@ export const EXPLORATIONS: Exploration[] = [
       },
     ],
     chosen: [],
-    decision:
-      'Not decided yet. Claude recommends A, with the trace as a short path under the bar when one is open.',
+    decision: 'Claude recommends A, with the trace as a short path under the bar when one is open.',
     decided: 'waiting',
     why: [
       'Planners move between the summary, the changes and health back and forth while they review; A makes each one click and always visible.',
