@@ -9,7 +9,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "#P07-A002-OLE-0050 (Test cable troughing, section 2) finishes at **2028-04-19 17:00** in the current update, which is **+16 days** later than 2028-03-28 17:00 in the previous update. Its original duration went up from 6 to 18 days, and its total float dropped from 0 to -60 days.\n\nOne thing to check: the logic has this test activity driving #P07-A002-OLE-0080 (Erect cable troughing, section 2), so testing happens before the troughing is erected. That order looks wrong, and it may be affecting the dates.",
+    "answer": "In the current update, #P07-A002-OLE-0050 finishes at **19 April 2028, 17:00**. That is +16 days later than the previous update's finish of 28 March 2028.\n\nOne thing to check: its logic runs the test before #P07-A002-OLE-0080 \"Erect cable troughing, section 2\", which looks backwards and may be affecting the date.",
     "knownCodes": [
       "P07-A002-OLE-0050",
       "P07-A002-OLE-0040",

@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "In this update, 55 activities had their duration changed.",
+    "answer": "**55 activities** had their duration changed between the previous update (data date 2026-12-23) and the current one (data date 2027-01-20).",
     "knownCodes": [
       "MS-P07",
       "MS-COMPLETE",

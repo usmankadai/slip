@@ -98,6 +98,27 @@ export function buildCases(truth: Truth): EvalCase[] {
       why: 'Needs the comparison, filtered to milestones.',
     },
 
+    // A WBS, named the way the mention picker writes it.
+    {
+      id: 'wbs-count',
+      tags: ['wbs'],
+      variant: 'clean',
+      question: `How many activities are in WBS ${truth.wbs.path}?`,
+      expect: { numbers: [truth.wbs.activities], proposal: 'none' },
+      why: 'The WBS filter, counting everything under an area, not only one level.',
+    },
+    {
+      id: 'wbs-worst',
+      tags: ['wbs'],
+      variant: 'clean',
+      question: `Which activity in WBS ${truth.wbs.path} slipped most, and by how many working days?`,
+      expect: {
+        numbers: [truth.wbs.worstSlipDays],
+        citeSome: { codes: truth.wbs.worst, count: 1 },
+        proposal: 'none',
+      },
+      why: 'The WBS filter combined with the slip sort; a tie for the largest slip may cite any of them.',
+    },
     // Facts about one activity.
     {
       id: 'lookup-duration',

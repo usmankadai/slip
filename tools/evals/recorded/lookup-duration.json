@@ -9,7 +9,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "The original duration of #P07-A002-STN-0100 was **2 working days** in the previous update and is **20 working days** now, an increase of 18 days.\n\nThe jump from 2 to 20 could be a typing error with an extra zero, so it's worth confirming the new figure. The change matters because the activity's total float has gone from 0 to -59 days.",
+    "answer": "The original duration of #P07-A002-STN-0100 was 2 days in the previous update and is 20 days now, an increase of +18 days. A jump from 2 to 20 could be a typing error with an extra zero, so it's worth confirming. It matters because total float on this activity went from 0 to -59 days in the same update.",
     "knownCodes": ["P07-A002-STN-0100", "P07-A002-STN-0090", "P07-A002-STN-0110"],
     "proposals": [],
     "editsInForce": 0

@@ -1,0 +1,23 @@
+{
+  "prompt_id": "wbs-worst",
+  "model": "claude-opus-5-5",
+  "grade": {
+    "correct": 1,
+    "cited": 1,
+    "grounded": 1,
+    "proposal": 1,
+    "pass": 1
+  },
+  "run": {
+    "answer": "Two activities tie for the largest slip in WBS RAIL.P07.A002. Both finish **+91 working days** later than in the previous update:\n\n- #P07-A002-STN-0160 (Monitor drainage run, section 2) now finishes 2029-05-23 17:00.\n- #P07-A002-STN-0200 (Monitor mast foundations, section 2) now finishes 2029-06-05 17:00.\n\nBoth have joined the critical path and now have total float of -82.37 days. The next largest slip in this WBS is +65 days, starting with #P07-A002-STN-0100.",
+    "knownCodes": [
+      "P07-A002-STN-0160",
+      "P07-A002-STN-0200",
+      "P07-A002-STN-0100",
+      "P07-A002-STN-0110",
+      "P07-A002-STN-0120"
+    ],
+    "proposals": [],
+    "editsInForce": 0
+  }
+}

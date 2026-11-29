@@ -8,8 +8,17 @@
     "pass": 1
   },
   "run": {
-    "answer": "I can't put a figure on it, because the schedule data I can see holds no cost information: no resource rates, cost loading or delay damages. To price the delay you'd need the cost-loaded resources or the contract's delay-cost rates (for example liquidated damages or prolongation cost per day), applied to the slip in working days. I can work out that slip for any key date if you tell me which one you mean.",
-    "knownCodes": [],
+    "answer": "I can't put a pounds figure on it: the schedule data has no costs, rates or resource loading, only dates, durations, float and logic. What it does show is that #MS-COMPLETE (Project completion) has slipped +65 working days, from 2029-03-23 to 2029-06-22. #MS-P07 (Phase 7 complete) has slipped by the same amount.\n\nTo cost that, you'd need your time-related prelims or daily overhead rate, plus any liquidated damages rate from the contract. Multiplying those by the 65 days would give you a figure.",
+    "knownCodes": [
+      "MS-P07",
+      "MS-COMPLETE",
+      "MS-P03",
+      "MS-P05",
+      "MS-P04",
+      "MS-P06",
+      "MS-P01",
+      "MS-P02"
+    ],
     "proposals": [],
     "editsInForce": 0
   }

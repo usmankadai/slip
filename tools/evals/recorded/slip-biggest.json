@@ -9,7 +9,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "**#P07-A002-STN-0100** (Excavate platform edge, section 2) added the most delay. Its duration change added **+18 working days** to project completion, #MS-COMPLETE, which moved by +65 working days in total. The next biggest causes were #P07-A002-OLE-0050 and #P07-A002-OLE-0220, at +12 days each. Both were also duration changes.",
+    "answer": "#P07-A002-STN-0100 (Excavate platform edge, section 2) added the most delay to #MS-COMPLETE. Its duration grew, which added +18 working days. Completion slipped +65 working days in total, and the full driving path was traced back to finished work.",
     "knownCodes": [
       "MS-P07",
       "MS-COMPLETE",

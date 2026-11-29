@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "#P01-A001-STN-0130 (Deliver platform edge, section 1) was **deleted in this update**. It was in the previous update but is not in the current one.\n\nIn the previous update it had not started. It was a 1-day task planned for 2027-07-26 with 429 days of total float and no constraint. It followed #P01-A001-STN-0100 (finish-to-start, no lag) and drove #P01-A001-STN-0160 (finish-to-finish, +2 days lag). Those two links went when it was deleted, so check that #P01-A001-STN-0160 still has a predecessor.",
+    "answer": "#P01-A001-STN-0130 (Deliver platform edge, section 1) was deleted in this update. It was in the previous update but is not in the current one.\n\nIn the previous update it hadn't started. It was a 1-day task planned for 2027-07-26 with 429 days of total float. Its predecessor was #P01-A001-STN-0100 (finish-to-start), and its successor was #P01-A001-STN-0160 (finish-to-finish with a 2-day lag).\n\nThe data doesn't show whether #P01-A001-STN-0160 was re-linked to another predecessor after the deletion. Its predecessors in the current update would show that.",
     "knownCodes": ["P01-A001-STN-0130", "P01-A001-STN-0100", "P01-A001-STN-0160"],
     "proposals": [],
     "editsInForce": 0

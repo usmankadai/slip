@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "#P07-A002-STN-0100 has one predecessor in the current update: #P07-A002-STN-0090 (Inspect catenary, section 2). The link is start-to-start with a 2-day lag.",
+    "answer": "#P07-A002-STN-0100 has one predecessor in the current update: #P07-A002-STN-0090 (Inspect catenary, section 2). The link is start-to-start with a lag of +2 days.",
     "knownCodes": ["P07-A002-STN-0100", "P07-A002-STN-0090", "P07-A002-STN-0110"],
     "proposals": [],
     "editsInForce": 0

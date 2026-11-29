@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "Only one check changed: **Critical path length index** went from a pass (0.99) in the previous update to a fail (0.87) in the current one, against a threshold of 0.95. Every other check is still passing or still failing as before. Two checks only report a figure and have no pass or fail: Resources (not assessed) and the critical path test.",
+    "answer": "Only one check changed. **Check 13, the critical path length index, went from passing to failing.** It was 0.99 in the previous update and is 0.87 in the current one, below the 0.95 threshold.\n\nEvery other check has the same result as before. Missing logic, leads, lags, high float and negative float were already failing and still are. The rest still pass, apart from resources and the critical path test, which are reported without a pass or fail.",
     "knownCodes": [],
     "proposals": [],
     "editsInForce": 0

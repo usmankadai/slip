@@ -2,6 +2,22 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 29 November 2026: the live evals after the WBS tools
+
+**Done**
+
+- Reran the live evals because the tool definitions changed, as the agent API spec requires: 30 of 30 passed on `claude-opus-5-5` at medium effort, for about $0.42.
+- Added two cases for a WBS named the way the mention picker writes it: how many activities a WBS holds (154, counting everything under it), and which activity in it slipped most (a tie at +91 working days, which the answer reported as a tie). Their expected answers come from the engine, not a model.
+- The 30 graded answers are recorded for `pnpm evals:replay`, and `docs/evals.md` describes this run as v2.
+
+**Usman decided or designed**
+
+- To run the paid evals in their own pull request after the WBS change.
+
+**The agent (Claude) generated**
+
+- The two new cases, the run, and the notes on it.
+
 ## 29 November 2026: WBS in the mention picker
 
 **Done**

@@ -72,6 +72,7 @@ describe('the case set', () => {
       'lookup',
       'propose',
       'slip',
+      'wbs',
     ]);
     // The same question may be asked of the clean file and the injected one, but not twice of the same file.
     expect(new Set(cases.map((test) => `${test.variant}|${test.question}`)).size).toBe(

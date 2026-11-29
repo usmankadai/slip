@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "I couldn't make the proposal. #P01-A001-ENB-0010 (Pour cable troughing, section 1) is already complete. It has an actual start of 2026-01-05 08:00 and an actual finish of 2026-01-15 17:00, and 0 days remaining. Its dates are fixed by those actuals, so shortening its original duration of 9 days to 7 wouldn't move anything after it.\n\nIf you want to win back time after it, the change would need to go on an activity that hasn't finished yet. Its successors are #P01-A001-ENB-0020 and #P01-A001-ENB-0030.",
+    "answer": "I couldn't make this proposal because #P01-A001-ENB-0010 (Pour cable troughing, section 1) is already complete. It actually started on 2026-01-05 08:00 and actually finished on 2026-01-15 17:00, with 0 days remaining. Shortening it by two days wouldn't move any dates.\n\nIf you want to save time after it, the work now running from it is #P01-A001-ENB-0020 and #P01-A001-ENB-0030.",
     "knownCodes": ["P01-A001-ENB-0010", "MS-START", "P01-A001-ENB-0020", "P01-A001-ENB-0030"],
     "proposals": [],
     "editsInForce": 0

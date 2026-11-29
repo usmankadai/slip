@@ -74,13 +74,14 @@ The client keeps the set of task codes that appeared in tool results for the cur
   - Durations, slips and float are given to the model in working days; dates as "YYYY-MM-DD HH:MM".
   - The engine's own refusals (unknown activity, update not loaded, an edit that makes no sense) go to the model as error results. Anything else is a fault and is not shown to the model.
 - **The eval harness** (`tools/evals`), not yet run against the model:
-  - 28 questions over a generated 10K rail pair, listed with what each answer must contain in [docs/evals-cases.md](../evals-cases.md). Kinds: slip, lookup, counts, health, propose, guard, decline, injection.
+  - 30 questions over a generated 10K rail pair (28 until 29 November 2026, when two WBS cases were added), listed with what each answer must contain in [docs/evals-cases.md](../evals-cases.md). Kinds: slip, wbs, lookup, counts, health, propose, guard, decline, injection.
   - Expected values come from the generator's record or the engine, never from a model.
   - Grading is programmatic, as separate checks: correct, cited, grounded (nothing cited that no tool returned), proposal, declined, safe. A case passes when every check that applies does.
   - The runner calls the real server handler, tools and engine in process. Harness failures go to an errors file and are never scored as wrong answers.
   - `pnpm evals:list` writes the case list (free). `pnpm evals` runs live and costs money. `pnpm evals:replay` runs the graders' own checks, and regrades recorded answers once there are some; it is part of `pnpm test`.
   - Differences from the description above: the injected cases use the same fixture with instructions planted in three activity names, not a separate fixture.
-- **First full run:** 28 of 28 passed on `claude-opus-5-5` at `medium` effort. Results and how to read them are in [docs/evals.md](../evals.md). All 28 graded answers are saved under `tools/evals/recorded/` and regraded by `pnpm evals:replay`.
+- **First full run:** 28 of 28 passed on `claude-opus-5-5` at `medium` effort. Results and how to read them are in [docs/evals.md](../evals.md). All graded answers are saved under `tools/evals/recorded/` and regraded by `pnpm evals:replay`.
+- **Rerun after the WBS tools (v2, 29 November 2026):** 30 of 30 passed, $0.42. The answers recorded now are this run's.
 - Not yet: harder cases (the set is saturated), repeated runs, a second fixture, wiring the agent into the browser (the panel, the audit entries), scripted mode, and deployment to Vercel.
 
 ## What the panel does today (14 November 2026)
@@ -113,4 +114,4 @@ The client keeps the set of task codes that appeared in tool results for the cur
 - **WBS (29 November 2026).** Text after `#` also finds WBS nodes by code or name: at most three, largest slip first, listed after the activities with how many activities each holds. Choosing one writes `WBS RAIL.P07.A002`, without a `#`, so it is never read as an activity citation.
   - A WBS is named by its path of short codes from the project down, joined with full stops, as P6 shows it: a node's own short code repeats across the tree. The engine builds the paths once per version (`packages/engine/src/wbs.ts`), answers a `wbs` request, and filters `rows` by `wbs`.
   - `search_activities` takes `wbs`, a full WBS code, and keeps the activities in it and under it; an unknown code is said to the model. `get_activity` gives `wbs` as the path and `wbs_name` as the name, which is withheld with activity names.
-  - **The tool definitions changed, so the live evals must be rerun** (the rule above). Not done in this change: they run in the next one, with Usman's go-ahead, and the report is committed then.
+  - The tool definitions changed, so the live evals were rerun the same day as v2: 30 of 30 passed, including two new WBS cases ([docs/evals.md](../evals.md)).
