@@ -9,7 +9,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "No. #P01-A006-TEL-N0001 is new in the current update. It follows #P01-A006-TEL-0070 and has a 9-day duration.\n\nIt has no successors, which explains its 562 days of total float. That float doesn't reflect real flexibility until the activity is tied into the logic.",
+    "answer": "No, #P01-A006-TEL-N0001 was not in the previous update. It was added in the current update, after its single predecessor #P01-A006-TEL-0070. It has no successors, which is why it shows 562 days of total float.",
     "knownCodes": ["P01-A006-TEL-N0001", "P01-A006-TEL-0070"],
     "proposals": [],
     "editsInForce": 0

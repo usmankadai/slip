@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "The current update has 36 leads out of 9,173 relationships into unfinished activities, so it fails the DCMA leads check, which allows none.",
+    "answer": "The current update has 36 leads, out of 9,173 relationships into unfinished activities. That fails the DCMA check, which allows none.",
     "knownCodes": [],
     "proposals": [],
     "editsInForce": 0

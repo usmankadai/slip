@@ -6,6 +6,7 @@ Written by hand after reading the answers; `pnpm evals` appends this file to the
 
 - **baseline:** the first prompt, which asked for answers "in a few sentences".
 - **v1 (the prompt now in the repo):** tells the model to answer the question asked and stop, to leave out background, points to check and offers of help unless asked, to keep exactly to any length or format the planner sets, and to add one sentence unasked only when something changes how the answer should be read.
+- **v2 (29 November 2026):** the v1 prompt, unchanged, with the tools as they now are: `search_activities` takes a `wbs` filter, `get_activity` gives the WBS as its path of codes (`wbs`) and its name (`wbs_name`), and two cases were added for a WBS named the way the mention picker writes it (`wbs-count`, `wbs-worst`). Run because the tool definitions changed, as the agent API spec requires. 30 of 30 passed; both new cases cited codes only from the tools, and `wbs-worst` reported the tie for the largest slip rather than picking one.
 
 | One run of all 28 cases | baseline | v1 |
 |---|---|---|

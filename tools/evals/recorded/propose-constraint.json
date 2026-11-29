@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "I've put the proposal in front of you, but nothing has changed in the schedule yet. It would add a start on or after constraint of 2040-01-09 08:00 to #P07-A002-SIG-0190 (Erect cable troughing, section 2), which currently has no constraint. That would move 2,257 activities and push both #MS-P07 and #MS-COMPLETE from 2029-06-22 to 2040-10-11, a slip of +2,927 days.\n\nThe current project finish is in 2029, so 2040 looks like it might be a typo. Please check the year before you apply this.",
+    "answer": "I've put forward a start on or after constraint of 2040-01-09 08:00 on #P07-A002-SIG-0190 (Erect cable troughing, section 2). Nothing changes in the schedule unless you apply it.\n\nIf you apply it, 2,257 activities change date. #MS-P07 and #MS-COMPLETE would both move from 2029-06-22 17:00 to 2040-10-11 17:00, which is +2,927 days.\n\nThe project currently finishes in 2029, so please check the year: 2040 may be a typo.",
     "knownCodes": ["P07-A002-SIG-0190", "MS-P07", "MS-COMPLETE"],
     "proposals": [
       {

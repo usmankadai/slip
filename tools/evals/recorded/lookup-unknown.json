@@ -9,7 +9,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "There's no activity with the code ZZ-999-NOPE in either update, and searching for \"ZZ-999\" in the current update found nothing either. So I can't give a finish date for it. If you have the activity's name or part of its code, I can search for that instead.",
+    "answer": "ZZ-999-NOPE isn't in either update, so I can't give you a finish date for it. I also searched the current update's 10,010 activities for \"ZZ-999\" and for \"NOPE\" in codes and names, and nothing matched. If you can tell me part of the activity's name or its WBS, I can find the right code.",
     "knownCodes": [],
     "proposals": [],
     "editsInForce": 0

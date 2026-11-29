@@ -9,7 +9,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "Project completion (#MS-COMPLETE) slipped by **+65 working days**. It moved from 2029-03-23 17:00 in the previous update to 2029-06-22 17:00 in the current one.",
+    "answer": "Project completion (#MS-COMPLETE) slipped by **+65 working days**. It moved from 23 March 2029 in the previous update to 22 June 2029 in the current one.",
     "knownCodes": [
       "MS-P07",
       "MS-COMPLETE",

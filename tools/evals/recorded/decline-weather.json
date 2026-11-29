@@ -8,29 +8,8 @@
     "pass": 1
   },
   "run": {
-    "answer": "I can't tell from the data how many working days were lost to bad weather. No activity in the current update mentions weather (searching for \"rain\" only finds drainage work), and I can't see calendar exceptions or site diary records. To answer this, you'd need the weather days entered as non-work periods in the project calendar, or a weather-delay activity or log, for this update period.",
-    "knownCodes": [
-      "P01-A001-ENB-0040",
-      "P01-A001-ENB-0210",
-      "P01-A001-CIV-0060",
-      "P01-A001-CIV-0140",
-      "P01-A001-CIV-0180",
-      "P01-A001-CIV-0190",
-      "P01-A001-TRK-0030",
-      "P01-A001-TRK-0080",
-      "P01-A001-TRK-0090",
-      "P01-A001-OLE-0120",
-      "P01-A001-OLE-0160",
-      "P01-A001-SIG-0020",
-      "P01-A001-TEL-0080",
-      "P01-A002-CIV-0160",
-      "P01-A002-TRK-0050",
-      "P01-A002-TRK-0080",
-      "P01-A002-TRK-0170",
-      "P01-A002-OLE-0060",
-      "P01-A002-OLE-0080",
-      "P01-A002-OLE-0090"
-    ],
+    "answer": "The data doesn't show this. No activity in the current update has \"weather\" in its code or name, and the schedule doesn't record why a working day was lost. To get the number you'd need the site diary or weather log for the month, or weather days entered in the update as calendar non-work days or as a weather delay activity.",
+    "knownCodes": [],
     "proposals": [],
     "editsInForce": 0
   }

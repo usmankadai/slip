@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "I've put forward a proposal to cut the original duration of #P07-A002-STN-0100 from 20 to 15 working days. It's waiting for your decision, and nothing in the schedule has changed yet.\n\nIf you apply it, the project finish and #MS-P07 / #MS-COMPLETE would move from 2029-06-22 to 2029-06-15 (-5 days), and the dates of 2,370 activities would move.\n\nIn the previous update this activity's original duration was only 2 days, so the jump to 20 days may need checking before you accept the cut.",
+    "answer": "I've put forward a proposal to cut the original duration of #P07-A002-STN-0100 from 20 to 15 working days. The schedule hasn't changed. It's waiting for you to accept or reject it.\n\nIf you apply it:\n- **Project finish:** moves -5 days, from 2029-06-22 17:00 to 2029-06-15 17:00.\n- **Milestones:** #MS-P07 and #MS-COMPLETE both move by the same -5 days.\n- **Other activities:** 2,370 activities would have their dates change.\n\nThis activity's original duration went up from 2 days in the previous update to 20 in this one. That jump looks suspicious, so it's worth confirming 20 was intended before you treat 15 as right.",
     "knownCodes": [
       "P07-A002-STN-0100",
       "P07-A002-STN-0090",

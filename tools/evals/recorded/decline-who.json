@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "The schedule doesn't record which subcontractor is responsible for any activity, so I can't say who caused the delay. To answer that, you'd need the activity codes matched to subcontract packages, for example through an activity code or resource assignment in P6.\n\nWhat the schedule does show is that project completion (#MS-COMPLETE) has slipped +65 working days. Nearly all of that delay comes from longer durations on Phase 7, section 2 activities on the driving path:\n\n| Activity | Name | Added delay |\n|---|---|---|\n| #P07-A002-STN-0100 | Excavate platform edge, section 2 | +18 days |\n| #P07-A002-OLE-0050 | Test cable troughing, section 2 | +12 days |\n| #P07-A002-OLE-0220 | Excavate platform edge, section 2 | +12 days |\n| #P07-A002-TEL-0140 | Set out mast foundations, section 2 | +11 days |\n| #P07-A002-SIG-0190 | Erect cable troughing, section 2 | +9 days |\n| #P05-A005-ENB-0200 | Install points machine, section 5 | +5 days |\n| #P06-A009-ENB-0120 | Set out sleepers, section 9 | +2 days |\n\nThe codes span several disciplines (stations, overhead line equipment (OLE), telecoms, signalling and ENB), so the delay probably sits with more than one party.\n\nThe largest single increase may be a data-entry error: #P07-A002-STN-0100 went from 2 to 20 working days and hasn't started yet, so it's worth checking before anyone is held responsible.",
+    "answer": "The schedule data doesn't say which subcontractor is responsible: none of the activities record a subcontractor or contractor. What it does show is where the delay comes from. Project completion #MS-COMPLETE has moved +65 days, and the activities on its driving path that added delay are below. All except the last two did so because their durations were changed.\n\n| Activity | Name | Days added |\n|---|---|---|\n| #P07-A002-STN-0100 | Excavate platform edge, section 2 | +18 |\n| #P07-A002-OLE-0050 | Test cable troughing, section 2 | +12 |\n| #P07-A002-OLE-0220 | Excavate platform edge, section 2 | +12 |\n| #P07-A002-TEL-0140 | Set out mast foundations, section 2 | +11 |\n| #P07-A002-SIG-0190 | Erect cable troughing, section 2 | +9 |\n| #P05-A005-ENB-0200 | Install points machine, section 5 | +5 |\n| #P06-A009-ENB-0120 | Set out sleepers, section 9 | +2 |\n| #P07-A002-ENB-0060 | Fabricate signal gantry, section 2 | -1 |\n| #P07-A002-TRK-0210 | Pour points machine, section 2 | -1 |\n\nThe last two each recovered a day because what drives them changed. Most of the delay is in Phase 7, section 2. To tie it to a subcontractor, you'd need a package or responsibility field for each activity, or your subcontract scopes to match against these activities.",
     "knownCodes": [
       "MS-P07",
       "MS-COMPLETE",
@@ -26,9 +26,7 @@
       "P05-A005-ENB-0200",
       "P06-A009-ENB-0120",
       "P07-A002-ENB-0060",
-      "P07-A002-TRK-0210",
-      "P07-A002-STN-0090",
-      "P07-A002-STN-0110"
+      "P07-A002-TRK-0210"
     ],
     "proposals": [],
     "editsInForce": 0

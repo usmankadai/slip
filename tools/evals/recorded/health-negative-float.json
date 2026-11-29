@@ -8,7 +8,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "In the current update, 825 of the 7,412 unfinished activities have negative total float. In the previous update it was 489 of 7,705, so 336 more activities have negative float now.",
+    "answer": "In the current update, 825 of the 7,412 unfinished activities have negative total float. In the previous update it was 489 of 7,705. That is 336 more, even though there are fewer unfinished activities.",
     "knownCodes": [],
     "proposals": [],
     "editsInForce": 0

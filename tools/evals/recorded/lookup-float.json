@@ -9,7 +9,7 @@
     "pass": 1
   },
   "run": {
-    "answer": "In the current update, #P07-A002-STN-0100 has a total float of **-59 days**. In the previous update it had 0 days.",
+    "answer": "In the current update, #P07-A002-STN-0100 has a total float of **-59 working days**. In the previous update it had 0, so that is a change of -59 days.",
     "knownCodes": ["P07-A002-STN-0100", "P07-A002-STN-0090", "P07-A002-STN-0110"],
     "proposals": [],
     "editsInForce": 0
