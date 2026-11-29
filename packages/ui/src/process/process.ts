@@ -10,7 +10,9 @@ export type Decided =
   /** Usman chose an option, without giving reasons; the reasons recorded are Claude's. */
   | 'chose'
   /** Usman accepted Claude's recommendation; the reasons recorded are Claude's. */
-  | 'accepted';
+  | 'accepted'
+  /** Not decided yet: the options are drawn and wait for Usman. */
+  | 'waiting';
 
 export interface Option {
   letter: string;
@@ -503,6 +505,43 @@ export const EXPLORATIONS: Exploration[] = [
       { label: 'Selected activity first', story: 'components-mentioninput--selected-first' },
     ],
   },
+  {
+    number: '13',
+    title: 'A top bar',
+    folder: '13-top-bar',
+    page: 'options.html',
+    date: '29 November 2026',
+    problem:
+      'Slip has no frame: no mark, no project or pair named, and each screen puts its own buttons in its own order. The bar must stay one line so the grid keeps its rows, must cover the trace, which is about one activity rather than a screen, and should take the Ask button, which floats over the footer.',
+    options: [
+      {
+        letter: 'A',
+        name: 'One bar, with the screens as tabs',
+        summary:
+          'Every screen one click away and the tab says where you are; but the screens look equal, and the trace needs a second line.',
+      },
+      {
+        letter: 'B',
+        name: 'A path from the project down',
+        summary:
+          'Says where you are and how you got there, and keeps Finish update as the main action; but moving across means going up first.',
+      },
+      {
+        letter: 'C',
+        name: 'The two updates lead, screens in a menu',
+        summary:
+          'The pair is always in view and the bar stays short; but the screens are hidden, two clicks apart.',
+      },
+    ],
+    chosen: [],
+    decision: 'Claude recommends A, with the trace as a short path under the bar when one is open.',
+    decided: 'waiting',
+    why: [
+      'Planners move between the summary, the changes and health back and forth while they review; A makes each one click and always visible.',
+      'Every option removes the four to six buttons each screen carries today.',
+    ],
+    built: [{ label: 'The update summary today', story: 'screens-update-summary--populated' }],
+  },
 ];
 
 export interface Layout {
@@ -575,6 +614,8 @@ export const DECIDED: Record<Decided, string> = {
     "Chosen by Usman. He gave no reasons, so the reasons below are Claude's, and he has not yet put them in his own words.",
   accepted:
     "Usman accepted Claude's recommendation. The reasons below are Claude's, which he accepted.",
+  waiting:
+    "Not decided yet. The options wait for Usman; the reasons below are Claude's, for its recommendation.",
 };
 
 /** Where the drawings are served in Storybook (staticDirs in .storybook/main.ts). */

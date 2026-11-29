@@ -2,6 +2,25 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 29 November 2026: options for a top bar
+
+**Done**
+
+- Exploration 13: three options for a persistent top bar, from finding 4 of the design review. A puts the four screens in tabs; B shows a path from the project down to what is open, with Finish update as the main action; C leads with update A against update B and puts the screens in a menu. Each is drawn at 1240px on the summary, the changes screen and a trace, with the Ask button moved into the bar (finding 9).
+- Listed on the design index and on the Design process pages in Storybook as waiting for a decision.
+
+**Usman decided or designed**
+
+- To have the top bar drawn as options before anything is built.
+
+**The agent (Claude) generated**
+
+- The three options, the write-up and the recommendation, A with the trace as a short path under the bar.
+
+**Worth Usman's attention**
+
+- Which option. Whichever it is, each screen loses the buttons it carries today, so its header becomes just its title.
+
 ## 29 November 2026: the copy fixes from the design review
 
 **Done**
