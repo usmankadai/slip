@@ -130,7 +130,9 @@ describe('generateBlocks', () => {
   it('names the three largest causes and cites them', () => {
     const block = byId('causes');
     expect(block.title).toBe('Why Project completion moved');
-    expect(block.text).toContain('because of 4 activities on its driving path');
+    expect(block.text).toContain(
+      'because 4 activities on its driving path added time of their own',
+    );
     expect(block.text).toContain(
       'The largest were Install catenary (duration grew, +20d), Tamp track (duration grew, +18d) and Backfill wall (taking longer, +16d).',
     );
@@ -163,6 +165,8 @@ describe('generateBlocks', () => {
       }),
     ).find((b) => b.id === 'causes')!;
     expect(block.text).toContain('Lay sleepers recovered 12 working days.');
+    // An activity that recovered time is not counted among those that added it.
+    expect(block.text).toContain('because 4 activities on its driving path added time');
   });
 
   it('lists only the kinds of change that happened, each with a chip', () => {

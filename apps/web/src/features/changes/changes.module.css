@@ -120,10 +120,12 @@
 
 .row {
   display: grid;
-  grid-template-columns: 72px 168px minmax(220px, 1fr) 104px 104px 168px 96px minmax(150px, 240px);
+  /* Row, code, name, finish slip, was, now, total float, what changed. The first six fit in the
+     grid's half of a 1440px screen with the Gantt beside it. */
+  grid-template-columns: 64px 156px minmax(180px, 1fr) 168px 104px 104px 96px minmax(150px, 240px);
   align-items: center;
   height: var(--row-height);
-  min-width: 1100px;
+  min-width: 1022px;
   border-bottom: 1px solid var(--border-subtle);
   cursor: default;
 }

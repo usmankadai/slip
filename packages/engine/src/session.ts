@@ -65,6 +65,8 @@ export const NUMBER_COLUMNS = [
   'finishDeltaDays',
   'durationDeltaDays',
   'totalFloatDays',
+  /** How many activities follow this one. An activity with none is an end of the schedule. */
+  'successorCount',
 ] as const;
 
 export type TextColumn = (typeof TEXT_COLUMNS)[number];
@@ -111,6 +113,11 @@ export interface WbsNode {
 export interface SortSpec {
   column: ColumnId;
   direction: 'asc' | 'desc';
+  /**
+   * Decides between rows that are equal on `column`, before file order does. A number column
+   * only. For example, project completion before a phase milestone that slipped as far.
+   */
+  then?: { column: NumberColumn; direction: 'asc' | 'desc' };
 }
 
 export type EngineRequest =
@@ -797,6 +804,10 @@ export class EngineSession {
       for (let i = 0; i < n; i++) out[i] = actual[i] !== NONE ? actual[i]! : early[i]!;
       return out;
     }
+    if (column === 'successorCount') {
+      for (let i = 0; i < n; i++) out[i] = data.succOffsets[i + 1]! - data.succOffsets[i]!;
+      return out;
+    }
     const inDays: Partial<Record<NumberColumn, NumberColumn>> = {
       startDeltaDays: 'startDelta',
       finishDeltaDays: 'finishDelta',
@@ -1032,11 +1043,27 @@ export class EngineSession {
       });
     }
     const values = this.numberColumn(slot, sort.column);
-    // Activities with no value sort last in both directions; ties keep file order.
+    let then: ((x: number, y: number) => number) | null = null;
+    if (sort.then) {
+      if (!isColumn(sort.then.column) || isTextColumn(sort.then.column)) {
+        throw new EngineError('bad-request', 'Unknown sort column.');
+      }
+      const second = this.numberColumn(slot, sort.then.column);
+      const thenSign = sort.then.direction === 'desc' ? -1 : 1;
+      then = (x, y) => {
+        const p = second[x]!;
+        const q = second[y]!;
+        if (p === q) return 0;
+        if (p === NONE) return 1;
+        if (q === NONE) return -1;
+        return p < q ? -thenSign : thenSign;
+      };
+    }
+    // Activities with no value sort last in both directions; ties go to `then`, then file order.
     return indices.sort((x, y) => {
       const p = values[x]!;
       const q = values[y]!;
-      if (p === q) return x - y;
+      if (p === q) return then?.(x, y) || x - y;
       if (p === NONE) return 1;
       if (q === NONE) return -1;
       return p < q ? -sign : sign;

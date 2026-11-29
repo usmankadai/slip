@@ -93,14 +93,14 @@ function Cells({ row, position }: { row: GridRow | undefined; position: number }
       <span role="gridcell" className={styles.cell} title={row.name}>
         {row.name}
       </span>
+      <span role="gridcell" className={`${styles.cell} ${styles.numeric}`}>
+        <DeltaCell days={row.slipDays} />
+      </span>
       <span role="gridcell" className={`${styles.cell} ${styles.date}`}>
         {shortDate(row.was)}
       </span>
       <span role="gridcell" className={`${styles.cell} ${styles.date}`}>
         {shortDate(row.now)}
-      </span>
-      <span role="gridcell" className={`${styles.cell} ${styles.numeric}`}>
-        <DeltaCell days={row.slipDays} />
       </span>
       <span role="gridcell" className={`${styles.cell} ${styles.numeric}`}>
         {row.float === NONE ? '' : workingDays(row.float)}

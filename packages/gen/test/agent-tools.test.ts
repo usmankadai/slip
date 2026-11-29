@@ -475,3 +475,20 @@ describe('search_activities by WBS', () => {
     expect(outcome.isError).toBe(true);
   });
 });
+
+describe('the milestone that slipped most', () => {
+  it('is project completion when a phase milestone slipped exactly as far', async () => {
+    // In this pair Phase 7 complete and Project completion both slip 65 working days.
+    const big = generatePair({ activities: 10_000, seed: 42, sector: 'rail' });
+    const tied = new EngineSession();
+    tied.handle({ type: 'load', slot: 'a', data: parseXerText(xerText(big.update01)) });
+    tied.handle({ type: 'load', slot: 'b', data: parseXerText(xerText(big.update02)) });
+    const tools = { request: async (request: EngineRequest) => tied.handle(request) } as ToolEngine;
+    const moved = read(await runTool(tools, 'diff_summary', {})).milestones_moved as {
+      code: string;
+      slip_working_days: number;
+    }[];
+    expect(moved[0]!.slip_working_days).toBe(moved[1]!.slip_working_days);
+    expect(moved[0]!.code).toBe(big.expected.milestone.code);
+  });
+});

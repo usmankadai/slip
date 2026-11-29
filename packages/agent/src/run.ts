@@ -444,7 +444,12 @@ async function diffSummary(engine: ToolEngine, names: boolean): Promise<ToolOutc
       types: [TaskType.StartMilestone, TaskType.FinishMilestone],
       flagsAny: Change.FinishMoved,
     },
-    sort: { column: 'finishDeltaDays', direction: 'desc' },
+    // Of milestones that slipped as far, the project's end (nothing follows it) comes first.
+    sort: {
+      column: 'finishDeltaDays',
+      direction: 'desc',
+      then: { column: 'successorCount', direction: 'asc' },
+    },
   });
   const c = diff.counts;
   return ok({

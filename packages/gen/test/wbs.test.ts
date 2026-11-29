@@ -1,6 +1,13 @@
 /** The engine's WBS search and filter, on a generated pair whose WBS is known. */
 import { describe, expect, it } from 'vitest';
-import { EngineError, EngineSession, wbsPathOf, wbsPaths, type EngineResult } from '@slip/engine';
+import {
+  EngineError,
+  EngineSession,
+  wbsPathOf,
+  wbsPaths,
+  type EngineResult,
+  type SortSpec,
+} from '@slip/engine';
 import { NONE, parseXerText, stringAt } from '@slip/xer';
 import { generatePair, xerText } from '../src/index.ts';
 
@@ -119,5 +126,45 @@ describe('the wbs filter', () => {
     expect(found.current!.wbsPath).toMatch(/^RAIL\./);
     expect(found.current!.wbs).not.toBe('');
     expect(found.current!.wbsPath.split('.').length).toBeGreaterThan(1);
+  });
+});
+
+describe('a second sort key', () => {
+  const sorted = (then?: object) =>
+    session.handle({
+      type: 'rows',
+      slot: 'b',
+      range: [0, 2000],
+      columns: ['code', 'finishDeltaDays', 'successorCount'],
+      // Bad second keys are passed on purpose, to check the engine refuses them.
+      sort: { column: 'finishDeltaDays', direction: 'desc', ...(then ? { then } : {}) } as SortSpec,
+    }) as Extract<EngineResult, { type: 'rows' }>;
+
+  it('orders rows that tie on the first key, fewest successors first when asked', () => {
+    const result = sorted({ column: 'successorCount', direction: 'asc' });
+    const slip = result.numbers.finishDeltaDays!;
+    const next = result.numbers.successorCount!;
+    let ties = 0;
+    for (let k = 1; k < result.indices.length; k++) {
+      if (slip[k] === slip[k - 1] && slip[k] !== NONE) {
+        ties++;
+        expect(next[k]!).toBeGreaterThanOrEqual(next[k - 1]!);
+      }
+    }
+    expect(ties).toBeGreaterThan(0);
+  });
+
+  it('counts successors from the logic', () => {
+    const result = sorted();
+    const counts = result.numbers.successorCount!;
+    for (let k = 0; k < 50; k++) {
+      const i = result.indices[k]!;
+      expect(counts[k]).toBe(dataB.succOffsets[i + 1]! - dataB.succOffsets[i]!);
+    }
+  });
+
+  it('refuses a text column or an unknown one as the second key', () => {
+    expect(() => sorted({ column: 'name', direction: 'asc' })).toThrow(EngineError);
+    expect(() => sorted({ column: 'nope', direction: 'asc' })).toThrow(EngineError);
   });
 });
