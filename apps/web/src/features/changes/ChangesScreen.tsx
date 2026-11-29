@@ -3,7 +3,7 @@ import type { LogicLink, SortSpec } from '@slip/engine';
 import { Button, Notice, SegmentedControl, type Density } from '@slip/ui';
 import { NONE } from '@slip/xer';
 import { engine } from '../../app/engine.ts';
-import { longDate, plural } from '../../shared/format.ts';
+import { plural } from '../../shared/format.ts';
 import type { SlotFacts } from '../import/types.ts';
 import type { TraceTarget } from '../trace/TraceView.tsx';
 import { ActivityDrawer } from '../activity/ActivityDrawer.tsx';
@@ -409,12 +409,7 @@ export function ChangesScreen({
       }}
     >
       <header className={styles.header}>
-        <div>
-          <h1 className={styles.title}>{pair.b.projectName || 'Project with no name'}</h1>
-          <p className={styles.period}>
-            Changes · {longDate(pair.a.dataDate)} to {longDate(pair.b.dataDate)}
-          </p>
-        </div>
+        <h1 className={styles.title}>Changes</h1>
       </header>
 
       {check && filter.healthCheck !== undefined ? (

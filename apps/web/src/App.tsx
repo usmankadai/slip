@@ -438,9 +438,7 @@ export function App() {
         />
       ) : null}
       <div className={styles.area}>
-        {pair && trace && !auditOpen ? (
-          <TraceScreen key={edits.version} projectName={pair.b.projectName} target={trace} />
-        ) : null}
+        {pair && trace && !auditOpen ? <TraceScreen key={edits.version} target={trace} /> : null}
         {pair && changes ? (
           // Kept in place, out of sight, while a trace is open, so the planner comes back to
           // the same rows, selection and scroll position.
@@ -499,11 +497,10 @@ export function App() {
             restoring={restoring}
           />
         ) : null}
-        {pair && auditOpen ? <AuditScreen pair={pair} pairKey={key} persisted={persisted} /> : null}
+        {pair && auditOpen ? <AuditScreen pairKey={key} persisted={persisted} /> : null}
         {pair && health && !narrative && !changes && !trace && !auditOpen ? (
           <HealthScreen
             key={edits.version}
-            pair={pair}
             onActivities={(check) => setChanges({ kind: null, check })}
           />
         ) : null}

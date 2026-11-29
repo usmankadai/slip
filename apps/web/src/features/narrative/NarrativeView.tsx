@@ -1,5 +1,5 @@
 import { Button, EntityChip, Notice, Skeleton } from '@slip/ui';
-import { longDate, plural } from '../../shared/format.ts';
+import { plural } from '../../shared/format.ts';
 import { evidenceLabel, markOf, type Block, type Evidence } from './model.ts';
 import styles from './narrative.module.css';
 
@@ -9,9 +9,6 @@ export type NarrativeState =
   | { status: 'ready'; blocks: Block[] };
 
 export interface NarrativeViewProps {
-  projectName: string;
-  dataDateA: number;
-  dataDateB: number;
   state: NarrativeState;
   onChange: (id: string, text: string) => void;
   onRestore: (id: string) => void;
@@ -110,30 +107,14 @@ function BlockEditor({
 
 /** Finish update, layout B: paragraph blocks, each with its own evidence. Presentational. */
 export function NarrativeView(props: NarrativeViewProps) {
-  const {
-    projectName,
-    dataDateA,
-    dataDateB,
-    state,
-    onAdd,
-    onExport,
-    onExportPdf,
-    exportNote,
-    onRetry,
-    saved,
-  } = props;
+  const { state, onAdd, onExport, onExportPdf, exportNote, onRetry, saved } = props;
   const blocks = state.status === 'ready' ? state.blocks : [];
   const marks = blocks.map(markOf);
   const tally = (mark: string) => marks.filter((m) => m === mark).length;
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
-        <div>
-          <h1 className={styles.title}>{projectName || 'Project with no name'}</h1>
-          <p className={styles.period}>
-            Finish update · {longDate(dataDateA)} to {longDate(dataDateB)}
-          </p>
-        </div>
+        <h1 className={styles.title}>Finish update</h1>
         <div className={styles.actions}>
           <Button variant="primary" disabled={state.status !== 'ready'} onClick={onExport}>
             Export as Markdown

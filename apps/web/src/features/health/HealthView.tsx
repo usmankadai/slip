@@ -1,5 +1,5 @@
 import { Button, Skeleton } from '@slip/ui';
-import { longDate, plural } from '../../shared/format.ts';
+import { plural } from '../../shared/format.ts';
 import { healthHeadline, type CheckRow, type HealthView as Health } from './model.ts';
 import styles from './health.module.css';
 
@@ -9,10 +9,7 @@ export type HealthState =
   | { status: 'ready'; health: Health };
 
 export interface HealthViewProps {
-  projectName: string;
   /** Data dates of update A and update B, minutes since the epoch. */
-  dataDateA: number;
-  dataDateB: number;
   state: HealthState;
   onRetry: () => void;
   /** Opens the changes grid on the activities counted against a check in update B. */
@@ -112,23 +109,11 @@ function Checks({
 }
 
 /** The health comparison, layout A: the checks that moved lead, the rest follow in DCMA order. Presentational. */
-export function HealthView({
-  projectName,
-  dataDateA,
-  dataDateB,
-  state,
-  onRetry,
-  onActivities,
-}: HealthViewProps) {
+export function HealthView({ state, onRetry, onActivities }: HealthViewProps) {
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
-        <div>
-          <h1 className={styles.title}>{projectName || 'Project with no name'}</h1>
-          <p className={styles.period}>
-            Health · {longDate(dataDateA)} to {longDate(dataDateB)}
-          </p>
-        </div>
+        <h1 className={styles.title}>Health</h1>
       </header>
 
       {state.status === 'loading' ? (

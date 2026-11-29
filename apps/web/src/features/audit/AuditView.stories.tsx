@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AuditView } from './AuditView.tsx';
 
-const DAY = 24 * 60;
-const JUNE = 9_649 * DAY;
 // 14 November 2026, 09:12 UTC, in milliseconds since 1970.
 const NOW = 1_794_647_520_000;
 const MINUTE = 60_000;
@@ -12,9 +10,6 @@ const meta: Meta<typeof AuditView> = {
   component: AuditView,
   parameters: { layout: 'fullscreen' },
   args: {
-    projectName: 'Northern Rail Upgrade, Phase 2',
-    dataDateA: JUNE,
-    dataDateB: JUNE + 30 * DAY,
     persisted: true,
     state: {
       status: 'ready',

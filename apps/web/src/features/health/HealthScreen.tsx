@@ -1,15 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { engine } from '../../app/engine.ts';
 import { EngineRequestError } from '../../workers/engineClient.ts';
-import type { SlotFacts } from '../import/types.ts';
 import { HealthView, type HealthState } from './HealthView.tsx';
 import { compareHealth } from './model.ts';
 
 export function HealthScreen({
-  pair,
   onActivities,
 }: {
-  pair: { a: SlotFacts; b: SlotFacts };
   onActivities: (check: { id: number; name: string }) => void;
 }) {
   const [state, setState] = useState<HealthState>({ status: 'loading' });
@@ -47,14 +44,5 @@ export function HealthScreen({
     };
   }, [load]);
 
-  return (
-    <HealthView
-      projectName={pair.b.projectName}
-      dataDateA={pair.a.dataDate}
-      dataDateB={pair.b.dataDate}
-      state={state}
-      onRetry={load}
-      onActivities={onActivities}
-    />
-  );
+  return <HealthView state={state} onRetry={load} onActivities={onActivities} />;
 }

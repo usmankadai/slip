@@ -1,14 +1,11 @@
 import { useEffect, useState } from 'react';
 import { listAudit } from '../../storage/auditLog.ts';
-import type { SlotFacts } from '../import/types.ts';
 import { AuditView, type AuditState } from './AuditView.tsx';
 
 export function AuditScreen({
-  pair,
   pairKey,
   persisted,
 }: {
-  pair: { a: SlotFacts; b: SlotFacts };
   pairKey: string;
   persisted: boolean | null;
 }) {
@@ -22,13 +19,5 @@ export function AuditScreen({
       current = false;
     };
   }, [pairKey]);
-  return (
-    <AuditView
-      projectName={pair.b.projectName}
-      dataDateA={pair.a.dataDate}
-      dataDateB={pair.b.dataDate}
-      state={state}
-      persisted={persisted}
-    />
-  );
+  return <AuditView state={state} persisted={persisted} />;
 }

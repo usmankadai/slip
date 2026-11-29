@@ -3,9 +3,6 @@ import type { HealthSummary } from '@slip/engine';
 import { HealthView } from './HealthView.tsx';
 import { compareHealth } from './model.ts';
 
-const DAY = 24 * 60;
-const JUNE = 9_649 * DAY;
-
 const share = (id: number, name: string, value: number, count: number): HealthSummary => ({
   id,
   name,
@@ -95,9 +92,6 @@ const meta: Meta<typeof HealthView> = {
   component: HealthView,
   parameters: { layout: 'fullscreen' },
   args: {
-    projectName: 'Northern Rail Upgrade, Phase 2',
-    dataDateA: JUNE,
-    dataDateB: JUNE + 30 * DAY,
     state: { status: 'ready', health: compareHealth(A, checks(6.3, 622, 4.8, 0.99)) },
     onRetry: noop,
     onActivities: noop,

@@ -58,9 +58,6 @@ const meta: Meta<typeof SummaryView> = {
   component: SummaryView,
   parameters: { layout: 'fullscreen' },
   args: {
-    projectName: 'Northern Rail Upgrade, Phase 2',
-    dataDateA: JUNE,
-    dataDateB: JUNE + 30 * DAY,
     notices: [],
     state: POPULATED,
     onRetry: noop,

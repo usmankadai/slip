@@ -2,6 +2,22 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 29 November 2026: each screen's header is its own title
+
+**Done**
+
+- With the top bar showing the project and the two updates, each screen's header no longer repeats them. The heading is the screen's own name: Update summary, Changes, Health, Finish update, Activity log. The trace keeps its activity's title and dates, which are its own; Finish update keeps its export buttons.
+- The views no longer take the project name and data dates they only used for that line.
+- Checked in the app on every screen.
+
+**Usman decided or designed**
+
+- To trim the headers, the follow-up left from option A of exploration 13.
+
+**The agent (Claude) generated**
+
+- The change and the clean-up of the props.
+
 ## 29 November 2026: the top bar
 
 **Done**
