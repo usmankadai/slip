@@ -4,6 +4,7 @@
  */
 import { NONE, getTransferList, stringAt, type ScheduleData } from '@slip/xer';
 import type { DiffDates } from './diff.ts';
+import { wbsPathOf } from './wbs.ts';
 
 export interface ScheduleInfo {
   projectName: string;
@@ -34,7 +35,10 @@ export interface ActivityDetail {
   index: number;
   taskCode: string;
   name: string;
+  /** The WBS node's name. Schedule text, like the activity's name. */
   wbs: string;
+  /** The WBS node's path of short codes (`RAIL-10K.P07.A002`). */
+  wbsPath: string;
   type: number;
   status: number;
   calendar: number;
@@ -119,6 +123,7 @@ export function describeActivity(
     taskCode: text(data.taskCode[i]!),
     name: text(data.taskName[i]!),
     wbs: node < 0 ? '' : text(data.wbs.name[node]!),
+    wbsPath: wbsPathOf(data, node),
     type: data.type[i]!,
     status: data.status[i]!,
     calendar: data.calendarIndex[i]!,

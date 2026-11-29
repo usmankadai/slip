@@ -71,7 +71,7 @@ The full table, with what holds it true, is in the app under "Where your data go
 - **Not yet checked against real P6 exports.** The engine matches the synthetic generator on every date and float value, but its match rate against dates P6 itself calculated is still to be measured, and needs real files.
 - **No export back to XER.** The narrative exports as Markdown or PDF. The PDF uses Windows Latin fonts, so names in other scripts print as a question mark; the Markdown keeps them.
 - **Desktop browsers, 1280px and wider.** Measured in Chromium only.
-- **Not built yet:** error reporting, and WBS mentions in the assistant.
+- **Not built yet:** error reporting.
 
 ## How it is built
 

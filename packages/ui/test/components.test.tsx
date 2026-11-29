@@ -376,7 +376,7 @@ describe('mentionAt', () => {
 describe('insertMention', () => {
   it('writes the code and one space, and puts the caret after it', () => {
     const text = 'Why did #cat';
-    expect(insertMention(text, mentionAt(text, 12)!, 'P01-A001')).toEqual({
+    expect(insertMention(text, mentionAt(text, 12)!, '#P01-A001')).toEqual({
       text: 'Why did #P01-A001 ',
       caret: 18,
     });
@@ -384,7 +384,7 @@ describe('insertMention', () => {
 
   it('keeps the space that was already there and replaces the whole word', () => {
     const text = 'Why did #catenary slip?';
-    expect(insertMention(text, mentionAt(text, 11)!, 'P01')).toEqual({
+    expect(insertMention(text, mentionAt(text, 11)!, '#P01')).toEqual({
       text: 'Why did #P01 slip?',
       caret: 13,
     });
@@ -427,6 +427,38 @@ describe('MentionInput', () => {
     );
     expect(none).toContain('No activity code or name contains &quot;catx&quot;.');
     expect(none).not.toContain('role="listbox"');
+  });
+
+  it('lists WBS after the activities, in a group of their own, as one run for the keys', () => {
+    const html = renderToStaticMarkup(
+      <MentionInput
+        {...props}
+        value="#p07"
+        list={{
+          state: 'ready',
+          options,
+          total: 2,
+          wbs: {
+            options: [
+              {
+                code: 'RAIL.P07.A002',
+                name: 'Section 2',
+                slipDays: 91,
+                note: '214 activities',
+                insert: 'WBS RAIL.P07.A002',
+              },
+            ],
+            total: 12,
+          },
+        }}
+      />,
+    );
+    expect(html).toMatch(/role="group" aria-label="Activities"/);
+    expect(html).toContain('12 WBS match. Showing the 1 that slipped most.');
+    expect(html).toMatch(
+      /id="[^"]+-option-2" role="option" aria-selected="false"[^>]*><span[^>]*>Section 2/,
+    );
+    expect(html).toContain('214 activities');
   });
 
   it('shows no list outside a mention or with no list given', () => {

@@ -30,6 +30,7 @@ import {
 import { runHealth, type HealthCheck } from './health/health.ts';
 import { traceSlip, type TraceOptions, type TraceResult } from './trace.ts';
 import { workBetween, type WorkClock } from './worktime.ts';
+import { wbsPaths, wbsStats, wbsSubtree, type WbsStats } from './wbs.ts';
 
 export type Slot = 'a' | 'b';
 
@@ -91,6 +92,20 @@ export interface FilterSpec {
   types?: number[];
   /** Only the activities counted against this DCMA check (1 to 14). */
   healthCheck?: number;
+  /** Only activities in this WBS node or under it, by its path (`RAIL-10K.P07.A002`). */
+  wbs?: string;
+}
+
+/** One WBS node, as found by a `wbs` request. */
+export interface WbsNode {
+  index: number;
+  /** Short codes from the project down, joined with full stops: unique, unlike a short code. */
+  path: string;
+  name: string;
+  /** Activities in it and under it, in update B. */
+  activities: number;
+  /** The largest finish slip among them, in hundredths of a working day, or NONE. */
+  largestSlip: number;
 }
 
 export interface SortSpec {
@@ -146,6 +161,11 @@ export type EngineRequest =
   | { type: 'info' }
   /** One activity by exact code, in both updates, with its relationships and what changed. */
   | { type: 'activity'; taskCode: string }
+  /**
+   * WBS nodes of update B whose path or name contains `text`, largest slip first, at most
+   * `limit` (default 10, at most 50). No text lists every node.
+   */
+  | { type: 'wbs'; text?: string; limit?: number }
   | {
       type: 'rows';
       slot: Slot;
@@ -259,7 +279,8 @@ export type EngineResult =
       durationDelta: number;
       floatDelta: number;
     }
-  | ({ type: 'rows' } & RowsResult);
+  | ({ type: 'rows' } & RowsResult)
+  | { type: 'wbs'; total: number; nodes: WbsNode[] };
 
 export type EngineErrorCode = 'not-loaded' | 'bad-request' | 'out-of-memory' | 'failed';
 
@@ -288,6 +309,8 @@ interface Loaded {
   columnCache: Map<NumberColumn, Int32Array>;
   /** DCMA checks for the current version, once asked for. */
   health: HealthCheck[] | null;
+  /** WBS paths and per-node counts, for the version and comparison they were built for. */
+  wbs?: { key: string; paths: string[]; stats: WbsStats };
 }
 
 interface CachedView {
@@ -378,6 +401,8 @@ export class EngineSession {
           return { type: 'logic', ...this.logic(request) };
         case 'rows':
           return { type: 'rows', ...this.rows(request) };
+        case 'wbs':
+          return { type: 'wbs', ...this.wbsSearch(request) };
         default:
           throw new EngineError('bad-request', 'Unknown request.');
       }
@@ -866,6 +891,62 @@ export class EngineSession {
     return cached.rowOf;
   }
 
+  /** Paths and counts for update B's WBS, built once per version of the pair. */
+  private wbsIndex(): NonNullable<Loaded['wbs']> {
+    const b = this.need('b');
+    const key = `${b.version}|${this.slots.a?.version ?? 0}`;
+    if (b.wbs?.key === key) return b.wbs;
+    const slip = this.slots.a ? (this.numberColumn('b', 'finishDeltaDays') as Int32Array) : null;
+    b.wbs = { key, paths: wbsPaths(b.data), stats: wbsStats(b.data, slip) };
+    return b.wbs;
+  }
+
+  private wbsSearch(request: Extract<EngineRequest, { type: 'wbs' }>) {
+    const { data } = this.need('b');
+    const { paths, stats } = this.wbsIndex();
+    const limit = request.limit ?? 10;
+    if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
+      throw new EngineError('bad-request', 'The limit is not valid.');
+    }
+    if (request.text !== undefined && typeof request.text !== 'string') {
+      throw new EngineError('bad-request', 'The text is not valid.');
+    }
+    const needle = (request.text ?? '').trim().slice(0, 200).toLowerCase();
+    const found: number[] = [];
+    for (let node = 0; node < data.wbs.n; node++) {
+      if (stats.activities[node] === 0) continue;
+      if (
+        needle &&
+        !paths[node]!.toLowerCase().includes(needle) &&
+        !stringAt(data.strings, data.wbs.name[node]!).toLowerCase().includes(needle)
+      ) {
+        continue;
+      }
+      found.push(node);
+    }
+    // Largest slip first, like the grid; nodes with none last; then in path order.
+    found.sort((x, y) => {
+      const p = stats.largestSlip[x]!;
+      const q = stats.largestSlip[y]!;
+      if (p !== q) {
+        if (p === NONE) return 1;
+        if (q === NONE) return -1;
+        return q - p;
+      }
+      return paths[x]! < paths[y]! ? -1 : 1;
+    });
+    return {
+      total: found.length,
+      nodes: found.slice(0, limit).map((node) => ({
+        index: node,
+        path: paths[node]!,
+        name: stringAt(data.strings, data.wbs.name[node]!),
+        activities: stats.activities[node]!,
+        largestSlip: stats.largestSlip[node]!,
+      })),
+    };
+  }
+
   private filtered(slot: Slot, loaded: Loaded, filter: FilterSpec): Int32Array {
     const { data } = loaded;
     const n = data.n;
@@ -883,12 +964,24 @@ export class EngineSession {
       for (const i of check.offenders) inCheck[i] = 1;
     }
     const needle = filter.text ? asciiLower(new TextEncoder().encode(filter.text)) : null;
+    let inWbs: Uint8Array | null = null;
+    if (filter.wbs !== undefined) {
+      if (typeof filter.wbs !== 'string' || slot !== 'b') {
+        throw new EngineError(
+          'bad-request',
+          'A WBS filter needs a WBS code in the current update.',
+        );
+      }
+      inWbs = wbsSubtree(data, this.wbsIndex().paths, filter.wbs);
+      if (!inWbs) throw new EngineError('bad-request', 'There is no WBS with that code.');
+    }
 
     const out = new Int32Array(n);
     let count = 0;
     for (let i = 0; i < n; i++) {
       if (flags && (flags[i]! & flagMask) === 0) continue;
       if (inCheck && !inCheck[i]) continue;
+      if (inWbs && (data.wbsIndex[i]! < 0 || !inWbs[data.wbsIndex[i]!])) continue;
       if (types && !types.has(data.type[i]!)) continue;
       if (statuses && !statuses.has(data.status[i]!)) continue;
       if (float && (float[i] === NONE || float[i]! > 0 || data.status[i] === Status.Complete))

@@ -12,9 +12,11 @@ import { insertMention, mentionAt } from './mention.ts';
 import styles from './MentionInput.module.css';
 
 export interface MentionOption {
-  /** The activity code, exactly as in P6. This is what is written into the text. */
+  /** The activity code exactly as in P6, or a WBS's full code. Shown under the name. */
   code: string;
   name: string;
+  /** What choosing it writes into the text: `#CODE` for an activity unless given. */
+  insert?: string;
   /** Finish slip in working days, or null when there is none to show. */
   slipDays: number | null;
   /** A few words on why this option is here, such as "Selected in the grid". */
@@ -25,7 +27,13 @@ export interface MentionOption {
 export type MentionList =
   | { state: 'loading' }
   | { state: 'error'; message: string }
-  | { state: 'ready'; options: readonly MentionOption[]; total: number };
+  | {
+      state: 'ready';
+      options: readonly MentionOption[];
+      total: number;
+      /** WBS nodes that match, listed after the activities, and how many matched. */
+      wbs?: { options: readonly MentionOption[]; total: number };
+    };
 
 export interface MentionInputProps extends Pick<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -59,6 +67,13 @@ function caption(list: MentionList, query: string): string {
   return `${count(list.total)} activities match. Showing the ${shown} that slipped most. Keep typing to narrow.`;
 }
 
+function wbsCaption(found: { options: readonly MentionOption[]; total: number }): string {
+  const shown = found.options.length;
+  if (found.total <= shown)
+    return found.total === 1 ? '1 WBS matches' : `${count(found.total)} WBS match`;
+  return `${count(found.total)} WBS match. Showing the ${shown} that slipped most.`;
+}
+
 /**
  * A question box where `#` opens a list of activities, and choosing one writes its code into the
  * text (exploration 12, option A). The text stays exactly what is sent.
@@ -83,7 +98,10 @@ export function MentionInput({
   const mention = mentionAt(value, caret);
   const query = mention ? mention.query : null;
   const open = mention !== null && mention.start !== dismissed && list !== null;
-  const options = open && list.state === 'ready' ? list.options : [];
+  const activities = open && list.state === 'ready' ? list.options : [];
+  const wbs = open && list.state === 'ready' && list.wbs ? list.wbs : null;
+  /** Activities first, then WBS: one run of options for the arrow keys. */
+  const options = wbs && wbs.options.length > 0 ? [...activities, ...wbs.options] : activities;
 
   useEffect(() => {
     onMentionQuery(query);
@@ -106,7 +124,7 @@ export function MentionInput({
 
   const choose = (option: MentionOption) => {
     if (!mention) return;
-    const next = insertMention(value, mention, option.code);
+    const next = insertMention(value, mention, option.insert ?? `#${option.code}`);
     nextCaret.current = next.caret;
     setCaret(next.caret);
     onChange(next.text);
@@ -141,6 +159,35 @@ export function MentionInput({
   };
 
   const optionId = (index: number) => `${listId}-option-${index}`;
+  const draw = (option: MentionOption, index: number) => (
+    <li
+      key={`${index}:${option.code}`}
+      id={optionId(index)}
+      role="option"
+      aria-selected={index === active}
+      className={`${styles.option} ${index === active ? styles.active : ''}`}
+      // Keeps focus, and the caret, in the textarea.
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={() => choose(option)}
+    >
+      <span className={styles.name}>{option.name}</span>
+      <span className={styles.code}>
+        {option.code}
+        {option.note ? <span className={styles.note}>{option.note}</span> : null}
+      </span>
+      <span
+        className={`${styles.slip} ${
+          option.slipDays === null || Math.round(option.slipDays * 10) === 0
+            ? ''
+            : option.slipDays > 0
+              ? styles.late
+              : styles.early
+        }`}
+      >
+        {option.slipDays === null ? 'None' : formatDelta(option.slipDays)}
+      </span>
+    </li>
+  );
 
   return (
     <div className={styles.field}>
@@ -150,37 +197,21 @@ export function MentionInput({
             {caption(list, mention.query)}
           </p>
           {options.length > 0 ? (
-            <ul id={listId} role="listbox" aria-label="Activities" className={styles.list}>
-              {options.map((option, index) => (
-                <li
-                  key={option.code}
-                  id={optionId(index)}
-                  role="option"
-                  aria-selected={index === active}
-                  className={`${styles.option} ${index === active ? styles.active : ''}`}
-                  // Keeps focus, and the caret, in the textarea.
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => choose(option)}
-                >
-                  <span className={styles.name}>{option.name}</span>
-                  <span className={styles.code}>
-                    {option.code}
-                    {option.note ? <span className={styles.note}>{option.note}</span> : null}
-                  </span>
-                  <span
-                    className={`${styles.slip} ${
-                      option.slipDays === null || Math.round(option.slipDays * 10) === 0
-                        ? ''
-                        : option.slipDays > 0
-                          ? styles.late
-                          : styles.early
-                    }`}
-                  >
-                    {option.slipDays === null ? 'None' : formatDelta(option.slipDays)}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div id={listId} role="listbox" aria-label="Activities and WBS" className={styles.list}>
+              {activities.length > 0 ? (
+                <ul role="group" aria-label="Activities" className={styles.group}>
+                  {activities.map(draw)}
+                </ul>
+              ) : null}
+              {wbs && wbs.options.length > 0 ? (
+                <ul role="group" aria-labelledby={`${listId}-wbs`} className={styles.group}>
+                  <li role="presentation" id={`${listId}-wbs`} className={styles.groupCaption}>
+                    {wbsCaption(wbs)}
+                  </li>
+                  {wbs.options.map((option, at) => draw(option, activities.length + at))}
+                </ul>
+              ) : null}
+            </div>
           ) : null}
         </div>
       ) : null}

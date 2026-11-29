@@ -49,6 +49,12 @@ export const TOOL_INPUTS = {
     changed_only: z.boolean().optional(),
     change_kinds: z.array(z.enum(CHANGE_KINDS)).max(CHANGE_KINDS.length).optional(),
     critical_only: z.boolean().optional(),
+    wbs: z
+      .string()
+      .min(1)
+      .max(200)
+      .regex(/^[\x20-\x7e]+$/)
+      .optional(),
     status: z
       .array(z.enum(['not_started', 'in_progress', 'complete']))
       .max(3)
@@ -120,6 +126,11 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
         critical_only: {
           type: 'boolean',
           description: 'Only unfinished activities with total float of zero or less.',
+        },
+        wbs: {
+          type: 'string',
+          description:
+            'Only activities in this WBS and under it, by its full WBS code: the short codes from the project down, joined with full stops, as get_activity gives it (for example "RAIL.P07.A002"). The planner may name one as "WBS RAIL.P07.A002".',
         },
         status: {
           type: 'array',
