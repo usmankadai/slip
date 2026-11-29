@@ -32,9 +32,7 @@ export interface SummaryViewProps {
   /** Opens the health comparison. */
   onHealth: () => void;
   /** Opens Finish update, the narrative for the report. */
-  onNarrative: () => void;
   /** Opens the activity log. */
-  onAudit: () => void;
   /** Changes the planner approved that are in force, or null when there are none. */
   edits?: { count: number; onUndoAll: () => void } | null;
 }
@@ -218,8 +216,6 @@ export function SummaryView({
   onChanges,
   onTrace,
   onHealth,
-  onNarrative,
-  onAudit,
   edits = null,
 }: SummaryViewProps) {
   const all = state.recalculation ? [...notices, state.recalculation] : notices;
@@ -232,18 +228,6 @@ export function SummaryView({
           <p className={styles.period}>
             Update summary · {longDate(dataDateA)} to {longDate(dataDateB)}
           </p>
-        </div>
-        <div className={styles.headerActions}>
-          <Button onClick={() => onChanges('all')}>See all changes</Button>
-          <Button variant="primary" onClick={onNarrative}>
-            Finish update
-          </Button>
-          <Button variant="quiet" onClick={onAudit}>
-            Activity log
-          </Button>
-          <Button variant="quiet" onClick={onBack}>
-            Back to import
-          </Button>
         </div>
       </header>
 

@@ -16,7 +16,6 @@ const meta: Meta<typeof AuditView> = {
     dataDateA: JUNE,
     dataDateB: JUNE + 30 * DAY,
     persisted: true,
-    onBack: () => {},
     state: {
       status: 'ready',
       entries: [

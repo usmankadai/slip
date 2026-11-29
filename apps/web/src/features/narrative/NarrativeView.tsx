@@ -24,7 +24,6 @@ export interface NarrativeViewProps {
   exportNote?: string;
   onEvidence: (evidence: Evidence) => void;
   onRetry: () => void;
-  onBack: () => void;
   /** Whether the paragraphs are kept in this browser: null while not known yet. */
   saved: boolean | null;
 }
@@ -121,7 +120,6 @@ export function NarrativeView(props: NarrativeViewProps) {
     onExportPdf,
     exportNote,
     onRetry,
-    onBack,
     saved,
   } = props;
   const blocks = state.status === 'ready' ? state.blocks : [];
@@ -142,9 +140,6 @@ export function NarrativeView(props: NarrativeViewProps) {
           </Button>
           <Button disabled={state.status !== 'ready'} onClick={onExportPdf}>
             Export as PDF
-          </Button>
-          <Button variant="quiet" onClick={onBack}>
-            Back to summary
           </Button>
         </div>
       </header>

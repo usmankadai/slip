@@ -7,11 +7,9 @@ import { compareHealth } from './model.ts';
 
 export function HealthScreen({
   pair,
-  onBack,
   onActivities,
 }: {
   pair: { a: SlotFacts; b: SlotFacts };
-  onBack: () => void;
   onActivities: (check: { id: number; name: string }) => void;
 }) {
   const [state, setState] = useState<HealthState>({ status: 'loading' });
@@ -56,7 +54,6 @@ export function HealthScreen({
       dataDateB={pair.b.dataDate}
       state={state}
       onRetry={load}
-      onBack={onBack}
       onActivities={onActivities}
     />
   );

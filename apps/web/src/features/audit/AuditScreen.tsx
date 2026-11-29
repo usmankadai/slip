@@ -7,12 +7,10 @@ export function AuditScreen({
   pair,
   pairKey,
   persisted,
-  onBack,
 }: {
   pair: { a: SlotFacts; b: SlotFacts };
   pairKey: string;
   persisted: boolean | null;
-  onBack: () => void;
 }) {
   const [state, setState] = useState<AuditState>({ status: 'loading' });
   useEffect(() => {
@@ -31,7 +29,6 @@ export function AuditScreen({
       dataDateB={pair.b.dataDate}
       state={state}
       persisted={persisted}
-      onBack={onBack}
     />
   );
 }

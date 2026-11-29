@@ -100,7 +100,6 @@ const meta: Meta<typeof HealthView> = {
     dataDateB: JUNE + 30 * DAY,
     state: { status: 'ready', health: compareHealth(A, checks(6.3, 622, 4.8, 0.99)) },
     onRetry: noop,
-    onBack: noop,
     onActivities: noop,
   },
 };

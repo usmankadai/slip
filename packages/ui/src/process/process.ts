@@ -533,14 +533,19 @@ export const EXPLORATIONS: Exploration[] = [
           'The pair is always in view and the bar stays short; but the screens are hidden, two clicks apart.',
       },
     ],
-    chosen: [],
-    decision: 'Claude recommends A, with the trace as a short path under the bar when one is open.',
-    decided: 'waiting',
+    chosen: ['A'],
+    decision:
+      'A, the screens as tabs, with a trace or the activity log shown as a short path under the bar.',
+    decided: 'accepted',
+    quote: 'A, screens as tabs',
     why: [
       'Planners move between the summary, the changes and health back and forth while they review; A makes each one click and always visible.',
       'Every option removes the four to six buttons each screen carries today.',
     ],
-    built: [{ label: 'The update summary today', story: 'screens-update-summary--populated' }],
+    built: [
+      { label: 'AppBar', story: 'components-appbar--on-the-summary' },
+      { label: 'With a trace open', story: 'components-appbar--with-a-trace-open' },
+    ],
   },
 ];
 

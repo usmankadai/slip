@@ -1,6 +1,6 @@
 # Exploration 13: a top bar
 
-Status: **options drawn on 29 November 2026, waiting for Usman's decision.**
+Status: **decided on 29 November 2026: option A, the screens as tabs. Built.**
 
 ## Problem
 
@@ -30,8 +30,13 @@ Things the drawing made visible:
 
 ## Decision
 
-Not made. Usman chooses.
+**Option A**, chosen by Usman on 29 November 2026 ("A, screens as tabs"). He accepted the recommendation, so the reasons are Claude's: planners move between the summary, the changes and health back and forth while they review, and A makes each of those one click and always in view.
 
 ## What changed
 
-Nothing yet.
+- `AppBar` in `packages/ui`: the mark, the project, the pair in words ("20 January 2027 against 23 December 2026"), Change files, the four screens as tabs, the activity log and Ask. A trace or the activity log is not a tab: the bar shows a short path under it, from the screen it was opened over, which is the way back.
+- Each tab shows one screen. The changes grid remembers how it was left, so its tab opens it the same way; a trace keeps the grid in place behind it.
+- The buttons each screen carried are gone: See all changes, Finish update, Activity log and Back to import on the summary, and Back to summary on the others. The summary keeps Back to import in its error and empty states, where it is the way forward.
+- Ask moved into the bar and the floating button is gone (finding 9). The assistant's panel opens below the bar, so the tabs and Ask stay in reach.
+- "Change files" is not in the drawing: it replaces the summary's Back to import, which had nowhere else to go.
+- Not done: each screen's own header still repeats the project name and dates the bar now shows. Trimming them to the screen's own title is a smaller follow-up.

@@ -62,8 +62,6 @@ export function ChangesScreen({
   initialKind,
   initialText = '',
   check,
-  backLabel,
-  onBack,
   onTrace,
   onFilter,
   initialSelected,
@@ -78,9 +76,6 @@ export function ChangesScreen({
   check?: { id: number; name: string };
   /** Text to find when the screen opens, such as an activity code from the narrative's evidence. */
   initialText?: string;
-  /** Where Back leads: "summary" or "health". */
-  backLabel: string;
-  onBack: () => void;
   /** Opens the slip trace for the selected activity. */
   onTrace: (target: TraceTarget) => void;
   /**
@@ -420,9 +415,6 @@ export function ChangesScreen({
             Changes · {longDate(pair.a.dataDate)} to {longDate(pair.b.dataDate)}
           </p>
         </div>
-        <Button variant="quiet" onClick={onBack}>
-          Back to {backLabel}
-        </Button>
       </header>
 
       {check && filter.healthCheck !== undefined ? (

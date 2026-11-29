@@ -65,8 +65,6 @@ const meta: Meta<typeof TraceView> = {
       was: JUNE + 340 * DAY,
       now: JUNE + 435 * DAY,
     },
-    backLabel: 'summary',
-    onBack: noop,
     onRetry: noop,
     state: { status: 'ready', trace: CLEAN },
   },

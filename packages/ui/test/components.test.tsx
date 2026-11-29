@@ -17,6 +17,7 @@ import {
   Skeleton,
   TabBar,
   MentionInput,
+  AppBar,
   barLength,
   insertMention,
   mentionAt,
@@ -535,5 +536,47 @@ describe('Guideline pages', () => {
       correct: '<Thing />',
       incorrect: '<Other />',
     });
+  });
+});
+
+describe('AppBar', () => {
+  const screens = [
+    { id: 'summary', label: 'Summary' },
+    { id: 'changes', label: 'Changes' },
+  ] as const;
+
+  it('marks the screen open, names the project and the pair as text', () => {
+    const html = renderToStaticMarkup(
+      <AppBar
+        project="<b>RAIL</b>"
+        pair="20 January 2027 against 23 December 2026"
+        screens={screens}
+        current="changes"
+        onScreen={() => {}}
+      />,
+    );
+    expect(html).toContain('<nav class="');
+    expect(html).toContain('aria-label="Screens"');
+    expect(html).toMatch(/aria-current="page"[^>]*>Changes</);
+    expect(html).not.toMatch(/aria-current="page"[^>]*>Summary</);
+    expect(html).toContain('&lt;b&gt;RAIL&lt;/b&gt;');
+    expect(html).toContain('20 January 2027 against 23 December 2026');
+  });
+
+  it('shows a path back when what is open is not a screen', () => {
+    const html = renderToStaticMarkup(
+      <AppBar
+        project="RAIL"
+        pair="pair"
+        screens={screens}
+        current={null}
+        onScreen={() => {}}
+        path={{ from: 'Changes', onBack: () => {}, here: 'Trace of Project completion' }}
+      />,
+    );
+    expect(html).not.toMatch(/aria-current="page"[^>]*>Changes<\/button><\/nav>/);
+    expect(html).toContain('aria-label="Where you are"');
+    expect(html).toContain('>Changes</button>');
+    expect(html).toMatch(/aria-current="page"[^>]*>Trace of Project completion/);
   });
 });

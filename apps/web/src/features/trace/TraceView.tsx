@@ -53,8 +53,6 @@ export interface TraceViewProps {
   target: TraceTarget;
   state: TraceState;
   /** Where Back leads: "summary" or "changes". */
-  backLabel: string;
-  onBack: () => void;
   onRetry: () => void;
 }
 
@@ -236,14 +234,7 @@ function Ready({ trace }: { trace: Trace }) {
 }
 
 /** The slip trace: ranked causes lead, the driving path sits beneath as the evidence. Presentational. */
-export function TraceView({
-  projectName,
-  target,
-  state,
-  backLabel,
-  onBack,
-  onRetry,
-}: TraceViewProps) {
+export function TraceView({ projectName, target, state, onRetry }: TraceViewProps) {
   const slip = state.status === 'ready' ? state.trace.slipDays : null;
   return (
     <main className={styles.screen}>
@@ -261,9 +252,6 @@ export function TraceView({
             {longDate(target.was)} to {longDate(target.now)}
           </p>
         </div>
-        <Button variant="quiet" onClick={onBack}>
-          Back to {backLabel}
-        </Button>
       </header>
 
       {state.status === 'loading' ? (

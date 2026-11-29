@@ -15,7 +15,6 @@ export interface HealthViewProps {
   dataDateB: number;
   state: HealthState;
   onRetry: () => void;
-  onBack: () => void;
   /** Opens the changes grid on the activities counted against a check in update B. */
   onActivities: (check: { id: number; name: string }) => void;
 }
@@ -119,7 +118,6 @@ export function HealthView({
   dataDateB,
   state,
   onRetry,
-  onBack,
   onActivities,
 }: HealthViewProps) {
   return (
@@ -131,9 +129,6 @@ export function HealthView({
             Health · {longDate(dataDateA)} to {longDate(dataDateB)}
           </p>
         </div>
-        <Button variant="quiet" onClick={onBack}>
-          Back to summary
-        </Button>
       </header>
 
       {state.status === 'loading' ? (

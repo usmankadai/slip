@@ -1,4 +1,4 @@
-import { Button, Notice, Skeleton } from '@slip/ui';
+import { Notice, Skeleton } from '@slip/ui';
 import { longDate } from '../../shared/format.ts';
 import type { AuditEntry } from '../../storage/auditLog.ts';
 import styles from './audit.module.css';
@@ -13,7 +13,6 @@ export interface AuditViewProps {
   state: AuditState;
   /** Whether the browser agreed to keep Slip's data under storage pressure; null if not known. */
   persisted: boolean | null;
-  onBack: () => void;
 }
 
 const WHEN = new Intl.DateTimeFormat('en-GB', {
@@ -26,14 +25,7 @@ const WHEN = new Intl.DateTimeFormat('en-GB', {
 const ACTOR = { user: 'You', agent: 'The assistant' } as const;
 
 /** The audit log for one pair of updates, newest first. Presentational. */
-export function AuditView({
-  projectName,
-  dataDateA,
-  dataDateB,
-  state,
-  persisted,
-  onBack,
-}: AuditViewProps) {
+export function AuditView({ projectName, dataDateA, dataDateB, state, persisted }: AuditViewProps) {
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
@@ -43,9 +35,6 @@ export function AuditView({
             Activity log · {longDate(dataDateA)} to {longDate(dataDateB)}
           </p>
         </div>
-        <Button variant="quiet" onClick={onBack}>
-          Back to summary
-        </Button>
       </header>
 
       <Notice>

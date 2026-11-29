@@ -2,6 +2,29 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 29 November 2026: the top bar
+
+**Done**
+
+- A top bar on every screen once two updates are open (exploration 13, option A): the mark, the project, the two updates in words, Change files, the four screens as tabs, the activity log and Ask.
+- A trace or the activity log shows as a short path under the bar, from the screen beneath, which is the way back.
+- Each tab shows one screen; the changes grid remembers how it was left. The address bar follows as before.
+- The buttons each screen carried are gone. Ask moved from the floating button into the bar, and its panel opens below the bar.
+- `AppBar` in `packages/ui` with a contract, three stories and tests.
+- Checked in the app: every tab, a trace from the grid and back, the log, Finish update and Ask; the changes grid still fills the window without the page scrolling.
+
+**Usman decided or designed**
+
+- Option A, the screens as tabs. He accepted the recommendation; the reasons are the agent's.
+
+**The agent (Claude) generated**
+
+- The component, the wiring, the tests and the docs. "Change files" in the bar is not in the drawing: it is where the summary's Back to import went.
+
+**Worth Usman's attention**
+
+- Each screen's own header still repeats the project name and dates the bar shows. Trimming it to the screen's own title is a small follow-up.
+
 ## 29 November 2026: options for a top bar
 
 **Done**

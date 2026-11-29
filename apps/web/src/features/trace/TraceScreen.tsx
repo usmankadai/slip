@@ -5,17 +5,7 @@ import { EngineRequestError } from '../../workers/engineClient.ts';
 import { buildTrace } from './model.ts';
 import { TraceView, type TraceState, type TraceTarget } from './TraceView.tsx';
 
-export function TraceScreen({
-  projectName,
-  target,
-  backLabel,
-  onBack,
-}: {
-  projectName: string;
-  target: TraceTarget;
-  backLabel: string;
-  onBack: () => void;
-}) {
+export function TraceScreen({ projectName, target }: { projectName: string; target: TraceTarget }) {
   const [state, setState] = useState<TraceState>({ status: 'loading' });
   const run = useRef(0);
 
@@ -70,14 +60,5 @@ export function TraceScreen({
     };
   }, [load]);
 
-  return (
-    <TraceView
-      projectName={projectName}
-      target={target}
-      state={state}
-      backLabel={backLabel}
-      onBack={onBack}
-      onRetry={load}
-    />
-  );
+  return <TraceView projectName={projectName} target={target} state={state} onRetry={load} />;
 }
