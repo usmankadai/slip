@@ -70,8 +70,9 @@ export function WhereDataGoes({ mode }: { mode: AssistantMode }) {
           Like any website, the host (Vercel) sees requests for the page and its files, with your IP
           address and the page address. The address names the two files by a short id made from
           their content and can hold up to three activity codes: the one being traced, the one the
-          grid was opened on and the one selected. It never holds names, dates or anything you
-          typed.
+          grid was opened on and the one selected. It can also say how the grid is set out, in
+          Slip&apos;s own words: its sort, density, layout and zoom. It never holds names, dates or
+          anything you typed.
         </li>
         <li>
           The same table is in{' '}
