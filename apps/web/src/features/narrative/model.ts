@@ -83,16 +83,17 @@ function keyDates(facts: NarrativeFacts): Block | null {
     };
   }
   const [first, ...rest] = milestones.rows;
+  const next = rest.slice(0, 3);
+  const named = namesFor(first ? [first, ...next] : []);
   const sentences = [`${plural(milestones.moved, 'milestone')} moved ${period}.`];
   if (first) {
     sentences.push(
-      `${first.name} moved ${later(first.days)}, from ${longDate(first.was)} to ${longDate(first.now)}.`,
+      `${named[0]} moved ${later(first.days)}, from ${longDate(first.was)} to ${longDate(first.now)}.`,
     );
   }
-  const next = rest.slice(0, 3);
   if (next.length > 0) {
     sentences.push(
-      `The next largest ${next.length === 1 ? 'move was' : 'moves were'} ${list(next.map((row) => `${row.name} (${signed(row.days)})`))}.`,
+      `The next largest ${next.length === 1 ? 'move was' : 'moves were'} ${list(next.map((row, at) => `${named[at + 1]} (${signed(row.days)})`))}.`,
     );
   }
   const text = sentences.join(' ');
@@ -106,6 +107,19 @@ function keyDates(facts: NarrativeFacts): Block | null {
   };
 }
 
+/**
+ * How each activity is named in a sentence: by its name, with its code after it when another
+ * activity in the same sentence has the same name. Names repeat in real schedules ("Excavate
+ * platform edge, section 2" under two areas), and a reader cannot tell them apart otherwise.
+ */
+export function namesFor(items: readonly { name: string; code: string }[]): string[] {
+  const seen = new Map<string, number>();
+  for (const item of items) seen.set(item.name, (seen.get(item.name) ?? 0) + 1);
+  return items.map((item) =>
+    (seen.get(item.name) ?? 0) > 1 ? `${item.name} ${item.code}` : item.name,
+  );
+}
+
 function causes(facts: NarrativeFacts): Block | null {
   const trace = facts.largest;
   if (!trace || trace.causes.length === 0) return null;
@@ -114,6 +128,8 @@ function causes(facts: NarrativeFacts): Block | null {
   const adding = trace.causes.filter((cause) => cause.days > 0);
   const added = adding.slice(0, 3);
   const recovered = trace.causes.filter((cause) => cause.days < 0).slice(0, 2);
+  const named = namesFor([...added, ...recovered]);
+  const nameOf = (cause: (typeof added)[number]) => named[[...added, ...recovered].indexOf(cause)]!;
   const sentences = [
     adding.length > 0
       ? `${trace.name} moved ${later(trace.days)} because ${plural(adding.length, 'activity', 'activities')} on its driving path added time of ${adding.length === 1 ? 'its' : 'their'} own.`
@@ -124,14 +140,14 @@ function causes(facts: NarrativeFacts): Block | null {
       `The largest ${added.length === 1 ? 'was' : 'were'} ${list(
         added.map(
           (cause) =>
-            `${cause.name} (${cause.what[0] ? `${lower(cause.what[0])}, ` : ''}${signed(cause.days)})`,
+            `${nameOf(cause)} (${cause.what[0] ? `${lower(cause.what[0])}, ` : ''}${signed(cause.days)})`,
         ),
       )}.`,
     );
   }
   if (recovered.length > 0) {
     sentences.push(
-      `${list(recovered.map((cause) => `${cause.name} recovered ${workingDays(cause.days)}`))}.`,
+      `${list(recovered.map((cause) => `${nameOf(cause)} recovered ${workingDays(cause.days)}`))}.`,
     );
   }
   const text = sentences.join(' ');

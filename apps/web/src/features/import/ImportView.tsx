@@ -45,6 +45,13 @@ export function ImportView({
       }}
     >
       <h1 className={styles.title}>Import two updates</h1>
+      {nothingLoaded ? (
+        <p className={styles.lead}>
+          Slip compares two updates of the same Primavera P6 schedule: what changed, why key dates
+          slipped, and whether the schedule can still be trusted. The files are read in this browser
+          and never uploaded.
+        </p>
+      ) : null}
       <div className={styles.slots}>
         <ImportSlot id="a" state={state.a} handlers={handlers} />
         <ImportSlot id="b" state={state.b} handlers={handlers} />
@@ -91,7 +98,7 @@ export function ImportView({
         </div>
         <div className={styles.sample}>
           <span>No files to hand?</span>
-          <Button variant="quiet" disabled={busy} onClick={onGenerate}>
+          <Button disabled={busy} onClick={onGenerate}>
             Generate a sample pair
           </Button>
         </div>

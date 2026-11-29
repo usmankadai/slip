@@ -253,6 +253,12 @@
   overflow-wrap: anywhere;
 }
 
+.lead {
+  max-width: 72ch;
+  margin: var(--space-0);
+  color: var(--text-secondary);
+}
+
 .hint {
   margin: var(--space-0);
   color: var(--text-secondary);

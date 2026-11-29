@@ -40,18 +40,18 @@ function Check({
         </span>
         {row.note ? <span className={styles.note}>{row.note}</span> : null}
       </th>
+      <td className={styles.figure}>{row.was}</td>
+      <td className={`${styles.figure} ${styles.now}`}>{row.now}</td>
+      <td className={styles.change}>
+        {MOVED[row.movement] ? <span className={styles.moved}>{MOVED[row.movement]}</span> : null}
+        {row.change ? <span>{row.change}</span> : null}
+      </td>
       <td className={styles.status}>
         <span
           className={`${styles.mark} ${row.passes === false ? styles.fails : row.passes ? styles.passes : styles.unjudged}`}
           aria-hidden="true"
         />
         {status}
-      </td>
-      <td className={styles.figure}>{row.was}</td>
-      <td className={`${styles.figure} ${styles.now}`}>{row.now}</td>
-      <td className={styles.change}>
-        {MOVED[row.movement] ? <span className={styles.moved}>{MOVED[row.movement]}</span> : null}
-        {row.change ? <span>{row.change}</span> : null}
       </td>
       <td className={styles.way}>
         {row.hasOffenders ? (
@@ -86,9 +86,6 @@ function Checks({
             #
           </th>
           <th scope="col">Check</th>
-          <th scope="col" className={styles.statusHead}>
-            In update B
-          </th>
           <th scope="col" className={styles.figure}>
             Update A
           </th>
@@ -97,6 +94,9 @@ function Checks({
           </th>
           <th scope="col" className={styles.changeHead}>
             Change
+          </th>
+          <th scope="col" className={styles.statusHead}>
+            In update B
           </th>
           <th scope="col" className={styles.wayHead}>
             <span className={styles.hidden}>Activities</span>

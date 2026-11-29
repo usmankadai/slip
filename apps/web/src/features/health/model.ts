@@ -113,7 +113,14 @@ function changeOf(was: HealthSummary | undefined, now: HealthSummary): string {
     const points = now.value - was.value;
     if (Math.abs(points) < 0.05) return counted;
     const moved = `${points > 0 ? '+' : '−'}${Math.abs(points).toFixed(1)} points`;
-    return counted ? `${moved} (${counted})` : moved;
+    if (!counted) return moved;
+    // The share and the count can move apart when the number of activities checked changes. Say
+    // so, rather than print a rise beside a fall (design review, 29 November 2026).
+    if (points > 0 !== by > 0) {
+      const n = Math.abs(by);
+      return `${moved} as a share, though ${n.toLocaleString('en-GB')} ${by > 0 ? 'more' : 'fewer'} ${n === 1 ? unit[0] : unit[1]}`;
+    }
+    return `${moved} (${counted})`;
   }
   return counted;
 }
