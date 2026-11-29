@@ -29,30 +29,32 @@ const ID = 'activity-drawer';
 
 function Fields({ rows, isNew }: { rows: FieldRow[]; isNew: boolean }) {
   return (
-    <table className={styles.table}>
-      <thead>
-        <tr>
-          <th scope="col">Field</th>
-          {isNew ? null : <th scope="col">Update A</th>}
-          <th scope="col">Update B</th>
-          {isNew ? null : (
-            <th scope="col" className={styles.number}>
-              Change
-            </th>
-          )}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.label} className={row.changed ? styles.changed : undefined}>
-            <th scope="row">{row.label}</th>
-            {isNew ? null : <td>{row.was}</td>}
-            <td>{row.now}</td>
-            {isNew ? null : <td className={styles.number}>{row.change}</td>}
+    <div className={styles.tableScroll}>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th scope="col">Field</th>
+            {isNew ? null : <th scope="col">Update A</th>}
+            <th scope="col">Update B</th>
+            {isNew ? null : (
+              <th scope="col" className={styles.number}>
+                Change
+              </th>
+            )}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label} className={row.changed ? styles.changed : undefined}>
+              <th scope="row">{row.label}</th>
+              {isNew ? null : <td>{row.was}</td>}
+              <td>{row.now}</td>
+              {isNew ? null : <td className={styles.number}>{row.change}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -65,28 +67,30 @@ function Links({ title, rows, total }: { title: string; rows: LinkRow[]; total: 
       {rows.length === 0 ? (
         <p className={styles.say}>None.</p>
       ) : (
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th scope="col">Activity</th>
-              <th scope="col">Name</th>
-              <th scope="col">Type</th>
-              <th scope="col" className={styles.number}>
-                Lag
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.code}>
-                <td className={styles.code}>{row.code}</td>
-                <td>{row.name}</td>
-                <td>{row.type}</td>
-                <td className={styles.number}>{row.lag}</td>
+        <div className={styles.tableScroll}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col">Activity</th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col" className={styles.number}>
+                  Lag
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.code}>
+                  <td className={styles.code}>{row.code}</td>
+                  <td>{row.name}</td>
+                  <td>{row.type}</td>
+                  <td className={styles.number}>{row.lag}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       {total > rows.length ? (
         <p className={styles.quiet}>
@@ -119,24 +123,26 @@ function LogicChanges({ model }: { model: ActivityModel }) {
     return <p className={styles.say}>No relationship was added, removed or changed.</p>;
   }
   return (
-    <table className={styles.table}>
-      <tbody>
-        {changes.map((link) => (
-          <tr
-            key={`${link.side}-${link.change}-${link.code}`}
-            className={link.change === 'Removed' ? styles.removed : undefined}
-          >
-            <td>{link.side}</td>
-            <td className={styles.change}>{link.change}</td>
-            <td className={styles.code}>{link.code}</td>
-            <td>{link.name}</td>
-            <td>
-              {link.type} {link.lag}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className={styles.tableScroll}>
+      <table className={styles.table}>
+        <tbody>
+          {changes.map((link) => (
+            <tr
+              key={`${link.side}-${link.change}-${link.code}`}
+              className={link.change === 'Removed' ? styles.removed : undefined}
+            >
+              <td>{link.side}</td>
+              <td className={styles.change}>{link.change}</td>
+              <td className={styles.code}>{link.code}</td>
+              <td>{link.name}</td>
+              <td>
+                {link.type} {link.lag}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

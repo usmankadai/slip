@@ -1,10 +1,29 @@
 .shell {
   min-height: 100vh;
   display: grid;
+  /* One column that may be narrower than its content asks for, so a screen fits beside the
+     assistant's side panel, or on a small screen, instead of pushing out past the edge. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
 }
 
 /* With a pair open the top bar is the first row (exploration 13, option A). */
+/* With the assistant open, from tablet width up, everything moves over for its side panel. */
+@media (min-width: 768px) {
+  .shell {
+    transition: padding-right var(--duration-panel) var(--easing-standard);
+  }
+
+  .asking {
+    padding-right: var(--side-panel-width);
+  }
+
+  /* While the planner drags the panel's edge, the page follows it without easing. */
+  .dragging {
+    transition: none;
+  }
+}
+
 .framed {
   grid-template-rows: auto 1fr auto;
   /* The bar and its rule, for screens that fill the window to take off their height. */

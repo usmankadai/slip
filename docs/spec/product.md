@@ -40,4 +40,4 @@ A "Where your data goes" panel, opened from the footer of every screen, shows as
 - Resource levelling
 - Monte Carlo risk analysis
 - Writing XER back out (export is the narrative and CSV only, for now)
-- Mobile layouts (desktop first, minimum width 1280px; must not break below that, but no optimised mobile design)
+- A layout designed for phones first. Slip is desktop first, but since 29 November 2026 every screen works on a tablet and a phone (Usman's decision): nothing is cut off or out of reach, the page does not scroll sideways, and wide tables scroll inside their box. See [ui.md](ui.md), Narrow screens.

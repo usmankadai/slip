@@ -4,9 +4,11 @@ import {
   AgentSteps,
   AgentText,
   Button,
+  IconButton,
   MentionInput,
   Notice,
   ScriptedBadge,
+  type MentionInputHandle,
   type MentionList,
 } from '@slip/ui';
 import type { EditsController } from '../../app/useEdits.ts';
@@ -151,6 +153,7 @@ export function AgentPanel({
 }: AgentPanelProps) {
   const [draft, setDraft] = useState('');
   const end = useRef<HTMLDivElement>(null);
+  const question = useRef<MentionInputHandle>(null);
   const last = answers.at(-1);
   // Keep the newest answer in view as it arrives.
   useEffect(() => {
@@ -273,14 +276,28 @@ export function AgentPanel({
             onSubmit={() => submit()}
             onMentionQuery={onMentionQuery}
             list={mentions}
+            ref={question}
           />
-          {working ? (
-            <Button onClick={onStop}>Stop</Button>
-          ) : (
-            <Button variant="primary" type="submit" disabled={!draft.trim()}>
-              Ask
-            </Button>
-          )}
+          {/* The tools under the box, as other assistants have them: # on the left, send on the right. */}
+          <div className={styles.tools}>
+            <IconButton
+              icon="mention"
+              label="Name an activity or WBS"
+              variant="quiet"
+              disabled={working}
+              onClick={() => question.current?.startMention()}
+            />
+            {working ? (
+              <IconButton icon="stop" label="Stop the answer" variant="default" onClick={onStop} />
+            ) : (
+              <IconButton
+                icon="send"
+                label="Send question"
+                type="submit"
+                disabled={!draft.trim()}
+              />
+            )}
+          </div>
         </form>
         {!scripted && onSendNames ? (
           <div className={styles.setting}>

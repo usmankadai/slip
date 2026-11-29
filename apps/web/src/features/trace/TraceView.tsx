@@ -162,29 +162,31 @@ function Ready({ trace }: { trace: Trace }) {
         </Notice>
       ) : null}
       <section className={`${styles.box} ${styles.lead}`} aria-label="Causes">
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th scope="col" className={styles.rank}>
-                <span className={styles.hidden}>Rank</span>
-              </th>
-              <th scope="col">Cause</th>
-              <th scope="col">What happened</th>
-              <th scope="col">Added of its own</th>
-              <th scope="col" className={styles.days}>
-                Days
-              </th>
-              <th scope="col" className={styles.share}>
-                Share
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {listed.map((cause, index) => (
-              <CauseRow key={cause.activity} cause={cause} rank={index + 1} scale={scale} />
-            ))}
-          </tbody>
-        </table>
+        <div className={styles.tableScroll}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col" className={styles.rank}>
+                  <span className={styles.hidden}>Rank</span>
+                </th>
+                <th scope="col">Cause</th>
+                <th scope="col">What happened</th>
+                <th scope="col">Added of its own</th>
+                <th scope="col" className={styles.days}>
+                  Days
+                </th>
+                <th scope="col" className={styles.share}>
+                  Share
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {listed.map((cause, index) => (
+                <CauseRow key={cause.activity} cause={cause} rank={index + 1} scale={scale} />
+              ))}
+            </tbody>
+          </table>
+        </div>
         {trace.minor.length > 0 ? (
           <p className={styles.foot}>
             {showMinor

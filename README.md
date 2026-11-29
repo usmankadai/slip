@@ -70,7 +70,7 @@ The full table, with what holds it true, is in the app under "Where your data go
 - **Calendars are simplified:** working weekdays and daily hours, and listed holidays. See [D18](docs/decisions/D18-cpm-rules-and-simplifications.md).
 - **Not yet checked against real P6 exports.** The engine matches the synthetic generator on every date and float value, but its match rate against dates P6 itself calculated is still to be measured, and needs real files.
 - **No export back to XER.** The narrative exports as Markdown or PDF. The PDF uses Windows Latin fonts, so names in other scripts print as a question mark; the Markdown keeps them.
-- **Desktop browsers, 1280px and wider.** Measured in Chromium only.
+- **Designed for desktop.** Every screen also works on a tablet and a phone, but the Gantt needs about 1,040px of room and steps aside below that. Measured in Chromium only.
 - **Not built yet:** error reporting.
 
 ## How it is built

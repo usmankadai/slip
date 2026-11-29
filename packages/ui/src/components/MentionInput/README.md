@@ -4,7 +4,7 @@
 
 - **Use for** a question box where the planner names activities or WBS: the assistant's input. Typing `#` opens a list of activities, then any WBS that match; choosing one writes `#CODE`, or the option's own `insert` such as `WBS RAIL.P07.A002`, into the text (exploration 12, option A).
 - **Do not use for** searching or filtering a screen (the grid's search box), or picking one value from a fixed set (`SegmentedControl`).
-- **Props:** `id`, `value`, `onChange`, `onSubmit`, `onMentionQuery`, `list`, and `placeholder`, `maxLength`, `rows`, `disabled` passed to the textarea.
+- **Props:** `id`, `value`, `onChange`, `onSubmit`, `onMentionQuery`, `list`, `ref` (with `startMention()`, for a # button), and `placeholder`, `maxLength`, `rows`, `disabled` passed to the textarea.
 - **Rules:**
   - It only draws. The caller searches when `onMentionQuery` gives it the text after `#`, and passes the result as `list`: `loading`, `error` with a message, or `ready` with the options shown and the total that matched. `null` shows no list.
   - Show at most 8 options, sorted so the most likely come first. When there are more than shown, the caption says how many matched and how they were chosen.

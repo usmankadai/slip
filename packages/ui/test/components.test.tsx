@@ -18,9 +18,13 @@ import {
   TabBar,
   MentionInput,
   AppBar,
+  IconButton,
+  ResizeHandle,
+  clampWidth,
   barLength,
   insertMention,
   mentionAt,
+  startMention,
   formatDelta,
 } from '../src/index.ts';
 import { EXPLORATIONS, LAYOUTS } from '../src/process/process.ts';
@@ -578,5 +582,69 @@ describe('AppBar', () => {
     expect(html).toContain('aria-label="Where you are"');
     expect(html).toContain('>Changes</button>');
     expect(html).toMatch(/aria-current="page"[^>]*>Trace of Project completion/);
+  });
+});
+
+describe('IconButton', () => {
+  it('has a name from its label, as text for a screen reader and a tooltip, and draws its icon', () => {
+    const html = renderToStaticMarkup(
+      <IconButton icon="send" label="Send question" type="submit" />,
+    );
+    expect(html).toMatch(/^<button type="submit" aria-label="Send question" title="Send question"/);
+    expect(html).toContain('<svg');
+    expect(html).toContain('aria-hidden="true"');
+  });
+
+  it('is a plain button unless told otherwise', () => {
+    expect(renderToStaticMarkup(<IconButton icon="stop" label="Stop" />)).toContain(
+      'type="button"',
+    );
+  });
+});
+
+describe('ResizeHandle', () => {
+  it('is a named, focusable vertical separator that says its width', () => {
+    const html = renderToStaticMarkup(
+      <ResizeHandle
+        label="Resize the panel"
+        value={400}
+        min={320}
+        max={720}
+        grows="left"
+        onChange={() => {}}
+      />,
+    );
+    expect(html).toContain('role="separator"');
+    expect(html).toContain('aria-orientation="vertical"');
+    expect(html).toContain('aria-label="Resize the panel"');
+    expect(html).toContain('aria-valuenow="400"');
+    expect(html).toContain('aria-valuemin="320"');
+    expect(html).toContain('aria-valuemax="720"');
+    expect(html).toContain('tabindex="0"');
+  });
+
+  it('only ever gives a width inside its range', () => {
+    expect(clampWidth(100, 320, 720)).toBe(320);
+    expect(clampWidth(900, 320, 720)).toBe(720);
+    expect(clampWidth(500.4, 320, 720)).toBe(500);
+    // A window too narrow for the widest still allows the narrowest.
+    expect(clampWidth(500, 320, 200)).toBe(320);
+  });
+});
+
+describe('startMention', () => {
+  it('writes # at the caret, with a space when it would join the word before', () => {
+    expect(startMention('', 0)).toEqual({ text: '#', caret: 1 });
+    expect(startMention('Why did ', 8)).toEqual({ text: 'Why did #', caret: 9 });
+    expect(startMention('Why did', 7)).toEqual({ text: 'Why did #', caret: 9 });
+    expect(startMention('Why slip?', 4)).toEqual({ text: 'Why #slip?', caret: 5 });
+  });
+
+  it('changes nothing when the caret is already in a mention', () => {
+    expect(startMention('Why did #cat', 12)).toEqual({ text: 'Why did #cat', caret: 12 });
+  });
+
+  it('keeps a caret past the end inside the text', () => {
+    expect(startMention('Hi', 99)).toEqual({ text: 'Hi #', caret: 4 });
   });
 });

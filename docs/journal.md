@@ -2,6 +2,35 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 29 November 2026: the assistant as a side panel, and Slip on tablets and phones
+
+**Done**
+
+- **Side panel.** From tablet width up, Ask opens the assistant as a panel at the right and the whole page moves over to make room, as Chrome's side panel does. On a phone it covers the page, with Close as the way back.
+- **Every screen checked at 375px and 768px**, with and without the assistant, and fixed where it broke:
+  - The top bar ran off the right edge, taking the tabs and Ask with it. It now takes two rows when it is short of room.
+  - The changes grid was crushed beside the Gantt, and on a phone had a viewport a few rows tall. The Gantt now steps aside under 1,040px of room, which is also what keeps the finish slip visible with the assistant open on a laptop; on a phone the page scrolls and the grid has its own height.
+  - Health and the trace cut their tables off, so the figures, the change and "See them" could not be reached. Their tables, the drawer's and the data flow table now scroll sideways inside their box.
+  - The activity drawer squeezed its two columns and clipped its last rows; they now stack, and on a phone it grows to fit.
+  - The health Change column overlapped the pass or fail column on every screen width since the longer wording in #68. It now wraps.
+- The shell's column can now be narrower than its content asks, so a screen fits beside the panel instead of pushing past the edge.
+- **Added after Usman saw it:** the panel slides in while the page eases over (200ms, none under reduced motion); its left edge can be dragged wider or narrower, or moved from the keyboard, and the width is remembered; and the question is sent with a round up-arrow button in the accent, a square while an answer is written. A `#` button beside it, a soft neutral circle so it reads as a button (Usman's call), starts a mention at the caret, so mentions can be found without knowing to type `#`. `IconButton` and `ResizeHandle` in `packages/ui` with contracts, stories and tests. Widening the panel showed the summary and the activity log laying out by the window rather than their own room; both now use container queries.
+- Tests tie the Gantt's threshold to the grid's columns. The spec's "no mobile layouts" line is replaced.
+
+**Usman decided or designed**
+
+- That Ask should push the page aside like a browser's side panel, from tablet up, and that phones and tablets must work on every screen.
+- That the panel should animate and be resizable, and that sending should be a round up-arrow button in Slip's purple, like Claude's and ChatGPT's.
+- To add the `#` button, after the agent suggested it as the one tool from Planlab's composer that fits Slip. Attach and voice were left out because each would send something new out of the browser.
+
+**The agent (Claude) generated**
+
+- The layouts for narrow screens and their thresholds, and the fixes. Two calls of its own, for Usman to confirm: the Gantt steps aside under 1,040px of room, including on a laptop with the assistant open; and wide tables scroll sideways rather than turning into cards.
+
+**Worth Usman's attention**
+
+- With the assistant open on a 1440px laptop the Gantt steps aside. Closing the assistant brings it back. If you would rather keep the Gantt and let the slip column scroll, that is a one-line change.
+
 ## 29 November 2026: each screen's header is its own title
 
 **Done**

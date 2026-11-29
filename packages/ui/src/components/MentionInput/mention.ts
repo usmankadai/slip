@@ -43,3 +43,15 @@ export function insertMention(
     caret: mention.start + written.length + (after.startsWith(' ') ? 1 : 0),
   };
 }
+
+/**
+ * Starts a mention at the caret, as the # button does: writes `#`, with a space before it when
+ * it would otherwise join the word before. Inside a mention already, it changes nothing.
+ */
+export function startMention(text: string, caret: number): { text: string; caret: number } {
+  const at = Math.min(Math.max(caret, 0), text.length);
+  if (mentionAt(text, at)) return { text, caret: at };
+  const before = at > 0 && !SPACE.test(text[at - 1]!) ? ' ' : '';
+  const written = `${before}#`;
+  return { text: text.slice(0, at) + written + text.slice(at), caret: at + written.length };
+}

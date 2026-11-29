@@ -1,4 +1,5 @@
 .frame {
+  container: app-bar / inline-size;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--surface-0);
 }
@@ -55,12 +56,20 @@
   background: var(--border-subtle);
 }
 
+/* The project and the pair: in line on a wide bar, one above the other on a narrow one. */
+.where {
+  display: contents;
+}
+
 .project {
   font-weight: var(--weight-semibold);
   white-space: nowrap;
 }
 
 .pair {
+  /* The first thing to give way when the bar is short of room: it shortens with an ellipsis. */
+  flex: 0 1 auto;
+  min-width: 0;
   overflow: hidden;
   color: var(--text-secondary);
   font-size: var(--text-sm);
@@ -143,4 +152,59 @@
 .here {
   color: var(--text-primary);
   font-weight: var(--weight-medium);
+}
+
+/* Ends the first row when the bar is narrow; takes no room otherwise. */
+.rowEnd {
+  display: none;
+}
+
+/* Short of room (a phone, or a tablet with the assistant open): two rows. The mark, the
+   project and the actions stay on the first; the screens and Change files make a second row,
+   which scrolls sideways rather than squeezing. The pair is left to each screen to say. */
+@container app-bar (max-width: 720px) {
+  .bar {
+    flex-wrap: wrap;
+    row-gap: var(--space-0);
+    padding-top: var(--space-2);
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .where {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .pair {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
+  .actions {
+    margin-left: auto;
+  }
+
+  .rowEnd {
+    display: block;
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .screens {
+    order: 2;
+    /* From nothing, so Change files fits beside it; the screens then scroll in what is left. */
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: calc(var(--space-8) + var(--space-2));
+    margin-left: calc(-1 * var(--space-3));
+    overflow-x: auto;
+  }
+
+  .changeFiles {
+    order: 3;
+  }
 }

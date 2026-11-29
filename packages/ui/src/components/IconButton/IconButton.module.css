@@ -1,0 +1,52 @@
+.button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--space-8);
+  height: var(--space-8);
+  padding: var(--space-0);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-state) var(--easing-standard),
+    opacity var(--duration-state) var(--easing-standard);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* The one main action, filled with the accent, which is for the main action. */
+.primary {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.default {
+  border-color: var(--border-strong);
+  background: var(--surface-0);
+  color: var(--text-primary);
+}
+
+.default:hover {
+  background: var(--surface-1);
+}
+
+/* A tool beside a text box: a soft neutral circle, so it reads as something to press, while
+   the accent stays for the one main action beside it. */
+.quiet {
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+.quiet:hover {
+  background: var(--surface-3);
+}
+
+/* Not ready (nothing typed yet): quieter, but still the same shape in the same place. */
+.button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}

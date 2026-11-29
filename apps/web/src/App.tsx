@@ -1,6 +1,15 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
 import { Footer } from './app/Footer.tsx';
-import { AgentDock } from './features/agent/AgentDock.tsx';
+import { AgentDock, PANEL_MIN, panelMax } from './features/agent/AgentDock.tsx';
 import { AuditScreen } from './features/audit/AuditScreen.tsx';
 import { DevHarness } from './dev/DevHarness.tsx';
 import { ChangesScreen } from './features/changes/ChangesScreen.tsx';
@@ -36,6 +45,17 @@ import styles from './App.module.css';
 
 /** Loaded the first time it is shown, so it adds nothing to the page until then. */
 const PerformanceHud = lazy(() => import('./app/hud/PerformanceHud.tsx'));
+
+const PANEL_WIDTH_KEY = 'slip:side-panel-width';
+/** A width the planner dragged the side panel to before, if this browser kept it. */
+const readPanelWidth = (): number | null => {
+  try {
+    const width = Number(localStorage.getItem(PANEL_WIDTH_KEY));
+    return Number.isInteger(width) && width >= PANEL_MIN && width <= 2000 ? width : null;
+  } catch {
+    return null;
+  }
+};
 
 /** The screens in the top bar, in the order of the flow. */
 const SCREENS = [
@@ -106,6 +126,17 @@ export function App() {
   const [auditOpen, setAuditOpen] = useState(false);
   /** True while the assistant's panel is open. Ask is in the top bar. */
   const [asking, setAsking] = useState(false);
+  /** The side panel's width once the planner has dragged it, remembered in this browser. */
+  const [panelWidth, setPanelWidth] = useState<number | null>(readPanelWidth);
+  const [dragging, setDragging] = useState(false);
+  const onPanelWidth = useCallback((width: number) => {
+    setPanelWidth(width);
+    try {
+      localStorage.setItem(PANEL_WIDTH_KEY, String(width));
+    } catch {
+      // Kept for this page only.
+    }
+  }, []);
   /** The changes grid as the planner last left it, so its tab opens it again the same way. */
   const lastChanges = useRef<typeof changes>(null);
   useEffect(() => {
@@ -399,7 +430,16 @@ export function App() {
     );
   }
   return (
-    <div className={`${styles.shell} ${pair && !reopening ? styles.framed : ''}`}>
+    <div
+      className={`${styles.shell} ${pair && !reopening ? styles.framed : ''} ${pair && !reopening && asking ? styles.asking : ''} ${dragging ? styles.dragging : ''}`}
+      style={
+        panelWidth
+          ? ({
+              '--side-panel-width': `${Math.min(panelWidth, panelMax(innerWidth))}px`,
+            } as CSSProperties)
+          : undefined
+      }
+    >
       {pair && !reopening ? (
         <AppBar
           project={pair.b.projectName}
@@ -566,6 +606,10 @@ export function App() {
         <AgentDock
           open={asking}
           onClose={() => setAsking(false)}
+          width={panelWidth}
+          onWidth={onPanelWidth}
+          dragging={dragging}
+          onDragging={setDragging}
           key={key}
           edits={edits}
           selected={changes?.sel}

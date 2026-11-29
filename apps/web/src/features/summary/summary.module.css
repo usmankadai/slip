@@ -1,4 +1,6 @@
 .screen {
+  /* Judged by the room it has, which the assistant's side panel takes from too. */
+  container: summary / inline-size;
   max-width: 1120px;
   width: 100%;
   margin: var(--space-0) auto;
@@ -212,14 +214,15 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 1000px) {
+/* The rail goes under the milestones when there is not room for both side by side. */
+@container summary (max-width: 952px) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* A narrow window: the two dates fold into one line under the name; the slip keeps its number and bar. */
-@media (max-width: 700px) {
+/* Narrow: the two dates fold into one line under the name; the slip keeps its number and bar. */
+@container summary (max-width: 652px) {
   .table .date {
     display: none;
   }
@@ -227,7 +230,9 @@
   .fold {
     display: block;
   }
+}
 
+@media (max-width: 700px) {
   .screen {
     padding: var(--space-4);
   }

@@ -97,6 +97,8 @@
 
   /* Elevation: borders everywhere, a shadow only on floating layers */
   --shadow-floating: 0 4px 16px rgb(28 27 24 / 14%);
+  /* The assistant's side panel, docked beside the page from tablet width up. */
+  --side-panel-width: clamp(320px, 32vw, 420px);
   /* Behind a dialog: dims the screen without hiding it. */
   --backdrop: rgb(28 27 24 / 32%);
 

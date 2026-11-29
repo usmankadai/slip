@@ -1,4 +1,7 @@
 .screen {
+  /* Narrow screens are judged by the room the screen has, which the assistant's panel takes
+     from too, not by the window. */
+  container: changes / inline-size;
   width: 100%;
   min-height: 0;
   padding: var(--space-4) var(--space-6) var(--space-0);
@@ -264,4 +267,38 @@
   height: 420px;
   display: grid;
   padding: var(--space-4);
+}
+
+/* The Gantt's controls sit in line with the rest of the toolbar. */
+.ganttControls {
+  display: contents;
+}
+
+/* Too narrow for a Gantt beside the grid: the grid's share would hide its finish slip, which
+   needs the row, code, name and slip columns, 568px, in 11 parts of 20 (design review, finding
+   1). That is under 1,040px: a phone, a tablet, or a laptop with the assistant open. The grid
+   takes the whole width, and the Gantt and its controls wait until there is room; the layout
+   the planner chose is kept and comes back on a wider screen. */
+@container changes (max-width: 1040px) {
+  .withAside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gantt,
+  .ganttControls {
+    display: none;
+  }
+}
+
+/* On a phone the page scrolls as any page does, and the grid keeps a height of its own. */
+@media (max-width: 767px) {
+  .screen {
+    height: auto;
+    padding: var(--space-3) var(--space-3) var(--space-0);
+  }
+
+  .gridFrame {
+    flex: 0 0 auto;
+    height: 70vh;
+  }
 }

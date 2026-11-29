@@ -1,11 +1,11 @@
 .panel {
   position: fixed;
-  /* Below the top bar, so its tabs and the Ask button that closes the panel stay in reach. */
-  top: var(--app-bar-height, 0);
+  top: 0;
   right: 0;
   bottom: 0;
   z-index: var(--z-drawer);
-  width: min(420px, 100vw);
+  /* On a phone it covers the page, and its Close button is the way back. */
+  width: 100vw;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   border-left: 1px solid var(--border-strong);
@@ -114,9 +114,14 @@
 }
 
 .form {
-  display: flex;
+  display: grid;
   gap: var(--space-2);
-  align-items: end;
+}
+
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .hidden {
@@ -153,4 +158,56 @@
   color: var(--text-muted);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
+}
+
+/* From tablet width up it is a side panel: the page moves over to make room for it, as a
+   browser's side panel does, so nothing the planner was looking at is covered. */
+@media (min-width: 768px) {
+  .panel {
+    width: var(--side-panel-width);
+    box-shadow: none;
+  }
+}
+
+/* Opening slides the panel in from the right while the page eases over; closing slides it
+   out. Motion explains where the panel came from (identity: 200ms for panels, none under
+   reduced motion, where the token is 0). */
+.dockOpen .panel,
+.dockClosed .panel {
+  transition:
+    transform var(--duration-panel) var(--easing-standard),
+    visibility 0s linear var(--duration-panel);
+}
+
+.dockOpen .panel {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.dockClosed .panel {
+  transform: translateX(100%);
+  visibility: hidden;
+}
+
+/* While the edge is being dragged nothing animates, so it stays under the pointer. */
+.dragging .panel {
+  transition: none;
+}
+
+/* Where the drag handle sits: the panel's left edge. Only where the panel docks beside the page. */
+.edge {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .edge {
+    position: fixed;
+    top: 0;
+    right: var(--side-panel-width);
+    bottom: 0;
+    z-index: var(--z-popover);
+    display: block;
+    width: 0;
+  }
 }
