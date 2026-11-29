@@ -49,13 +49,21 @@ export function AppBar<T extends string>({
           Slip
         </span>
         <span className={styles.divider} aria-hidden="true" />
-        <span className={styles.project}>{project || 'Project with no name'}</span>
-        <span className={styles.pair}>{pair}</span>
+        <span className={styles.where}>
+          <span className={styles.project}>{project || 'Project with no name'}</span>
+          <span className={styles.pair}>{pair}</span>
+        </span>
         {onChangeFiles ? (
-          <button type="button" className={styles.link} onClick={onChangeFiles}>
+          <button
+            type="button"
+            className={`${styles.link} ${styles.changeFiles}`}
+            onClick={onChangeFiles}
+          >
             Change files
           </button>
         ) : null}
+        {/* Only when the bar is narrow: ends the first row, so the screens start the second. */}
+        <span className={styles.rowEnd} aria-hidden="true" />
         <nav className={styles.screens} aria-label="Screens">
           {screens.map((screen) => {
             const on = screen.id === current;

@@ -74,37 +74,39 @@ function Checks({
   onActivities: HealthViewProps['onActivities'];
 }) {
   return (
-    <table className={styles.table}>
-      <caption className={styles.caption}>{caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col" className={styles.number}>
-            #
-          </th>
-          <th scope="col">Check</th>
-          <th scope="col" className={styles.figure}>
-            Update A
-          </th>
-          <th scope="col" className={styles.figure}>
-            Update B
-          </th>
-          <th scope="col" className={styles.changeHead}>
-            Change
-          </th>
-          <th scope="col" className={styles.statusHead}>
-            In update B
-          </th>
-          <th scope="col" className={styles.wayHead}>
-            <span className={styles.hidden}>Activities</span>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <Check key={row.id} row={row} onActivities={onActivities} />
-        ))}
-      </tbody>
-    </table>
+    <div className={styles.tableScroll}>
+      <table className={styles.table}>
+        <caption className={styles.caption}>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col" className={styles.number}>
+              #
+            </th>
+            <th scope="col">Check</th>
+            <th scope="col" className={styles.figure}>
+              Update A
+            </th>
+            <th scope="col" className={styles.figure}>
+              Update B
+            </th>
+            <th scope="col" className={styles.changeHead}>
+              Change
+            </th>
+            <th scope="col" className={styles.statusHead}>
+              In update B
+            </th>
+            <th scope="col" className={styles.wayHead}>
+              <span className={styles.hidden}>Activities</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <Check key={row.id} row={row} onActivities={onActivities} />
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

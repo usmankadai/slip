@@ -1,4 +1,5 @@
 .drawer {
+  container: drawer / inline-size;
   display: flex;
   flex-direction: column;
   flex: none;
@@ -155,4 +156,30 @@
   flex: 1 1 240px;
   margin: var(--space-0);
   color: var(--text-primary);
+}
+
+/* A table wider than the screen scrolls sideways inside its box, so every column stays
+   reachable on a phone and the table keeps its meaning for a screen reader. */
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Narrow (a phone, or a tablet with the assistant open): the fields and why it moved sit one
+   above the other, judged by the room the drawer has, not by the window. */
+@container drawer (max-width: 600px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On a phone the page scrolls, so the drawer grows to fit what it says. */
+@media (max-width: 767px) {
+  .drawer {
+    height: auto;
+  }
+
+  .body {
+    overflow: visible;
+  }
 }

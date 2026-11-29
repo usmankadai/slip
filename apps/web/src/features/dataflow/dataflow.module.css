@@ -72,3 +72,9 @@
 .list code {
   font-family: var(--font-mono);
 }
+
+/* A table wider than the screen scrolls sideways inside the dialog on a phone. */
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
+}

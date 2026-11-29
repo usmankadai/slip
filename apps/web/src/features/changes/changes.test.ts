@@ -242,6 +242,18 @@ describe('the grid scrolled sideways', () => {
     }
   });
 
+  it('hides the Gantt before it would squeeze the finish slip off the grid', () => {
+    const columns = /grid-template-columns: ([^;]+);/.exec(block('.row'))![1]!;
+    const widths = (columns.match(/minmax\([^)]*\)|\S+/g) ?? []).map((column) =>
+      Number(/(\d+)px/.exec(column)?.[1] ?? 0),
+    );
+    // Row, code, name and finish slip must fit in the grid's 11 parts of 20 beside the Gantt.
+    const needed = widths.slice(0, 4).reduce((sum, width) => sum + width, 0);
+    const threshold = Number(/@container changes \(max-width: (\d+)px\)/.exec(css)![1]);
+    expect(threshold).toBeGreaterThanOrEqual(Math.ceil((needed * 20) / 11));
+    expect(/grid-template-columns: minmax\(0, 11fr\) minmax\(0, 9fr\)/.test(css)).toBe(true);
+  });
+
   it('keeps that width equal to the columns at their narrowest', () => {
     const columns = /grid-template-columns: ([^;]+);/.exec(block('.row'))![1]!;
     // Each column at its narrowest: a fixed width, or the first value of a minmax().

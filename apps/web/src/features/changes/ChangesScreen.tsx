@@ -460,7 +460,7 @@ export function ChangesScreen({
             Trace selected
           </Button>
           {gantt === 'shown' ? (
-            <>
+            <span className={styles.ganttControls}>
               <SegmentedControl
                 label="Time scale"
                 options={ZOOM_OPTIONS}
@@ -476,14 +476,16 @@ export function ChangesScreen({
               >
                 Go to data date
               </Button>
-            </>
+            </span>
           ) : null}
-          <SegmentedControl
-            label="Layout"
-            options={GANTT_OPTIONS}
-            value={gantt}
-            onChange={setGantt}
-          />
+          <span className={styles.ganttControls}>
+            <SegmentedControl
+              label="Layout"
+              options={GANTT_OPTIONS}
+              value={gantt}
+              onChange={setGantt}
+            />
+          </span>
           <SegmentedControl
             label="Density"
             options={DENSITY_OPTIONS}

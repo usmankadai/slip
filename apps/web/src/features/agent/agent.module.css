@@ -1,11 +1,11 @@
 .panel {
   position: fixed;
-  /* Below the top bar, so its tabs and the Ask button that closes the panel stay in reach. */
-  top: var(--app-bar-height, 0);
+  top: 0;
   right: 0;
   bottom: 0;
   z-index: var(--z-drawer);
-  width: min(420px, 100vw);
+  /* On a phone it covers the page, and its Close button is the way back. */
+  width: 100vw;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   border-left: 1px solid var(--border-strong);
@@ -153,4 +153,13 @@
   color: var(--text-muted);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
+}
+
+/* From tablet width up it is a side panel: the page moves over to make room for it, as a
+   browser's side panel does, so nothing the planner was looking at is covered. */
+@media (min-width: 768px) {
+  .panel {
+    width: var(--side-panel-width);
+    box-shadow: none;
+  }
 }

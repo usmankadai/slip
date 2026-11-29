@@ -258,3 +258,10 @@
   background: var(--text-primary);
   transform: rotate(45deg);
 }
+
+/* A table wider than the screen scrolls sideways inside its box, so every column stays
+   reachable on a phone and the table keeps its meaning for a screen reader. */
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
+}

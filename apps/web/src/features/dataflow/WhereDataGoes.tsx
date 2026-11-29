@@ -23,32 +23,34 @@ export function WhereDataGoes({ mode }: { mode: AssistantMode }) {
   return (
     <div className={styles.panel}>
       <p className={styles.lead}>{leadSentence(mode)}</p>
-      <table className={styles.table}>
-        <thead>
-          <tr>
-            {FLOW_HEADINGS.map((heading) => (
-              <th key={heading} scope="col">
-                {heading}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {FLOWS.map((flow) => (
-            <tr key={flow.data}>
-              <th scope="row">
-                {flow.data}
-                {flow.liveOnly && mode === 'scripted' ? (
-                  <span className={styles.note}>Live mode is not on this site.</span>
-                ) : null}
-              </th>
-              <Answer text={flow.stays} />
-              <Answer text={flow.server} />
-              <Answer text={flow.anthropic} />
+      <div className={styles.tableScroll}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              {FLOW_HEADINGS.map((heading) => (
+                <th key={heading} scope="col">
+                  {heading}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {FLOWS.map((flow) => (
+              <tr key={flow.data}>
+                <th scope="row">
+                  {flow.data}
+                  {flow.liveOnly && mode === 'scripted' ? (
+                    <span className={styles.note}>Live mode is not on this site.</span>
+                  ) : null}
+                </th>
+                <Answer text={flow.stays} />
+                <Answer text={flow.server} />
+                <Answer text={flow.anthropic} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <h3 className={styles.heading}>How this is held to</h3>
       <ul className={styles.list}>
         <li>

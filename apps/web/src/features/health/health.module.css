@@ -186,13 +186,16 @@
   font-weight: var(--weight-semibold);
 }
 
+/* The change can be a long sentence ("+0.4 points as a share, though 15 fewer activities"), so
+   it wraps within its column; only the word Worse or Better stays on one line. */
 .change {
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .moved {
   margin-right: var(--space-2);
   font-weight: var(--weight-semibold);
+  white-space: nowrap;
 }
 
 .way {
@@ -206,4 +209,11 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* A table wider than the screen scrolls sideways inside its box, so every column stays
+   reachable on a phone and the table keeps its meaning for a screen reader. */
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
 }

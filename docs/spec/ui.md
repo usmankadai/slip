@@ -18,6 +18,18 @@ Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
 - Bottom drawer for the selected activity (exploration 10, option C, chosen 15 November 2026): a What changed tab first, with the fields that changed, the logic that changed and one sentence from the trace on why it moved; then Logic (predecessors and successors) and Everything (every field in both updates). This replaces the five tabs first listed (General, Changes, Predecessors, Successors, Trace); nothing in them is lost.
 - Use our own visual identity. **Do not copy Planlab's branding, colours or logo.** It should look like it belongs in the same category, not like a clone.
 
+## The assistant's side panel and narrow screens (29 November 2026)
+
+Usman's decision: the assistant opens as a side panel that moves the page over, as a browser's side panel does, from tablet width up; and every screen keeps working on a tablet and a phone.
+
+- **Side panel.** From 768px wide, Ask docks the assistant at the right, full height, `--side-panel-width` wide (320 to 420px), and the whole page, top bar included, moves over to make room. Nothing the planner was looking at is covered. Below 768px it covers the page and its Close button is the way back.
+- **Judged by room, not by the window.** The top bar, the changes screen and the activity drawer use container queries, so a laptop with the assistant open lays out the same as a tablet.
+- **Top bar.** Under 720px of room it takes two rows: the mark, the project with the two updates beneath it, the activity log and Ask on the first; the screens and Change files on the second, which scrolls sideways rather than squeezing.
+- **Changes.** Under 1,040px of room the Gantt and its controls step aside and the grid takes the whole width: beside the Gantt the grid would hide its finish slip (finding 1 of the design review). The layout the planner chose is kept and comes back when there is room. A test ties the threshold to the column widths. On a phone the page scrolls and the grid has a height of its own (70% of the screen).
+- **Activity drawer.** Under 600px of room its two columns stack; on a phone it grows to fit instead of scrolling inside.
+- **Tables.** The health checks, the trace's causes, the drawer's tables and the data flow table scroll sideways inside their box on a narrow screen, so every column is reachable and each stays a table for a screen reader.
+- Checked at 375px and 768px, with and without the assistant, on every screen: import, summary, changes with the drawer, trace, health, Finish update, the activity log, Ask and "Where your data goes".
+
 ## Canvas rules (Gantt and network view)
 Canvas is invisible to assistive technology and to axe, so these rules replace what the DOM would give for free.
 

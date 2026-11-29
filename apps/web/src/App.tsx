@@ -399,7 +399,9 @@ export function App() {
     );
   }
   return (
-    <div className={`${styles.shell} ${pair && !reopening ? styles.framed : ''}`}>
+    <div
+      className={`${styles.shell} ${pair && !reopening ? styles.framed : ''} ${pair && !reopening && asking ? styles.asking : ''}`}
+    >
       {pair && !reopening ? (
         <AppBar
           project={pair.b.projectName}
