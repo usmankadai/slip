@@ -163,3 +163,46 @@
     box-shadow: none;
   }
 }
+
+/* Opening slides the panel in from the right while the page eases over; closing slides it
+   out. Motion explains where the panel came from (identity: 200ms for panels, none under
+   reduced motion, where the token is 0). */
+.dockOpen .panel,
+.dockClosed .panel {
+  transition:
+    transform var(--duration-panel) var(--easing-standard),
+    visibility 0s linear var(--duration-panel);
+}
+
+.dockOpen .panel {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.dockClosed .panel {
+  transform: translateX(100%);
+  visibility: hidden;
+}
+
+/* While the edge is being dragged nothing animates, so it stays under the pointer. */
+.dragging .panel {
+  transition: none;
+}
+
+/* Where the drag handle sits: the panel's left edge. Only where the panel docks beside the page. */
+.edge {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .edge {
+    position: fixed;
+    top: 0;
+    right: var(--side-panel-width);
+    bottom: 0;
+    z-index: var(--z-popover);
+    display: block;
+    width: 0;
+  }
+}

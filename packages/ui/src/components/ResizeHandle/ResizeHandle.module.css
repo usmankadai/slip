@@ -1,0 +1,33 @@
+/* A strip over the panel's edge: wider than the line it sits on, so it is easy to catch. */
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--space-1));
+  z-index: 1;
+  width: var(--space-2);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+/* The line it sits on thickens in the accent while it is caught or focused. */
+.handle::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--space-1) - 1px);
+  width: 2px;
+  background: transparent;
+  transition: background-color var(--duration-state) var(--easing-standard);
+}
+
+.handle:hover::after,
+.handle:active::after,
+.handle:focus-visible::after {
+  background: var(--accent);
+}
+
+.handle:focus-visible {
+  outline: none;
+}

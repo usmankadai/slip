@@ -48,6 +48,8 @@ Each has a contract in its README. The one-line version:
 | `TabBar`           | Switching what one panel shows, between parts about the same thing; the first tab holds the answer                                 | Filtering a list; moving between screens                              |
 | `MentionInput`     | The assistant's question box: `#` lists activities and WBS, and writes the chosen one into the text                                | Searching a screen; picking from a fixed set                          |
 | `AppBar`           | The frame of every screen once a pair is open: project, pair, the screens as tabs, Ask                                             | Switching what one panel shows; the import screen                     |
+| `IconButton`       | A round button whose meaning is plain from its place: send a question, stop an answer                                              | Anything that needs words; a row of tools                             |
+| `ResizeHandle`     | The edge of a docked panel the planner can drag wider or narrower                                                                  | A split inside one screen                                             |
 
 ## Density
 

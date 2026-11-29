@@ -1,4 +1,5 @@
 .screen {
+  container: log / inline-size;
   max-width: 880px;
   width: 100%;
   margin: var(--space-0) auto;
@@ -78,7 +79,7 @@
   font-weight: var(--weight-medium);
 }
 
-@media (max-width: 700px) {
+@container log (max-width: 652px) {
   .entry {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-0);

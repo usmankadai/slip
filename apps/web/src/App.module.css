@@ -10,8 +10,17 @@
 /* With a pair open the top bar is the first row (exploration 13, option A). */
 /* With the assistant open, from tablet width up, everything moves over for its side panel. */
 @media (min-width: 768px) {
+  .shell {
+    transition: padding-right var(--duration-panel) var(--easing-standard);
+  }
+
   .asking {
     padding-right: var(--side-panel-width);
+  }
+
+  /* While the planner drags the panel's edge, the page follows it without easing. */
+  .dragging {
+    transition: none;
   }
 }
 

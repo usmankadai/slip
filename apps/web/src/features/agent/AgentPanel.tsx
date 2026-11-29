@@ -4,6 +4,7 @@ import {
   AgentSteps,
   AgentText,
   Button,
+  IconButton,
   MentionInput,
   Notice,
   ScriptedBadge,
@@ -275,11 +276,9 @@ export function AgentPanel({
             list={mentions}
           />
           {working ? (
-            <Button onClick={onStop}>Stop</Button>
+            <IconButton icon="stop" label="Stop the answer" variant="default" onClick={onStop} />
           ) : (
-            <Button variant="primary" type="submit" disabled={!draft.trim()}>
-              Ask
-            </Button>
+            <IconButton icon="send" label="Send question" type="submit" disabled={!draft.trim()} />
           )}
         </form>
         {!scripted && onSendNames ? (
