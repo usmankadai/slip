@@ -46,8 +46,14 @@ export {
   type MentionInputProps,
   type MentionList,
   type MentionOption,
+  type MentionInputHandle,
 } from './components/MentionInput/MentionInput.tsx';
-export { insertMention, mentionAt, type Mention } from './components/MentionInput/mention.ts';
+export {
+  insertMention,
+  mentionAt,
+  startMention,
+  type Mention,
+} from './components/MentionInput/mention.ts';
 export { AppBar, type AppBarProps, type AppBarScreen } from './components/AppBar/AppBar.tsx';
 export { IconButton, type IconButtonProps } from './components/IconButton/IconButton.tsx';
 export {

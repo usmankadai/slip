@@ -14,13 +14,14 @@ What was built, what Usman decided or designed, and what an agent generated. New
   - The activity drawer squeezed its two columns and clipped its last rows; they now stack, and on a phone it grows to fit.
   - The health Change column overlapped the pass or fail column on every screen width since the longer wording in #68. It now wraps.
 - The shell's column can now be narrower than its content asks, so a screen fits beside the panel instead of pushing past the edge.
-- **Added after Usman saw it:** the panel slides in while the page eases over (200ms, none under reduced motion); its left edge can be dragged wider or narrower, or moved from the keyboard, and the width is remembered; and the question is sent with a round up-arrow button in the accent, a square while an answer is written. `IconButton` and `ResizeHandle` in `packages/ui` with contracts, stories and tests. Widening the panel showed the summary and the activity log laying out by the window rather than their own room; both now use container queries.
+- **Added after Usman saw it:** the panel slides in while the page eases over (200ms, none under reduced motion); its left edge can be dragged wider or narrower, or moved from the keyboard, and the width is remembered; and the question is sent with a round up-arrow button in the accent, a square while an answer is written. A `#` button beside it starts a mention at the caret, so mentions can be found without knowing to type `#`. `IconButton` and `ResizeHandle` in `packages/ui` with contracts, stories and tests. Widening the panel showed the summary and the activity log laying out by the window rather than their own room; both now use container queries.
 - Tests tie the Gantt's threshold to the grid's columns. The spec's "no mobile layouts" line is replaced.
 
 **Usman decided or designed**
 
 - That Ask should push the page aside like a browser's side panel, from tablet up, and that phones and tablets must work on every screen.
 - That the panel should animate and be resizable, and that sending should be a round up-arrow button in Slip's purple, like Claude's and ChatGPT's.
+- To add the `#` button, after the agent suggested it as the one tool from Planlab's composer that fits Slip. Attach and voice were left out because each would send something new out of the browser.
 
 **The agent (Claude) generated**
 

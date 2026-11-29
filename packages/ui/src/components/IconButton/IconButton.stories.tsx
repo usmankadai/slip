@@ -11,3 +11,6 @@ export const SendNotReady: Story = {
   args: { icon: 'send', label: 'Send question', disabled: true },
 };
 export const Stop: Story = { args: { icon: 'stop', label: 'Stop the answer', variant: 'default' } };
+export const Mention: Story = {
+  args: { icon: 'mention', label: 'Name an activity or WBS', variant: 'quiet' },
+};

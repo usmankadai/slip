@@ -1,14 +1,16 @@
 import {
   useEffect,
+  useImperativeHandle,
   useId,
   useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
+  type Ref,
   type TextareaHTMLAttributes,
 } from 'react';
 import { formatDelta } from '../DeltaCell/DeltaCell.tsx';
-import { insertMention, mentionAt } from './mention.ts';
+import { insertMention, mentionAt, startMention } from './mention.ts';
 import styles from './MentionInput.module.css';
 
 export interface MentionOption {
@@ -49,6 +51,13 @@ export interface MentionInputProps extends Pick<
   onMentionQuery: (query: string | null) => void;
   /** The list for the current mention; null shows no list. */
   list: MentionList | null;
+  /** For a button that starts a mention, such as #: `ref.current.startMention()`. */
+  ref?: Ref<MentionInputHandle>;
+}
+
+export interface MentionInputHandle {
+  /** Writes # at the caret, focuses the box and so opens the list. */
+  startMention: () => void;
 }
 
 const count = (n: number) => n.toLocaleString('en-GB');
@@ -85,6 +94,7 @@ export function MentionInput({
   onSubmit,
   onMentionQuery,
   list,
+  ref,
   ...rest
 }: MentionInputProps) {
   const box = useRef<HTMLTextAreaElement>(null);
@@ -121,6 +131,20 @@ export function MentionInput({
     box.current.setSelectionRange(nextCaret.current, nextCaret.current);
     nextCaret.current = null;
   }, [value]);
+
+  useImperativeHandle(ref, () => ({
+    startMention() {
+      const at = box.current?.selectionStart ?? value.length;
+      const next = startMention(value, at);
+      setDismissed(null);
+      nextCaret.current = next.caret;
+      setCaret(next.caret);
+      if (next.text !== value) onChange(next.text);
+      box.current?.focus();
+      // The text may not change (already in a mention), so put the caret back here too.
+      box.current?.setSelectionRange(next.caret, next.caret);
+    },
+  }));
 
   const choose = (option: MentionOption) => {
     if (!mention) return;

@@ -24,6 +24,7 @@ import {
   barLength,
   insertMention,
   mentionAt,
+  startMention,
   formatDelta,
 } from '../src/index.ts';
 import { EXPLORATIONS, LAYOUTS } from '../src/process/process.ts';
@@ -628,5 +629,22 @@ describe('ResizeHandle', () => {
     expect(clampWidth(500.4, 320, 720)).toBe(500);
     // A window too narrow for the widest still allows the narrowest.
     expect(clampWidth(500, 320, 200)).toBe(320);
+  });
+});
+
+describe('startMention', () => {
+  it('writes # at the caret, with a space when it would join the word before', () => {
+    expect(startMention('', 0)).toEqual({ text: '#', caret: 1 });
+    expect(startMention('Why did ', 8)).toEqual({ text: 'Why did #', caret: 9 });
+    expect(startMention('Why did', 7)).toEqual({ text: 'Why did #', caret: 9 });
+    expect(startMention('Why slip?', 4)).toEqual({ text: 'Why #slip?', caret: 5 });
+  });
+
+  it('changes nothing when the caret is already in a mention', () => {
+    expect(startMention('Why did #cat', 12)).toEqual({ text: 'Why did #cat', caret: 12 });
+  });
+
+  it('keeps a caret past the end inside the text', () => {
+    expect(startMention('Hi', 99)).toEqual({ text: 'Hi #', caret: 4 });
   });
 });

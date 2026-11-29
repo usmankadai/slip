@@ -34,6 +34,17 @@
   background: var(--surface-1);
 }
 
+/* A tool beside a text box: the icon alone, until it is pointed at. */
+.quiet {
+  background: none;
+  color: var(--text-secondary);
+}
+
+.quiet:hover {
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+
 /* Not ready (nothing typed yet): quieter, but still the same shape in the same place. */
 .button:disabled {
   cursor: default;
