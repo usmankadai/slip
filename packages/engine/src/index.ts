@@ -8,3 +8,4 @@ export * from './session.ts';
 export * from './trace.ts';
 export * from './worktime.ts';
 export * from './wbs.ts';
+export * from './filecheck.ts';
