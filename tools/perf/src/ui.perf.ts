@@ -134,7 +134,11 @@ for (const activities of mode.sizes) {
       );
 
       const opened = Date.now();
-      await page.getByRole('button', { name: 'See all changes' }).click();
+      // The Changes tab in the top bar opens every changed activity, as See all changes did.
+      await page
+        .getByRole('navigation', { name: 'Screens' })
+        .getByRole('button', { name: 'Changes' })
+        .click();
       await page
         .locator('[role=row][aria-rowindex="2"] [role=gridcell]')
         .nth(1)
