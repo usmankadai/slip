@@ -11,6 +11,7 @@ What was built, what Usman decided or designed, and what an agent generated. New
 - Each tab shows one screen; the changes grid remembers how it was left. The address bar follows as before.
 - The buttons each screen carried are gone. Ask moved from the floating button into the bar, and its panel opens below the bar.
 - `AppBar` in `packages/ui` with a contract, three stories and tests.
+- **Fixed a bug Usman found:** when the grid's pane was narrower than a row (a small window, or the Gantt beside it) and he scrolled sideways, Now, Total float and What changed were blank. The rows are drawn in a layer that clips them as they scroll, and it was only as wide as the pane. It is now as wide as a row, from one width the header, the rows and the layer share, and a test keeps that width equal to the columns at their narrowest.
 - Checked in the app: every tab, a trace from the grid and back, the log, Finish update and Ask; the changes grid still fills the window without the page scrolling.
 
 **Usman decided or designed**

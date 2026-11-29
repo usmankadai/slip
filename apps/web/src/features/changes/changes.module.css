@@ -107,6 +107,9 @@
 }
 
 .scroller {
+  /* The narrowest a row may be: the sum of the columns' smallest widths. The header, the rows
+     and the layer that clips the rows all use it, so a sideways scroll shows whole rows. */
+  --grid-row-width: 1022px;
   overflow: auto;
   min-height: 0;
   font-size: var(--grid-text);
@@ -125,7 +128,7 @@
   grid-template-columns: 64px 156px minmax(180px, 1fr) 168px 104px 104px 96px minmax(150px, 240px);
   align-items: center;
   height: var(--row-height);
-  min-width: 1022px;
+  min-width: var(--grid-row-width);
   border-bottom: 1px solid var(--border-subtle);
   cursor: default;
 }
@@ -193,11 +196,15 @@
 
 .spacer {
   position: relative;
+  min-width: var(--grid-row-width);
 }
 
+/* Clips the rows top and bottom as they scroll. As wide as a row, not as the pane: when the
+   pane is narrower than a row and scrolls sideways, the columns past its edge must still draw. */
 .layer {
   position: sticky;
   overflow: hidden;
+  min-width: var(--grid-row-width);
 }
 
 .readout {
