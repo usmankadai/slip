@@ -58,9 +58,12 @@ export interface Column {
 export const COLUMNS: Column[] = [
   { id: 'code', label: 'Activity code', sortBy: 'code', numeric: false },
   { id: 'name', label: 'Name', sortBy: 'name', numeric: false },
+  // Finish slip comes straight after the name: it is what the grid is sorted by and what the
+  // planner scans for, so it must be on screen when the Gantt takes the other half (design
+  // review, 29 November 2026).
+  { id: 'slip', label: 'Finish slip', sortBy: 'finishDeltaDays', numeric: true },
   { id: 'was', label: 'Was', sortBy: 'previousFinish', numeric: false },
   { id: 'now', label: 'Now', sortBy: 'finish', numeric: false },
-  { id: 'slip', label: 'Finish slip', sortBy: 'finishDeltaDays', numeric: true },
   { id: 'float', label: 'Total float', sortBy: 'totalFloatDays', numeric: true },
   { id: 'changes', label: 'What changed', sortBy: null, numeric: false },
 ];

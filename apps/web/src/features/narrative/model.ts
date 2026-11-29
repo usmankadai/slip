@@ -109,10 +109,15 @@ function keyDates(facts: NarrativeFacts): Block | null {
 function causes(facts: NarrativeFacts): Block | null {
   const trace = facts.largest;
   if (!trace || trace.causes.length === 0) return null;
-  const added = trace.causes.filter((cause) => cause.days > 0).slice(0, 3);
+  // Counted the same way everywhere Slip says it, the assistant included: only the activities that
+  // added time. Those that recovered time are said apart (design review, 29 November 2026).
+  const adding = trace.causes.filter((cause) => cause.days > 0);
+  const added = adding.slice(0, 3);
   const recovered = trace.causes.filter((cause) => cause.days < 0).slice(0, 2);
   const sentences = [
-    `${trace.name} moved ${later(trace.days)} because of ${plural(trace.causes.length, 'activity', 'activities')} on its driving path that added time of their own.`,
+    adding.length > 0
+      ? `${trace.name} moved ${later(trace.days)} because ${plural(adding.length, 'activity', 'activities')} on its driving path added time of ${adding.length === 1 ? 'its' : 'their'} own.`
+      : `${trace.name} moved ${later(trace.days)}, but no activity on its driving path added time of its own.`,
   ];
   if (added.length > 0) {
     sentences.push(

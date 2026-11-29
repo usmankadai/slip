@@ -36,6 +36,9 @@ export function message(error: unknown): string {
   return 'Something went wrong while comparing the two updates.';
 }
 
+/** Ties on slip go to the milestone with no successors: project completion before a phase. */
+const PROJECT_END_FIRST = { column: 'successorCount', direction: 'asc' } as const;
+
 async function milestones(
   direction: 'asc' | 'desc',
 ): Promise<{ rows: MilestoneRow[]; total: number }> {
@@ -45,7 +48,8 @@ async function milestones(
     range: [0, MILESTONE_ROWS],
     columns: ['code', 'name', 'finish', 'previousFinish', 'finishDeltaDays'],
     filter: MOVED,
-    sort: { column: 'finishDeltaDays', direction },
+    // Of milestones that moved as far, the one nothing follows (the project's end) comes first.
+    sort: { column: 'finishDeltaDays', direction, then: PROJECT_END_FIRST },
   });
   const rows: MilestoneRow[] = [];
   for (let k = 0; k < result.indices.length; k++) {

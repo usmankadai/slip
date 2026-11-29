@@ -2,6 +2,30 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 29 November 2026: a design review, and three fixes from it
+
+**Done**
+
+- A review of the seven screens at 1440px against the design checklist, with Planlab's product as the reference for what planners know: ten findings, recorded in [the review](design/reviews/2026-11-29-design-review.md).
+- Fixed the three that affect whether the numbers can be trusted:
+  1. The changes grid hid the slip number beside the Gantt. Finish slip now follows the name, and the code, name and row columns are narrower; at 1440px the columns up to Was fit in both densities.
+  2. A phase milestone won a tie with project completion on the summary, in the narrative and in the assistant's answer. The engine's sort takes a second key, and the milestone nothing follows wins the tie.
+  3. The narrative counted activities that recovered time among those that added it, so it said 9 where the assistant said 7. Both now say 7, with the recoveries named apart.
+- Checked in the app: the summary and narrative lead with Project completion, the narrative and the assistant both say 7, and the slip column is on screen in both densities. Tests for the second sort key, the tie on the 10,000 activity pair, and the count.
+
+**Usman decided or designed**
+
+- To have the design reviewed, with Planlab's Plan, Manage and Analyse pages as the reference.
+- To fix findings 1 to 3 first. The fixes are the ones the review proposed, which he accepted.
+
+**The agent (Claude) generated**
+
+- The review and its findings, the proposed fixes and their code, the tests and the docs. A saved narrative keeps the text it was first generated with, so one saved before this change still says the old count until its paragraphs are restored.
+
+**Worth Usman's attention**
+
+- Findings 4 to 10 wait for your decision. 4 (a persistent top bar) changes the layout, so it should be drawn as options first.
+
 ## 29 November 2026: the live evals after the WBS tools
 
 **Done**
