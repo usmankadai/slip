@@ -16,10 +16,7 @@ import {
 import styles from './summary.module.css';
 
 export interface SummaryViewProps {
-  projectName: string;
   /** Data dates of update A and update B, minutes since the epoch. */
-  dataDateA: number;
-  dataDateB: number;
   /** Lines about the files that make the numbers below less trustworthy. */
   notices: string[];
   state: SummaryState;
@@ -206,9 +203,6 @@ function RailBox<T>({
 
 /** The update summary, layout B: milestones lead, the rest sits in a rail. Presentational. */
 export function SummaryView({
-  projectName,
-  dataDateA,
-  dataDateB,
   notices,
   state,
   onRetry,
@@ -223,12 +217,7 @@ export function SummaryView({
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
-        <div>
-          <h1 className={styles.title}>{projectName || 'Project with no name'}</h1>
-          <p className={styles.period}>
-            Update summary · {longDate(dataDateA)} to {longDate(dataDateB)}
-          </p>
-        </div>
+        <h1 className={styles.title}>Update summary</h1>
       </header>
 
       {edits ? (

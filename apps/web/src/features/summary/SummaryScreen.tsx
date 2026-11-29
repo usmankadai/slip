@@ -34,9 +34,6 @@ export function SummaryScreen({
   const { state, retry } = useSummary();
   return (
     <SummaryView
-      projectName={pair.b.projectName}
-      dataDateA={pair.a.dataDate}
-      dataDateB={pair.b.dataDate}
       notices={[
         ...carriedNotices(pair),
         ...(droppedEdits > 0

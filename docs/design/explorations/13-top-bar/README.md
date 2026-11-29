@@ -39,4 +39,4 @@ Things the drawing made visible:
 - The buttons each screen carried are gone: See all changes, Finish update, Activity log and Back to import on the summary, and Back to summary on the others. The summary keeps Back to import in its error and empty states, where it is the way forward.
 - Ask moved into the bar and the floating button is gone (finding 9). The assistant's panel opens below the bar, so the tabs and Ask stay in reach.
 - "Change files" is not in the drawing: it replaces the summary's Back to import, which had nowhere else to go.
-- Not done: each screen's own header still repeats the project name and dates the bar now shows. Trimming them to the screen's own title is a smaller follow-up.
+- Each screen's header is now just its own title (Update summary, Changes, Health, Finish update, Activity log): the project and the two dates are in the bar. The trace keeps its activity's title and dates, which are its own. Done the same day, as a follow-up.

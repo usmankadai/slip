@@ -120,9 +120,6 @@ const meta: Meta<typeof NarrativeView> = {
   component: NarrativeView,
   parameters: { layout: 'fullscreen' },
   args: {
-    projectName: 'Northern Rail Upgrade, Phase 2',
-    dataDateA: JUNE,
-    dataDateB: JUNE + 30 * DAY,
     state: { status: 'ready', blocks: GENERATED },
     onChange: noop,
     onRestore: noop,

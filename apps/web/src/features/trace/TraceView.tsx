@@ -49,7 +49,6 @@ export type TraceState =
   | { status: 'ready'; trace: Trace };
 
 export interface TraceViewProps {
-  projectName: string;
   target: TraceTarget;
   state: TraceState;
   /** Where Back leads: "summary" or "changes". */
@@ -234,13 +233,12 @@ function Ready({ trace }: { trace: Trace }) {
 }
 
 /** The slip trace: ranked causes lead, the driving path sits beneath as the evidence. Presentational. */
-export function TraceView({ projectName, target, state, onRetry }: TraceViewProps) {
+export function TraceView({ target, state, onRetry }: TraceViewProps) {
   const slip = state.status === 'ready' ? state.trace.slipDays : null;
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
         <div>
-          <p className={styles.period}>{projectName || 'Project with no name'} · Slip trace</p>
           <h1 className={styles.title}>
             {target.name || 'Activity with no name'}{' '}
             <span className={styles.titleCode}>{target.code}</span>

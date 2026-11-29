@@ -58,7 +58,6 @@ const meta: Meta<typeof TraceView> = {
   component: TraceView,
   parameters: { layout: 'fullscreen' },
   args: {
-    projectName: 'Northern Rail Upgrade, Phase 2',
     target: {
       code: 'MS-COMPLETE',
       name: 'Project completion',

@@ -88,9 +88,6 @@ export function NarrativeScreen({
 
   return (
     <NarrativeView
-      projectName={pair.b.projectName}
-      dataDateA={pair.a.dataDate}
-      dataDateB={pair.b.dataDate}
       state={state}
       onChange={(id, text) => {
         const before = blocks?.find((block) => block.id === id);
