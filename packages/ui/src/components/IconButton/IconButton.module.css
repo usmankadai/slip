@@ -34,15 +34,15 @@
   background: var(--surface-1);
 }
 
-/* A tool beside a text box: the icon alone, until it is pointed at. */
+/* A tool beside a text box: a soft neutral circle, so it reads as something to press, while
+   the accent stays for the one main action beside it. */
 .quiet {
-  background: none;
-  color: var(--text-secondary);
+  background: var(--surface-2);
+  color: var(--text-primary);
 }
 
 .quiet:hover {
-  background: var(--surface-1);
-  color: var(--text-primary);
+  background: var(--surface-3);
 }
 
 /* Not ready (nothing typed yet): quieter, but still the same shape in the same place. */

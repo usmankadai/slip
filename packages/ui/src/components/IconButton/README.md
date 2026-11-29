@@ -9,7 +9,7 @@
   - `label` is required: it is the button's name for a screen reader and its tooltip, since nothing is written on it.
   - `primary` is filled with the accent, so there is at most one on a screen region: the main action.
   - Disabled is fainter but keeps its shape and place, so the planner sees where it will be.
-  - `quiet` is for a tool beside a text box, such as `mention` (#): the icon alone, which shows a surface when pointed at.
+  - `quiet` is for a tool beside a text box, such as `mention` (#): a soft neutral circle, darker when pointed at, so it reads as a button without taking the accent.
   - The icons are drawn inline. No icon font and nothing fetched.
 
 ## Correct
