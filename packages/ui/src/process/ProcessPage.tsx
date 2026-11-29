@@ -78,7 +78,9 @@ export function ExplorationPage({ exploration }: { exploration: Exploration }) {
 
       <section className={styles.section} aria-labelledby="decision">
         <h2 id="decision" className={styles.heading}>
-          The decision, {date}
+          {decided === 'waiting'
+            ? `Waiting for a decision: options drawn ${date}`
+            : `The decision, ${date}`}
         </h2>
         <p className={styles.decision}>{decision}</p>
         <Who decided={decided} quote={quote} />
@@ -88,7 +90,7 @@ export function ExplorationPage({ exploration }: { exploration: Exploration }) {
           ))}
         </ul>
         <p className={styles.built}>
-          Built as:{' '}
+          {decided === 'waiting' ? 'As it is today:' : 'Built as:'}{' '}
           {exploration.built.map((item, index) => (
             <span key={item.story}>
               {index > 0 ? ', ' : null}
@@ -219,6 +221,7 @@ export function IdentityPage() {
 /** How the design was done, and the list of every exploration. */
 export function OverviewPage() {
   const accepted = EXPLORATIONS.filter((entry) => entry.decided === 'accepted').length;
+  const decidedCount = EXPLORATIONS.filter((entry) => entry.decided !== 'waiting').length;
   return (
     <article className={styles.page}>
       <header className={styles.header}>
@@ -250,7 +253,7 @@ export function OverviewPage() {
           </li>
         </ol>
         <p className={styles.who}>
-          Said plainly: in {accepted} of the {EXPLORATIONS.length} explorations Usman accepted the
+          Said plainly: in {accepted} of the {decidedCount} decided explorations Usman accepted the
           recommendation, so the reasons recorded are Claude&apos;s. Each page says which.
         </p>
       </section>
@@ -277,7 +280,7 @@ export function OverviewPage() {
                   </StoryLink>
                 </th>
                 <td className={styles.number}>{entry.options.length}</td>
-                <td>{entry.chosen.join(' with ')}</td>
+                <td>{entry.chosen.length > 0 ? entry.chosen.join(' with ') : 'Waiting'}</td>
                 <td>{entry.date}</td>
               </tr>
             ))}

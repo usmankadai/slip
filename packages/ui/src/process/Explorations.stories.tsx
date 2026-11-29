@@ -31,3 +31,4 @@ export const Exploration09 = exploration('09');
 export const Exploration10 = exploration('10');
 export const Exploration11 = exploration('11');
 export const Exploration12 = exploration('12');
+export const Exploration13 = exploration('13');

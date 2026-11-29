@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Top bar: options</title>
+    <style>
+      /* A record of what was looked at. The product reads these values from packages/ui/src/tokens.css. */
+      :root {
+        --s0: #fbfaf7; --s1: #f4f2ec; --s2: #ebe8e0;
+        --t1: #1c1b18; --t2: #55524a; --t3: #6c685d;
+        --b1: #e2ded3; --b2: #898477; --accent: #5b3fd6; --late: #b8321f; --late-text: #8f2a12;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--s0); color: var(--t1); font: 13px/20px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+      header, main { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+      header { padding-top: 24px; }
+      main { padding-bottom: 64px; display: grid; gap: 40px; }
+      h1 { font-size: 20px; line-height: 28px; margin: 0 0 4px; }
+      h2 { font-size: 15px; line-height: 22px; margin: 0 0 4px; }
+      p { margin: 0 0 8px; color: var(--t2); max-width: 900px; }
+      .controls { position: sticky; top: 0; z-index: 2; background: var(--s0); border-bottom: 1px solid var(--b1); padding: 8px 0; margin: 16px 0 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      .controls button { font: inherit; padding: 2px 10px; border: 1px solid var(--b2); border-radius: 4px; background: var(--s0); color: var(--t1); cursor: pointer; }
+      .controls button[aria-pressed='true'] { background: var(--t1); color: var(--s0); border-color: var(--t1); }
+      .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 12px; line-height: 17px; margin: 0 0 10px; max-width: 1240px; }
+      .notes dt { font-weight: 600; }
+      .notes dd { margin: 0; color: var(--t2); }
+      code, .mono { font: 11px/16px 'JetBrains Mono', ui-monospace, monospace; }
+
+      /* The app frame, at a real 1240px. */
+      .app { width: 1240px; height: 430px; border: 1px solid var(--b2); border-radius: 6px; background: var(--s0); overflow: hidden; display: grid; grid-template-rows: auto 1fr; position: relative; }
+      .bar { display: flex; align-items: center; gap: 16px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--b1); background: var(--s0); }
+      .bar.two { height: auto; display: grid; padding: 0; gap: 0; }
+      .bar.two .top { display: flex; align-items: center; gap: 16px; height: 44px; padding: 0 16px; }
+      .bar.two .tabs { height: 36px; padding: 0 16px; border-top: 1px solid var(--b1); }
+      .mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+      .mark i { position: relative; display: inline-block; width: 18px; height: 12px; }
+      .mark i::before, .mark i::after { content: ''; position: absolute; left: 0; height: 4px; border-radius: 1px; background: var(--t1); }
+      .mark i::before { top: 1px; width: 14px; }
+      .mark i::after { top: 7px; left: 4px; width: 14px; background: var(--late); }
+      .sep { width: 1px; height: 24px; background: var(--b1); }
+      .proj { font-weight: 600; }
+      .pair { color: var(--t2); font-size: 12px; }
+      .crumbs { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--t2); }
+      .crumbs a { color: var(--t2); text-decoration: underline; }
+      .crumbs b { color: var(--t1); font-weight: 600; }
+      .crumbs .slash { color: var(--b2); }
+      .tabs { display: flex; align-items: stretch; gap: 0; height: 48px; }
+      .tab { display: flex; align-items: center; padding: 0 12px; color: var(--t2); font-size: 13px; }
+      .tab.on { color: var(--t1); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+      .grow { flex: 1; }
+      .btn { font: inherit; font-size: 12px; padding: 3px 10px; border: 1px solid var(--b2); border-radius: 4px; background: var(--s0); color: var(--t1); white-space: nowrap; }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .link { color: var(--t2); text-decoration: underline; font-size: 12px; white-space: nowrap; }
+      .chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--b1); border-radius: 4px; background: var(--s1); font-size: 12px; }
+      .chip small { color: var(--t3); font-size: 11px; }
+      .arrow { color: var(--t3); }
+      .menu { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--b2); border-radius: 4px; font-size: 13px; }
+
+      /* What is under the bar, in grey: only the shape of each screen. */
+      .body { padding: 16px; display: grid; gap: 12px; align-content: start; }
+      .block { background: var(--s1); border: 1px solid var(--b1); border-radius: 6px; }
+      .line { height: 10px; border-radius: 3px; background: var(--s2); }
+      .title { font-size: 18px; font-weight: 600; line-height: 26px; }
+      .sub { color: var(--t3); font-size: 12px; }
+      .summary { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+      .changes { display: grid; grid-template-columns: 11fr 9fr; gap: 0; height: 270px; }
+      .toolbar { display: flex; gap: 8px; }
+      .toolbar span { height: 22px; width: 70px; border-radius: 4px; background: var(--s2); }
+      .gone { position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: var(--t3); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Exploration 13: a top bar</h1>
+      <p>Slip has no frame: no mark, no project or pair named, and each screen puts its own buttons top right in its own order (design review, 29 November 2026, finding 4). The UI spec's layout asks for a top bar with the project, update A against B and Finish update. Planners who use other planning tools, Planlab's included, expect one. The bar must not crowd the grid, which needs every row it can get at 900px tall; it has to cover the trace, which is about one activity and not a screen of its own; and the Ask button, which floats over the footer today (finding 9), should move into it.</p>
+      <p>Each option is drawn at 1240px, on the generated 10,000 activity rail pair. What is under the bar is only the shape of each screen. "Where your data goes" stays in the footer (exploration 09).</p>
+      <div class="controls" id="controls">
+        <span>Screen:</span>
+        <button data-screen="summary" aria-pressed="true">Update summary</button>
+        <button data-screen="changes" aria-pressed="false">Changes</button>
+        <button data-screen="trace" aria-pressed="false">Slip trace</button>
+      </div>
+    </header>
+    <main id="main"></main>
+
+    <script>
+      let screen = 'summary';
+      const NAMES = { summary: 'Summary', changes: 'Changes', health: 'Health', finish: 'Finish update' };
+      const mark = '<span class="mark"><i></i>Slip</span>';
+      const project = '<span class="proj">RAIL-10000</span>';
+      const pairText = '<span class="pair">20 January 2027 against 23 December 2026</span>';
+
+      function body() {
+        if (screen === 'summary') {
+          return `<div class="body"><div><div class="title">8 milestones moved</div></div><div class="summary"><div class="block" style="height:240px"></div><div style="display:grid;gap:12px"><div class="block" style="height:70px"></div><div class="block" style="height:158px"></div></div></div></div>`;
+        }
+        if (screen === 'changes') {
+          return `<div class="body"><div class="toolbar"><span></span><span></span><span></span><span></span><span style="width:180px"></span></div><div class="changes"><div class="block" style="border-radius:6px 0 0 6px"></div><div class="block" style="border-radius:0 6px 6px 0;border-left:0"></div></div></div>`;
+        }
+        return `<div class="body"><div><div class="title">Project completion <span class="mono">MS-COMPLETE</span> finishes 65 working days later</div><div class="sub">23 March 2029 to 22 June 2029</div></div><div class="block" style="height:220px"></div></div>`;
+      }
+
+      /** A: one bar, the four screens as tabs; a trace shows under the screen it came from. */
+      function optionA() {
+        const on = screen === 'trace' ? 'summary' : screen;
+        const tabs = Object.entries(NAMES).map(([id, name]) => `<span class="tab ${id === on ? 'on' : ''}">${name}</span>`).join('');
+        const extra = screen === 'trace' ? `<div class="crumbs" style="padding:8px 16px 0"><a>Summary</a><span class="slash">/</span><b>Trace of Project completion</b></div>` : '';
+        return `<div class="app"><div><div class="bar">${mark}<span class="sep"></span>${project}${pairText}<span class="grow"></span><div class="tabs">${tabs}</div><span class="sep"></span><span class="link">Activity log</span><span class="btn primary">Ask</span></div>${extra}</div>${body()}</div>`;
+      }
+
+      /** B: a path from the project down to what is open; Finish update is the one main action. */
+      function optionB() {
+        const trail = {
+          summary: ['<b>Update summary</b>'],
+          changes: ['<a>Update summary</a>', '<b>Changes</b>'],
+          trace: ['<a>Update summary</a>', '<b>Trace of Project completion</b>'],
+        }[screen];
+        const crumbs = [`<a>RAIL-10000</a>`, `<a>20 Jan 2027 against 23 Dec 2026</a>`, ...trail].join('<span class="slash">/</span>');
+        return `<div class="app"><div class="bar">${mark}<span class="sep"></span><div class="crumbs">${crumbs}</div><span class="grow"></span><span class="link">Health</span><span class="link">Activity log</span><span class="btn">Ask</span><span class="btn primary">Finish update</span></div>${body()}</div>`;
+      }
+
+      /** C: the two updates are the subject of every screen, so they lead; screens are in a menu. */
+      function optionC() {
+        const where = screen === 'trace' ? 'Trace of Project completion' : NAMES[screen];
+        return `<div class="app"><div class="bar">${mark}<span class="sep"></span>${project}<span class="chip">A <small>23 Dec 2026</small></span><span class="arrow">→</span><span class="chip">B <small>20 Jan 2027</small></span><span class="link">Change files</span><span class="grow"></span><span class="menu">${where} <span class="arrow">▾</span></span><span class="btn primary">Ask</span></div>${body()}</div>`;
+      }
+
+      const OPTIONS = [
+        { title: 'A. One bar, with the screens as tabs', render: optionA,
+          notes: [['Does well', 'Every screen is one click from every other, and the tab says where you are. The per-screen buttons go: Back to summary, See all changes and Finish update become tabs. One 48px bar, the same height as the page header it replaces.'], ['Does badly', 'Tabs make the four screens look equal, though the flow runs import, summary, changes, health, finish. The trace is not a tab, so it needs a second line under the bar. Finish update loses its weight as the one main action.'], ['Ask and the log', 'Ask is the bar’s only filled button, at the right. The activity log is a link beside it.']] },
+        { title: 'B. A path from the project down, with Finish update as the main action', render: optionB,
+          notes: [['Does well', 'Says where you are and how you got there: a trace reads Update summary / Trace of Project completion, and each step back is a link. Planners know a project / update path from P6 and other tools. Finish update keeps its weight.'], ['Does badly', 'Moving across, from changes to health, means going up first or using the Health link. The path is long at 1280px with a long project name. Health as a link beside the path is easy to miss.'], ['Ask and the log', 'Ask is a plain button before Finish update; the activity log and health are links.']] },
+        { title: 'C. The two updates lead, and the screens are in a menu', render: optionC,
+          notes: [['Does well', 'Puts the subject of every screen, update A against update B, always in view, with Change files a click away from any screen. The bar stays short whatever screen is open.'], ['Does badly', 'Hides the screens in a menu, so moving between them is two clicks and the planner cannot see what else there is. The pair is already in the summary’s header, so this repeats it. Swapping files mid-review is rare.'], ['Ask and the log', 'Ask is the filled button; the log is inside the menu.']] },
+      ];
+
+      function render() {
+        document.getElementById('main').innerHTML = OPTIONS.map((o) => `<section><h2>${o.title}</h2><dl class="notes">${o.notes.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('')}</dl>${o.render()}</section>`).join('');
+      }
+      document.getElementById('controls').addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        screen = b.dataset.screen;
+        for (const x of document.querySelectorAll('#controls button')) x.setAttribute('aria-pressed', String(x === b));
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>
