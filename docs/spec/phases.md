@@ -13,7 +13,7 @@ Work in this order. Do not start a phase until the previous phase's definition o
 - Streaming XER parser in a worker, columnar `ScheduleData`, transfer list, encode and decode, progress events
 - Import screen with progress (rows and bytes) and an import report (warnings, counts); the robustness cases in [import robustness](import-robustness.md)
 - OPFS cache for parsed schedules
-- Collect real XER fixtures with known licences
+- Collect real XER fixtures with known licences (done 29 November 2026: 143 files, [D28](../decisions/D28-cpm-against-real-p6-exports.md))
 - Perf harness measuring parse time and memory; set the real memory budget
 - Research: interview guide in `docs/research/`, notes from planner calls as they happen
 

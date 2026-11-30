@@ -2,6 +2,23 @@
 
 Budgets are in [docs/spec/performance.md](spec/performance.md). This file records what was measured, when, and how.
 
+## 29 November 2026: CPM against dates P6 calculated
+
+**How this was taken.** `tools/real-fixtures/test/cpm.test.ts`, on every `pnpm check`. Each file in `fixtures/real/` is parsed, recalculated by Slip's CPM, and compared with the dates P6 stored when the file was last scheduled. Differences are in working time on each activity's own calendar. Completed activities are left out; none of these files has any. Sources and licences: [fixtures/real/SOURCE.md](../fixtures/real/SOURCE.md). Classes of difference: [D28](decisions/D28-cpm-against-real-p6-exports.md).
+
+| | Files | Activities | Equal to the minute | Within one working day |
+|---|---|---|---|---|
+| Virginia Tech research networks (P6 16.1) | 142 | 9,362 | 9,275 (99.07%) | 9,275 (99.07%) |
+| Five-house demo (P6 22.12) | 1 | 62 | 62 (100%) | 62 (100%) |
+| **All files** | **143** | **9,424** | **9,337 (99.08%)** | **9,337 (99.08%)** |
+| Target ([engine spec](spec/engine.md)), retained logic files | | | | 99% |
+
+All 143 files were scheduled with retained logic.
+
+**Largest differences.** All 87 activities outside one working day are in one file, `P116_CPM.xer`, up to 40 working days. Its stored dates do not span its own durations on 78 of 88 activities, so they were not recalculated after the durations were changed ([D28](decisions/D28-cpm-against-real-p6-exports.md)). On the other 142 files, early start, early finish, late finish and total float all match P6 to the minute.
+
+**What this does not cover.** No file has progress, constraints, start to finish links or holidays inside its dates, and the largest has 92 activities.
+
 ## 10 November 2026: first browser measurements of the import path (by hand, superseded)
 
 **How these were taken.** By hand, through the developer harness in the app: a worker generates a synthetic rail pair (seed 42), and each file is then imported through the real path (stream, hash, decode windows-1252, parse, pack, write to the browser cache, transfer). One run each, on the Vite development server, in Chromium 152 on an Apple M3 with 8 cores.

@@ -74,6 +74,7 @@ slip/
     eslint-plugin-slip/     custom lint rules
     perf/                   Playwright perf suite + results writer
     evals/                  agent evaluation set and runner
+    real-fixtures/          CPM checked against the real P6 exports in fixtures/real
   fixtures/
     synthetic/              generated XER pairs (gitignored above 10MB)
     real/                   small real P6 exports with a known licence, plus SOURCE.md
