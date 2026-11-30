@@ -1,6 +1,6 @@
 /**
- * The browser database for work that must survive a reload: the narrative and
- * the audit log (persistence spec). Everything here fails soft: a browser with
+ * The browser database for work that must survive a reload: the narrative, the
+ * audit log, the pair that was open and approved changes (persistence spec). Everything here fails soft: a browser with
  * no IndexedDB, a private window or a full disk means "not saved", never a
  * broken screen.
  */
