@@ -25,7 +25,7 @@ Things the mock made visible:
 
 ## Decision
 
-**Option C, led by what changed, with the reason; the rest a tab away.** Chosen by Usman on 15 November 2026 ("C, led by changes"), accepting Claude's recommendation. The reasons are Claude's, which he accepted.
+**Option C, led by what changed, with the reason; the rest a tab away.** Chosen by me on 15 November 2026 ("C, led by changes"), accepting the agent's recommendation. The reasons are the agent's, which I accepted.
 
 - It answers the planner's question first: which fields changed, which links were added or removed, and one sentence on why the activity moved.
 - A was rejected because the cause and its effect sit on different tabs. B was rejected as too dense for 300px.

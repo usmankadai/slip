@@ -1,6 +1,6 @@
 # Security and privacy
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 Planlab sells to organisations that ask where their data goes. Slip should be able to answer that question precisely.

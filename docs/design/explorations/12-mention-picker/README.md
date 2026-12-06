@@ -25,7 +25,7 @@ Things the mock made visible:
 
 ## Decision
 
-**Option A**, chosen by Usman on 17 November 2026. He accepted the recommendation, so the reasons are the agent's: it keeps a plain textarea, which is the most robust and accessible field; the question reads exactly as it is sent; and the code is what the model already looks up and cites.
+**Option A**, chosen by me on 17 November 2026. I accepted the recommendation, so the reasons are the agent's: it keeps a plain textarea, which is the most robust and accessible field; the question reads exactly as it is sent; and the code is what the model already looks up and cites.
 
 Taken from option C: typing `#` with nothing after it lists the activity selected in the grid first, marked "Selected in the grid", then the activities that slipped most.
 
@@ -38,5 +38,5 @@ Activities only for now. WBS mentions wait until the engine searches WBS names.
 - `useMentions` in the assistant asks the engine for six rows of update B, filtered by the text after `#` and sorted by finish slip, with a 120ms pause after the last key. A newer search replaces an older one that has not started.
 - Arrows move, Enter or Tab chooses, Escape closes the list but not the panel. Enter with no list open asks the question.
 - Nothing new leaves the browser: the code is part of the question, which was already sent in live mode.
-- **WBS, added on 29 November 2026.** The same list shows up to three WBS nodes after the activities, by code or name, largest slip first, each with how many activities it holds. Choosing one writes `WBS RAIL.P07.A002`, the node's full code, without a `#`. Usman asked for WBS mentions to be built; the way they are listed and written is the agent's, in keeping with option A.
+- **WBS, added on 29 November 2026.** The same list shows up to three WBS nodes after the activities, by code or name, largest slip first, each with how many activities it holds. Choosing one writes `WBS RAIL.P07.A002`, the node's full code, without a `#`. I asked for WBS mentions to be built; the way they are listed and written is the agent's, in keeping with option A.
 

@@ -25,7 +25,7 @@ Things the mock made visible:
 
 ## Decision
 
-**Option C: the selected activity's links, its driving path heavy, and the links that changed labelled.** Chosen by Usman on 15 November 2026 ("C, driving path"), accepting Claude's recommendation. The reasons are Claude's, which he accepted.
+**Option C: the selected activity's links, its driving path heavy, and the links that changed labelled.** Chosen by me on 15 November 2026 ("C, driving path"), accepting the agent's recommendation. The reasons are the agent's, which I accepted.
 
 - It is the only option where the lines answer the question Slip exists for: why did this move.
 - It matches the activity drawer (exploration 10, option C), which also leads with what changed and why, and it reuses the same trace.

@@ -26,7 +26,7 @@ Things the mock made visible:
 
 ## Decision
 
-**Option A, a status line under the grid, with B's readout shown while the grid is scrolling.** Decided by Usman on 11 November 2026 by accepting Claude's recommendation ("use your picks"), without reasons of his own. The reasoning is Claude's: A satisfies the spec's rule in a place that cannot be scrolled away and gives an exact position in rows that does not depend on the scrollbar; the readout covers the moment A is weakest. C is kept as a possible later addition for the unfiltered view.
+**Option A, a status line under the grid, with B's readout shown while the grid is scrolling.** Decided by me on 11 November 2026 by accepting the agent's recommendation ("use your picks"), without reasons of my own. The reasoning is the agent's: A satisfies the spec's rule in a place that cannot be scrolled away and gives an exact position in rows that does not depend on the scrollbar; the readout covers the moment A is weakest. C is kept as a possible later addition for the unfiltered view.
 
 Built with one change from the mock: the readout appears for any scrolling (wheel, keyboard or dragging the thumb), not only while dragging, since B's stated weakness was that it missed wheel and keyboard users.
 

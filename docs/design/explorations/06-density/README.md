@@ -28,7 +28,7 @@ Things the mock made visible:
 
 ## Decision
 
-**Option B: 32px rows, 13px text, 12px cell padding. Column widths stay as the planner set them.** Decided by Usman on 11 November 2026 by accepting Claude's recommendation ("use your picks"), without reasons of his own. The reasoning is Claude's: B is the only option that makes the grid easier to read, which is what people ask for, and it keeps one line per row. A only adds air. C changes what a row contains, which is a different feature; if where an activity sits matters, that should be a WBS column or grouping.
+**Option B: 32px rows, 13px text, 12px cell padding. Column widths stay as the planner set them.** Decided by me on 11 November 2026 by accepting the agent's recommendation ("use your picks"), without reasons of my own. The reasoning is the agent's: B is the only option that makes the grid easier to read, which is what people ask for, and it keeps one line per row. A only adds air. C changes what a row contains, which is a different feature; if where an activity sits matters, that should be a WBS column or grouping.
 
 ## What changed
 

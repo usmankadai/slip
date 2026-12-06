@@ -6,7 +6,7 @@ Date: 29 November 2026. Status: accepted.
 
 The engine spec asks for Slip's recalculated dates to be compared with the dates P6 stored in real exports, with a target of at least 99% of activities within one working day on files scheduled with retained logic, and for each class of difference to be explained here. Until now the engine had only been checked against the synthetic generator, which follows the same rules ([D18](D18-cpm-rules-and-simplifications.md)), so it could not catch a rule both had wrong.
 
-Public P6 exports with a clear licence are rare. Two sources were found and checked, and Usman approved the downloads: 142 research networks from Virginia Tech (CC BY 3.0 US) and one demo file from an MIT repository. Sources, licences and hashes are in [fixtures/real/SOURCE.md](../../fixtures/real/SOURCE.md).
+Public P6 exports with a clear licence are rare. Two sources were found and checked, and I approved the downloads: 142 research networks from Virginia Tech (CC BY 3.0 US) and one demo file from an MIT repository. Sources, licences and hashes are in [fixtures/real/SOURCE.md](../../fixtures/real/SOURCE.md).
 
 ## Options
 

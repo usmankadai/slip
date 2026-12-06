@@ -8,10 +8,10 @@ Slip has to look like a professional planning tool and must not look like Planla
 
 ## How it was decided
 
-Both parts were decided by Usman accepting an agent's proposal as given. This is recorded because the case study has to be honest about it.
+Both parts were decided by me accepting an agent's proposal as given. This is recorded because the case study has to be honest about it.
 
-- **Character, 10 November 2026.** An agent drafted the table in [design.md](../spec/design.md). Usman confirmed it as written. No alternatives were explored first.
-- **Colour values, 11 November 2026.** Claude drew two sets of neutrals and one set of everything else, with contrast and colour-blind checks, in [the identity exploration](../design/explorations/identity/README.md), and recommended neutrals A. Usman accepted the recommendation ("use your recommendation") without adding reasons of his own. The reasoning in this record is Claude's.
+- **Character, 10 November 2026.** An agent drafted the table in [design.md](../spec/design.md). I confirmed it as written. No alternatives were explored first.
+- **Colour values, 11 November 2026.** the agent drew two sets of neutrals and one set of everything else, with contrast and colour-blind checks, in [the identity exploration](../design/explorations/identity/README.md), and recommended neutrals A. I accepted the recommendation ("use your recommendation") without adding reasons of my own. The reasoning in this record is the agent's.
 
 ## Options
 

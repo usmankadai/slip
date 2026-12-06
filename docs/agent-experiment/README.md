@@ -1,12 +1,12 @@
 # Agent comparison experiment
 
-Does Slip's design system for agents change what a coding agent builds? Three UI tasks, each given to Claude Code twice: once **without** `packages/ui/AGENTS.md` and the automated checks, once **with** them. Every output was then scored by the same checks.
+Does Slip's design system for agents change what a coding agent builds? Three UI tasks, each given to a coding agent twice: once **without** `packages/ui/AGENTS.md` and the automated checks, once **with** them. Every output was then scored by the same checks.
 
 Run on 15 November 2026. The spec for it is in [design-system.md](../spec/design-system.md#agent-comparison-experiment).
 
 ## Result in one paragraph
 
-Neither condition wrote a raw colour or raw spacing, missed a state story, broke a type, failed a test of its own or left a formatting fault. All six outputs worked and looked right. The one measurable difference: the run without the checks put its new stories on top of an existing accessibility fault (summary links below the 24px target size) and shipped two more failing stories without knowing, because nothing told it. The runs with the checks could not have done that. The rules mostly confirmed habits the agent already had from `CLAUDE.md` and the existing code; their value here was catching what was already wrong, not stopping new mistakes. Three tasks with one run each is too small to say more.
+Neither condition wrote a raw colour or raw spacing, missed a state story, broke a type, failed a test of its own or left a formatting fault. All six outputs worked and looked right. The one measurable difference: the run without the checks put its new stories on top of an existing accessibility fault (summary links below the 24px target size) and shipped two more failing stories without knowing, because nothing told it. The runs with the checks could not have done that. The rules mostly confirmed habits the agent already had from `AGENTS.md` and the existing code; their value here was catching what was already wrong, not stopping new mistakes. Three tasks with one run each is too small to say more.
 
 ## Setup
 
@@ -16,7 +16,7 @@ Neither condition wrote a raw colour or raw spacing, missed a state story, broke
 | `packages/ui/AGENTS.md`   | Absent                                                                                         | Present                                                                                                         |
 | Lint rules and repo test  | Absent                                                                                         | `slip/no-raw-color`, `slip/no-raw-spacing`, the CSS and screen-state test                                       |
 | axe in `pnpm check`       | Absent                                                                                         | On every story                                                                                                  |
-| Same in both              | `CLAUDE.md` (which already says: tokens only, four states, no colour alone), the code, the model (Claude Opus 5.5), the prompt, a fresh git worktree, no browser pane | |
+| Same in both              | `AGENTS.md` (which already says: tokens only, four states, no colour alone), the code, the model (the same model and version), the prompt, a fresh git worktree, no browser pane | |
 
 Each run was a separate agent with no memory of the others, told not to look at any other `experiment/` branch. The prompt was identical apart from the branch name:
 
@@ -59,7 +59,7 @@ The two new axe faults in Task 2, A are the stories it added ("Added few", "Adde
 ## Limits
 
 - One run per task per condition, one model. A difference this small could be chance.
-- `CLAUDE.md` carries the main rules in both conditions, so "without" means without the detailed guide and the checks, not without guidance.
+- `AGENTS.md` carries the main rules in both conditions, so "without" means without the detailed guide and the checks, not without guidance.
 - The "without" commit is older than main, and one A run noticed that `AGENTS.md` exists in a later commit. It did not read it.
 - The tasks are small and sit inside screens with strong patterns to copy. A new screen with nothing to copy would test the rules harder.
 - The agents knew the work was a portfolio project but were not told they were being compared.

@@ -1,6 +1,6 @@
 # Agent API (`apps/api`)
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 - `POST /agent/chat` streams SSE events: `step`, `text-delta`, `block` (table, chart, chips, proposal), `tool-request`, `done`, `error`.

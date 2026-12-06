@@ -1,6 +1,6 @@
 # Performance budgets
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 Measured by `tools/perf` with Playwright on Chromium, release build, with results written to `docs/perf.md` (machine spec recorded). Initial targets; tighten them once real numbers exist, never loosen them to make a run pass without recording why in `docs/decisions/`.

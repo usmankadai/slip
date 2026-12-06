@@ -23,3 +23,7 @@ tools/evals/results/
 
 # The agent server bundled for Vercel by pnpm build
 api/_agent.mjs
+
+# Local agent tool settings
+/CLAUDE.md
+.claude/

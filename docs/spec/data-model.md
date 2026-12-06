@@ -1,6 +1,6 @@
 # Data model
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 ## Columnar storage (D1)
