@@ -2,6 +2,22 @@
 
 What was built, what Usman decided or designed, and what an agent generated. Newest first.
 
+## 6 December 2026: a favicon and a link preview
+
+**Done**
+
+- A favicon drawn from the mark in the app bar: the bar, and the same bar later in the late colour, on the paper colour. An icon for phones' home screens too.
+- A description, and the tags that make a shared link show a title, that description and an image (`og-image.png`, 1200 by 630). The image URL is absolute, as link previews need, so preview deploys show the production image.
+- The images are served from the site itself, so the security headers are unchanged.
+
+**I decided or designed**
+
+- That Slip needs a favicon like the logo, and that a shared link should show a description.
+
+**The agent generated**
+
+- The icons and the preview image. The description is the line on the import screen, which was already agreed, so no new copy was written.
+
 ## 29 November 2026: CPM checked against real P6 exports
 
 **Done**
