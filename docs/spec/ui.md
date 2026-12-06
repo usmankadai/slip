@@ -1,6 +1,6 @@
 # UI and interaction principles
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 - **Density first.** Planners live in this tool all day. Default is compact (24px rows). Comfortable density (32px) is a toggle.
@@ -20,7 +20,7 @@ Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
 
 ## The assistant's side panel and narrow screens (29 November 2026)
 
-Usman's decision: the assistant opens as a side panel that moves the page over, as a browser's side panel does, from tablet width up; and every screen keeps working on a tablet and a phone.
+My decision: the assistant opens as a side panel that moves the page over, as a browser's side panel does, from tablet width up; and every screen keeps working on a tablet and a phone.
 
 - **Side panel.** From 768px wide, Ask docks the assistant at the right, full height, `--side-panel-width` wide (320 to 420px), and the whole page, top bar included, moves over to make room. Nothing the planner was looking at is covered. Below 768px it covers the page and its Close button is the way back.
 - **Motion.** Opening slides the panel in from the right while the page eases over, 200ms (`--duration-panel`); closing slides it out. None under reduced motion. Closed, the panel stays mounted but is hidden and inert, so the conversation is kept.

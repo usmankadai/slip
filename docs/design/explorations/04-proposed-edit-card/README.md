@@ -24,7 +24,7 @@ Things the mock made visible:
 
 ## Decision
 
-**Option B, the milestones it moves, as a small table.** Chosen by Usman on 14 November 2026 ("B, milestone table"), on Claude's recommendation and without reasons of his own. The reasoning is Claude's: milestones are what a planner is accountable for, and B is the only option where a change that helps one and hurts another is visible before approving.
+**Option B, the milestones it moves, as a small table.** Chosen by me on 14 November 2026 ("B, milestone table"), on the agent's recommendation and without reasons of my own. The reasoning is the agent's: milestones are what a planner is accountable for, and B is the only option where a change that helps one and hurts another is visible before approving.
 
 ## What changed
 

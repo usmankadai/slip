@@ -13,7 +13,7 @@ The spec wants the design system's Storybook public alongside the app. The app i
 
 ## Decision
 
-Option 2. Chosen by Usman on 11 November 2026, on the agent's recommendation.
+Option 2. Chosen by me on 11 November 2026, on the agent's recommendation.
 
 ## Consequences
 

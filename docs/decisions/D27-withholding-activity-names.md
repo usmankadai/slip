@@ -4,7 +4,7 @@ Date: 17 November 2026. Status: accepted.
 
 ## Context
 
-The security spec asks for a setting, "Send activity names to the agent", on by default. When it is off, tool results give activities by code only and the model is told names are withheld. Usman chose, on 17 November 2026, to put the switch in the assistant panel, under the question box, rather than in "Where your data goes" or in both. He accepted the recommendation; the reasons below are the agent's.
+The security spec asks for a setting, "Send activity names to the agent", on by default. When it is off, tool results give activities by code only and the model is told names are withheld. I chose, on 17 November 2026, to put the switch in the assistant panel, under the question box, rather than in "Where your data goes" or in both. I accepted the recommendation; the reasons below are the agent's.
 
 ## Options
 

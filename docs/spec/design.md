@@ -1,12 +1,12 @@
 # Design
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 Slip is a portfolio piece for a design role. The engineering proves it scales; this file is about proving design judgement. A reviewer should be able to see **what was decided, what the alternatives were, and why**, not only a finished interface.
 
 Related: interaction rules are in [UI principles](ui.md); tokens, components and checks are in [design system](design-system.md).
 
-**Who decides:** everything in this file is Usman's decision. Items marked *Proposed* are starting points written by an agent and are not final until Usman confirms them and removes the mark. Agents implement decisions here; they do not make them. If a task needs a design decision that is not recorded, stop and ask.
+**Who decides:** everything in this file is my decision. Items marked *Proposed* are starting points written by an agent and are not final until I confirm them and removes the mark. Agents implement decisions here; they do not make them. If a task needs a design decision that is not recorded, stop and ask.
 
 ---
 
@@ -26,7 +26,7 @@ In priority order. When two conflict, the higher one wins.
 
 Slip must look like it belongs in the same category as professional planning tools, and must not look like Planlab. Planlab's public look is dark navy with peach and deep green and a geometric sans; avoid all of those as identity colours.
 
-**Confirmed by Usman on 10 November 2026 (D16).** The starting proposal was drafted by an agent and accepted as written, without alternatives being explored first. Say so in the journal and the case study. Exact colour values were chosen on 11 November 2026 (neutrals A, warm paper, with the rest as proposed), again by accepting an agent's recommendation as given. The values, their contrast checks and the rules for using them are in [D16](../decisions/D16-visual-identity.md).
+**Confirmed by me on 10 November 2026 (D16).** The starting proposal was drafted by an agent and accepted as written, without alternatives being explored first. Say so in the journal and the case study. Exact colour values were chosen on 11 November 2026 (neutrals A, warm paper, with the rest as proposed), again by accepting an agent's recommendation as given. The values, their contrast checks and the rules for using them are in [D16](../decisions/D16-visual-identity.md).
 
 | Element | Decision | Reason |
 |---|---|---|
@@ -150,7 +150,7 @@ One page a reviewer can read in five minutes, with links for depth.
 4. What research changed
 5. Scale: the published numbers and how they were measured
 6. Designing for coding agents: the with-and-without experiment and its results
-7. What Usman designed and decided, and what agents generated (from the journal)
+7. What I designed and decided, and what agents generated (from the journal)
 8. What is not done, and what would come next
 
 ---

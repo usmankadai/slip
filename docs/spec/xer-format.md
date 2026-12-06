@@ -1,6 +1,6 @@
 # XER format notes
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 XER is a tab-delimited text export from Primavera P6.

@@ -1,6 +1,6 @@
 # Persistence and caching
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 Nothing here needs a server. The aim: a reload never loses work, and reopening a schedule is near instant.

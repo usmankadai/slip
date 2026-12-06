@@ -29,9 +29,9 @@ One page with every value and its checks: [colour-options.html](colour-options.h
 
 ## Decision
 
-**Neutrals A, warm paper. The accent, the late and early scales, no change and critical are accepted as proposed.** Decided by Usman on 11 November 2026.
+**Neutrals A, warm paper. The accent, the late and early scales, no change and critical are accepted as proposed.** Decided by me on 11 November 2026.
 
-How it was decided, plainly: Claude proposed the values and recommended A. Usman accepted the recommendation as given ("use your recommendation") and did not add reasons of his own. The reasoning is Claude's: A is what D16 describes (a warm off-white working surface), and it looks least like the cool blue-grey of other enterprise tools. Neutrals B is kept on the page as the rejected option.
+How it was decided, plainly: the agent proposed the values and recommended A. I accepted the recommendation as given ("use your recommendation") and did not add reasons of my own. The reasoning is the agent's: A is what D16 describes (a warm off-white working surface), and it looks least like the cool blue-grey of other enterprise tools. Neutrals B is kept on the page as the rejected option.
 
 The values are to be looked at again once they are on a real screen. Any revision is recorded below with its reason.
 

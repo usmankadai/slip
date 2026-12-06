@@ -1,6 +1,6 @@
 # Product scope
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 ## The core workflow
@@ -40,4 +40,4 @@ A "Where your data goes" panel, opened from the footer of every screen, shows as
 - Resource levelling
 - Monte Carlo risk analysis
 - Writing XER back out (export is the narrative and CSV only, for now)
-- A layout designed for phones first. Slip is desktop first, but since 29 November 2026 every screen works on a tablet and a phone (Usman's decision): nothing is cut off or out of reach, the page does not scroll sideways, and wide tables scroll inside their box. See [ui.md](ui.md), Narrow screens.
+- A layout designed for phones first. Slip is desktop first, but since 29 November 2026 every screen works on a tablet and a phone (my decision): nothing is cut off or out of reach, the page does not scroll sideways, and wide tables scroll inside their box. See [ui.md](ui.md), Narrow screens.

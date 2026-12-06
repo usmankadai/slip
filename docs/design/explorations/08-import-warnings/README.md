@@ -25,16 +25,16 @@ Things the mock made visible:
 - With no colour available, the first group in B needs a mark as well as a heading. A small square was used; that is a placeholder.
 - With 12 warnings all three options look much the same. The choice only matters at scale.
 
-The grouping in B and C (may change dates, changes what is compared, repaired while reading) is Claude's reading of the import spec. Two of the placements are arguable and need a planner's eye: whether a row with the wrong number of fields can be said to have "no effect on dates", and whether duplicate activity codes belong with dates.
+The grouping in B and C (may change dates, changes what is compared, repaired while reading) is the agent's reading of the import spec. Two of the placements are arguable and need a planner's eye: whether a row with the wrong number of fields can be said to have "no effect on dates", and whether duplicate activity codes belong with dates.
 
 ## Decision
 
-**Option B, grouped by what it means for the answer.** Chosen by Usman on 11 November 2026 ("i will choose B"). He gave no reasons; the reasoning recorded here is Claude's and needs his own words, or a line saying he accepted it, before it goes in the case study.
+**Option B, grouped by what it means for the answer.** Chosen by me on 11 November 2026 ("i will choose B"). I gave no reasons; the reasoning recorded here is the agent's and needs my own words, or a line saying I accepted it, before it goes in the case study.
 
 - B is the only option that answers "can I trust what loaded" in the slot itself, without hiding anything behind a click.
 - A was rejected because sorting by count puts the least important kind first. C was rejected because the detail is a click away.
 
-Not decided, and built as Claude drew them:
+Not decided, and built as the agent drew them:
 
 - The grouping itself. The parser reports 17 kinds of warning, not the six in the mock; all 17 are placed in one of the three groups in `apps/web/src/features/import/warnings.ts`. That placement is a judgement about planning made without a planner.
 - The square mark on the first group, which is still a placeholder.
