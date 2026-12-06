@@ -24,6 +24,7 @@ tools/evals/results/
 # The agent server bundled for Vercel by pnpm build
 api/_agent.mjs
 
-# Local agent tool settings
+# Local agent tool settings; the preview servers in launch.json are shared
 /CLAUDE.md
-.claude/
+.claude/*
+!.claude/launch.json
