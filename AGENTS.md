@@ -1,4 +1,4 @@
-# CLAUDE.md: Slip
+# AGENTS.md: Slip
 
 Slip is a schedule update review workspace for large construction and infrastructure programmes. A planner loads two updates of the same Primavera P6 schedule (update N and update N+1). Slip shows what changed, why key dates slipped, whether the schedule can still be trusted, and helps produce the monthly change narrative.
 
@@ -26,7 +26,7 @@ Import two XER files (or generate a synthetic pair). See an update summary led b
 | [design.md](docs/spec/design.md) | Any screen, layout, visual or copy decision; design artefacts and the case study |
 | [ui.md](docs/spec/ui.md) | Any UI: interaction principles, layout, canvas rules |
 | [design-system.md](docs/spec/design-system.md) | `packages/ui`, tokens, components, stories, lint rules, the agent experiment |
-| [stack.md](docs/spec/stack.md) | Dependencies, browser support, code to port from Usman's earlier projects |
+| [stack.md](docs/spec/stack.md) | Dependencies, browser support, code to port from my earlier projects |
 | [xer-format.md](docs/spec/xer-format.md) | The parser, anything that reads XER fields, dates |
 | [import-robustness.md](docs/spec/import-robustness.md) | The import flow and malformed or unusual files |
 | [data-model.md](docs/spec/data-model.md) | `ScheduleData`, the Redux store, URL state |
@@ -54,7 +54,7 @@ pnpm workspaces. Vite, React 19, TypeScript (strict), Redux Toolkit, React Route
 
 ```
 slip/
-  CLAUDE.md
+  AGENTS.md
   apps/
     web/                    React app
       src/
@@ -84,7 +84,7 @@ slip/
     decisions/              one Markdown file per decision (D1, D2, ...)
     design/                 flows and explorations (options considered, decision, reason)
     research/               planner interview notes and findings
-    journal.md              build log: what Usman designed vs what agents generated
+    journal.md              build log: what I designed vs what agents generated
     perf.md                 published performance results
     evals.md                published agent eval results
     data-flow.md            what leaves the browser, and when
@@ -99,7 +99,7 @@ slip/
 ## Rules that always apply
 
 ### Who decides what
-- **Product and design decisions are Usman's.** That covers scope, layout, hierarchy, visual identity, copy and anything marked *Proposed* in [design.md](docs/spec/design.md). When one is needed and not recorded, ask; do not guess.
+- **Product and design decisions are mine.** That covers scope, layout, hierarchy, visual identity, copy and anything marked *Proposed* in [design.md](docs/spec/design.md). When one is needed and not recorded, ask; do not guess.
 - **Engineering details inside the spec** can be decided by the agent and recorded in `docs/decisions/`.
 - A feature listed under hard design problems in [design.md](docs/spec/design.md) is not built until its exploration exists.
 
@@ -134,6 +134,7 @@ slip/
 - Never write "the schedule never leaves the browser" without the live-mode qualification in [security.md](docs/spec/security.md).
 
 ### Working practice
+- Write documentation in the first person ("I decided", "my reasons"). Where the journal or a decision needs to say something was generated rather than decided, call it "the agent".
 - Do not add a dependency without saying why in the commit message.
 - Keep the pure packages fully unit tested, against generated, real and malformed fixtures.
 - Never commit files from `fixtures/` over 10MB, or a schedule from a real client or employer.
@@ -154,4 +155,4 @@ slip/
 - The preview deploy for the change loads and the main workflow works on it under the production security headers
 - The spec file for the area is updated if behaviour changed
 - Any non-obvious choice is recorded in `docs/decisions/Dn-title.md` (context, options, decision, consequences)
-- `docs/journal.md` has a short entry: what was built, **what Usman decided or designed, and what the agent generated**. Keep this honest; the application asks for exactly this split.
+- `docs/journal.md` has a short entry: what was built, **what I decided or designed, and what the agent generated**. Keep this honest; the application asks for exactly this split.

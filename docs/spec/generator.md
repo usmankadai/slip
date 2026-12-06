@@ -1,6 +1,6 @@
 # Synthetic data generator (`packages/gen`, CLI in `tools/gen-xer`)
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 ```

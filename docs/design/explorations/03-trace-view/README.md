@@ -25,9 +25,9 @@ Things the mock made visible:
 
 ## Decision
 
-**A leading, with B beneath it, opened on request.** Chosen by Usman on 12 November 2026 ("A with B beneath"), on Claude's recommendation and without reasons of his own. The reasoning is Claude's: it is the hierarchy the spec asks for, the answer first in rank order and then the path for anyone who wants to check it. C was not chosen because it cannot be both largest first and in path order; its idea survives in B, where each activity's bar starts from the slip it inherited.
+**A leading, with B beneath it, opened on request.** Chosen by me on 12 November 2026 ("A with B beneath"), on the agent's recommendation and without reasons of my own. The reasoning is the agent's: it is the hierarchy the spec asks for, the answer first in rank order and then the path for anyone who wants to check it. C was not chosen because it cannot be both largest first and in path order; its idea survives in B, where each activity's bar starts from the slip it inherited.
 
-Settled while building, by Claude, and open to change:
+Settled while building, by the agent, and open to change:
 
 - **Share** is each cause's part of the slip that was added. An activity that recovered time has no share. When the causes do not add up to the milestone's slip, a line says how many days are not explained.
 - **Folding.** The five largest causes are always listed; beyond that, causes under 3 working days fold into one line that can be opened.

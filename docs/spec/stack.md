@@ -1,6 +1,6 @@
 # Tech stack
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 - **Monorepo:** pnpm workspaces
@@ -21,7 +21,7 @@ Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
 
 Do not add a dependency without saying why in the PR or commit message. Do not add a third-party Gantt or grid library (Planlab replaced DHTMLX Gantt for being slow and hard to extend; the point of this project is to build it properly).
 
-## Code to port from Usman's earlier projects
+## Code to port from my earlier projects
 These already exist, are tested, and should be adapted, not rewritten. They live in sibling folders of this repo (`../parity`, `../switchboard`, `../pulse`). Copy the code in; do not import across repos.
 
 | From | What | Use in Slip |

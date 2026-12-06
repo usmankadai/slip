@@ -1,6 +1,21 @@
 # Build journal
 
-What was built, what Usman decided or designed, and what an agent generated. Newest first.
+What was built, what I decided or designed, and what an agent generated. Newest first.
+
+## 6 December 2026: AGENTS.md and a docs tidy
+
+**Done**
+
+- The rules file is now `AGENTS.md`, the name coding agents look for, and every link to it is updated. Local tool settings are no longer committed.
+- The docs, the journal and the Storybook design process pages are written consistently in the first person, and the process pages' screenshots are redrawn.
+
+**I decided or designed**
+
+- The rename, and that the docs are written in the first person.
+
+**The agent generated**
+
+- The edits. Each decision still says whether the reasons are mine or the agent's.
 
 ## 6 December 2026: a favicon and a link preview
 
@@ -27,13 +42,13 @@ What was built, what Usman decided or designed, and what an agent generated. New
 - **Result:** every file whose stored dates are current matches P6 to the minute, on early and late dates and float: 9,336 activities in 142 files. One file's stored dates are out of date (its durations were changed after it was last scheduled), which brings the total to 99.08% within one working day, against a target of 99%.
 - The `SCHEDOPTIONS` field names are confirmed and recorded in the XER format spec. D28 records the method, the results and what these files do not test.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do this next, from the list of what was left.
 - Approved downloading the three named files after seeing each one's source, size and licence.
-- Asked whether single files are enough, since they are not update pairs. They are enough for the CPM; the diff on real pairs is still untested, and whether to derive pairs from real files is his call.
+- Asked whether single files are enough, since they are not update pairs. They are enough for the CPM; the diff on real pairs is still untested, and whether to derive pairs from real files is my call.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - Found and checked the sources, wrote the comparison, the test, D28 and the docs, and worked out why P116 differs.
 - Engineering choices made without asking, recorded in D28: committing every file rather than a sample, measuring in working time, and keeping the check in the engine so it runs in CI.
@@ -55,22 +70,22 @@ What was built, what Usman decided or designed, and what an agent generated. New
   - The activity drawer squeezed its two columns and clipped its last rows; they now stack, and on a phone it grows to fit.
   - The health Change column overlapped the pass or fail column on every screen width since the longer wording in #68. It now wraps.
 - The shell's column can now be narrower than its content asks, so a screen fits beside the panel instead of pushing past the edge.
-- **Added after Usman saw it:** the panel slides in while the page eases over (200ms, none under reduced motion); its left edge can be dragged wider or narrower, or moved from the keyboard, and the width is remembered; and the question is sent with a round up-arrow button in the accent, a square while an answer is written. A `#` button beside it, a soft neutral circle so it reads as a button (Usman's call), starts a mention at the caret, so mentions can be found without knowing to type `#`. `IconButton` and `ResizeHandle` in `packages/ui` with contracts, stories and tests. Widening the panel showed the summary and the activity log laying out by the window rather than their own room; both now use container queries.
+- **Added after I saw it:** the panel slides in while the page eases over (200ms, none under reduced motion); its left edge can be dragged wider or narrower, or moved from the keyboard, and the width is remembered; and the question is sent with a round up-arrow button in the accent, a square while an answer is written. A `#` button beside it, a soft neutral circle so it reads as a button (my call), starts a mention at the caret, so mentions can be found without knowing to type `#`. `IconButton` and `ResizeHandle` in `packages/ui` with contracts, stories and tests. Widening the panel showed the summary and the activity log laying out by the window rather than their own room; both now use container queries.
 - Tests tie the Gantt's threshold to the grid's columns. The spec's "no mobile layouts" line is replaced.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - That Ask should push the page aside like a browser's side panel, from tablet up, and that phones and tablets must work on every screen.
-- That the panel should animate and be resizable, and that sending should be a round up-arrow button in Slip's purple, like Claude's and ChatGPT's.
+- That the panel should animate and be resizable, and that sending should be a round up-arrow button in Slip's purple, like the send button in other chat assistants.
 - To add the `#` button, after the agent suggested it as the one tool from Planlab's composer that fits Slip. Attach and voice were left out because each would send something new out of the browser.
 
-**The agent (Claude) generated**
+**The agent generated**
 
-- The layouts for narrow screens and their thresholds, and the fixes. Two calls of its own, for Usman to confirm: the Gantt steps aside under 1,040px of room, including on a laptop with the assistant open; and wide tables scroll sideways rather than turning into cards.
+- The layouts for narrow screens and their thresholds, and the fixes. Two calls of its own, for me to confirm: the Gantt steps aside under 1,040px of room, including on a laptop with the assistant open; and wide tables scroll sideways rather than turning into cards.
 
-**Worth Usman's attention**
+**Still open**
 
-- With the assistant open on a 1440px laptop the Gantt steps aside. Closing the assistant brings it back. If you would rather keep the Gantt and let the slip column scroll, that is a one-line change.
+- With the assistant open on a 1440px laptop the Gantt steps aside. Closing the assistant brings it back. If I would rather keep the Gantt and let the slip column scroll, that is a one-line change.
 
 ## 29 November 2026: each screen's header is its own title
 
@@ -80,11 +95,11 @@ What was built, what Usman decided or designed, and what an agent generated. New
 - The views no longer take the project name and data dates they only used for that line.
 - Checked in the app on every screen.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To trim the headers, the follow-up left from option A of exploration 13.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The change and the clean-up of the props.
 
@@ -97,18 +112,18 @@ What was built, what Usman decided or designed, and what an agent generated. New
 - Each tab shows one screen; the changes grid remembers how it was left. The address bar follows as before.
 - The buttons each screen carried are gone. Ask moved from the floating button into the bar, and its panel opens below the bar.
 - `AppBar` in `packages/ui` with a contract, three stories and tests.
-- **Fixed a bug Usman found:** when the grid's pane was narrower than a row (a small window, or the Gantt beside it) and he scrolled sideways, Now, Total float and What changed were blank. The rows are drawn in a layer that clips them as they scroll, and it was only as wide as the pane. It is now as wide as a row, from one width the header, the rows and the layer share, and a test keeps that width equal to the columns at their narrowest.
+- **Fixed a bug I found:** when the grid's pane was narrower than a row (a small window, or the Gantt beside it) and I scrolled sideways, Now, Total float and What changed were blank. The rows are drawn in a layer that clips them as they scroll, and it was only as wide as the pane. It is now as wide as a row, from one width the header, the rows and the layer share, and a test keeps that width equal to the columns at their narrowest.
 - Checked in the app: every tab, a trace from the grid and back, the log, Finish update and Ask; the changes grid still fills the window without the page scrolling.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Option A, the screens as tabs. He accepted the recommendation; the reasons are the agent's.
+- Option A, the screens as tabs. I accepted the recommendation; the reasons are the agent's.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The component, the wiring, the tests and the docs. "Change files" in the bar is not in the drawing: it is where the summary's Back to import went.
 
-**Worth Usman's attention**
+**Still open**
 
 - Each screen's own header still repeats the project name and dates the bar shows. Trimming it to the screen's own title is a small follow-up.
 
@@ -119,15 +134,15 @@ What was built, what Usman decided or designed, and what an agent generated. New
 - Exploration 13: three options for a persistent top bar, from finding 4 of the design review. A puts the four screens in tabs; B shows a path from the project down to what is open, with Finish update as the main action; C leads with update A against update B and puts the screens in a menu. Each is drawn at 1240px on the summary, the changes screen and a trace, with the Ask button moved into the bar (finding 9).
 - Listed on the design index and on the Design process pages in Storybook as waiting for a decision.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To have the top bar drawn as options before anything is built.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The three options, the write-up and the recommendation, A with the trace as a short path under the bar.
 
-**Worth Usman's attention**
+**Still open**
 
 - Which option. Whichever it is, each screen loses the buttons it carries today, so its header becomes just its title.
 
@@ -143,11 +158,11 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - **Narrative:** where two activities in one sentence share a name, each has its code beside it.
 - Checked in the app; tests for each wording.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To fix findings 5 to 8, with the wording the review proposed.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The wording, the code and the tests. One change from the proposal: the trace does not say why the causes add up to more than the slip, because it cannot know; it says only that they do.
 
@@ -162,18 +177,18 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
   3. The narrative counted activities that recovered time among those that added it, so it said 9 where the assistant said 7. Both now say 7, with the recoveries named apart.
 - Checked in the app: the summary and narrative lead with Project completion, the narrative and the assistant both say 7, and the slip column is on screen in both densities. Tests for the second sort key, the tie on the 10,000 activity pair, and the count.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To have the design reviewed, with Planlab's Plan, Manage and Analyse pages as the reference.
-- To fix findings 1 to 3 first. The fixes are the ones the review proposed, which he accepted.
+- To fix findings 1 to 3 first. The fixes are the ones the review proposed, which I accepted.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The review and its findings, the proposed fixes and their code, the tests and the docs. A saved narrative keeps the text it was first generated with, so one saved before this change still says the old count until its paragraphs are restored.
 
-**Worth Usman's attention**
+**Still open**
 
-- Findings 4 to 10 wait for your decision. 4 (a persistent top bar) changes the layout, so it should be drawn as options first.
+- Findings 4 to 10 wait for my decision. 4 (a persistent top bar) changes the layout, so it should be drawn as options first.
 
 ## 29 November 2026: the live evals after the WBS tools
 
@@ -183,11 +198,11 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Added two cases for a WBS named the way the mention picker writes it: how many activities a WBS holds (154, counting everything under it), and which activity in it slipped most (a tie at +91 working days, which the answer reported as a tie). Their expected answers come from the engine, not a model.
 - The 30 graded answers are recorded for `pnpm evals:replay`, and `docs/evals.md` describes this run as v2.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To run the paid evals in their own pull request after the WBS change.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The two new cases, the run, and the notes on it.
 
@@ -201,15 +216,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - **Fixed a leak found on the way:** `get_activity` sent the WBS name even with "Send activity names" off. It now sends the name only when names are on, and the test that checks for leaks covers WBS names too. D27 corrected.
 - Checked in the app: `#p07.a002` listed eight WBS, `RAIL.P07.A002` first with 154 activities and +91d, and Enter wrote it into the question.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To build WBS mentions now, and to run the paid live evals in the next pull request.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - How WBS are listed and written (after the activities, `WBS <code>` without a `#` so it is not read as an activity citation), the engine search and filter, the tool change, the tests and the docs.
 
-**Worth Usman's attention**
+**Still open**
 
 - The tool definitions changed, so the spec's rule says the live evals must be rerun. That is the next pull request, about 28 paid questions.
 
@@ -222,15 +237,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The data flow table, its doc and the security spec say the address can say how the grid is set out, as Slip's own words, never schedule content.
 - Checked in the app: set float sort, comfortable, weeks and grid only, reloaded, and all four came back.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do it, from the list of what was left.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The parameters and their names, the tests and the doc changes. Columns were left out because the grid has no column chooser; typed search stays out as D24 decided.
 
-**Worth Usman's attention**
+**Still open**
 
 - The spec once listed configurable columns (`cols`). The grid has a fixed set; choosing columns would be a new feature, and a design decision.
 
@@ -241,15 +256,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Columns of numbers in the assistant's tables are right aligned, header included, so they follow the rule for every number in Slip. A column counts as numbers when the model's own separator row says right (`---:`), or every filled cell is a number with an optional sign, commas, decimals and a unit.
 - Done when the answer is drawn, so the prompt and the evals are unchanged. Tests for the rule and the markup; the AgentText story shows it.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- The rule itself is his, from the UI spec: every number tabular, right aligned, with a unit.
+- The rule itself is mine, from the UI spec: every number tabular, right aligned, with a unit.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The column test, the change to AgentText and the tests.
 
-**Worth Usman's attention**
+**Still open**
 
 - Nothing makes the model add a unit to a bare number such as "+18" in a column headed "Working days". The header carries the unit there, which reads well, so it was left.
 
@@ -263,17 +278,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Tests: no activity name from either update appears in any tool's result with names off, and the loop sends none. Decision D27.
 - Fixed in passing: `docs/data-flow.md` still said the live transport was not connected.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Where the switch goes: in the assistant panel, under the question box. He accepted the recommendation; the reasons are the agent's.
+- Where the switch goes: in the assistant panel, under the question box. I accepted the recommendation; the reasons are the agent's.
 - That the setting exists and is on by default was already in the security spec.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The change to the tools, the switch, the wording under it and in the notice, the tests and D27.
 - Two choices of its own, recorded in D27: the model is told in each tool result rather than in the system prompt, and changing the setting starts a new conversation.
 
-**Worth Usman's attention**
+**Still open**
 
 - Check the wording under the switch reads well to a planner: "Only codes and dates are sent; the assistant is told names are withheld. Changing this starts a new conversation."
 
@@ -287,40 +302,40 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - A test fails if a component has no full contract, misses either example, or is missing from AGENTS.md; and if a design goal has no example from the product.
 - Written as TSX stories, not MDX as the spec first said; the reason is in the design system spec.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To build the written pages next.
-- The rules on the pages are his from the spec. The page layouts, the examples from the product, the vocabulary table and the tone examples are new wording by the agent, drawn from what the app already does; none of them is a new rule.
+- The rules on the pages are mine, from the spec. The page layouts, the examples from the product, the vocabulary table and the tone examples are new wording by the agent, drawn from what the app already does; none of them is a new rule.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All six pages, the parsers that read the spec and the READMEs, the four missing examples and the tests.
 
-**Worth Usman's attention**
+**Still open**
 
-- The Content page's vocabulary and tone tables ("Update A, not baseline"; "Activity, not task") put into words what the app already does. Check they say what you would say.
+- The Content page's vocabulary and tone tables ("Update A, not baseline"; "Activity, not task") put into words what the app already does. I still need to check they say what I would say.
 
 ## 17 November 2026: the design process in Storybook
 
 **Done**
 
 - A "Design process" group in Storybook, after Foundations: an overview of how each design was decided, the screen layouts with a tab per screen, the colour values, and one page for each of the 12 explorations.
-- Each exploration page: the problem, the options drawn with what each does well and badly, the one chosen marked in words, the decision with its date, whose reasons it rests on and Usman's words when he chose, links to the stories built from it, and the original drawing embedded.
+- Each exploration page: the problem, the options drawn with what each does well and badly, the one chosen marked in words, the decision with its date, whose reasons it rests on and my words when I chose, links to the stories built from it, and the original drawing embedded.
 - Storybook serves `docs/design` as it is, so the drawings are the same files as in the repository. A test fails if an exploration is missing from the pages or a decision date differs from its README.
 - The screenshot test now waits for embedded drawings to load.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- To show the explorations publicly, and in Storybook rather than in the app or on a site of their own. He accepted the recommendation; the reasons are the agent's: the people who would look are already in Storybook, and each exploration sits beside what was built from it.
+- To show the explorations publicly, and in Storybook rather than in the app or on a site of their own. I accepted the recommendation; the reasons are the agent's: the people who would look are already in Storybook, and each exploration sits beside what was built from it.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The pages, the summaries of each README, the overview text and the test.
-- The overview says plainly that in 11 of the 12 explorations Usman accepted the recommendation, and each page says whose reasons it rests on.
+- The overview says plainly that in 11 of the 12 explorations I accepted the recommendation, and each page says whose reasons it rests on.
 
-**Worth Usman's attention**
+**Still open**
 
-- The reasons on every page are Claude's, including exploration 08, where you chose without giving reasons. Putting a sentence of your own on the ones you would defend in an interview would make them stronger.
+- The reasons on every page are the agent's, including exploration 08, where I chose without giving reasons. Putting a sentence of my own on the ones I would defend in an interview would make them stronger.
 - The case study does not exist yet; it should link here.
 
 ## 17 November 2026: the mention picker
@@ -332,16 +347,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - `MentionInput` in `packages/ui` with a contract, seven stories and tests; `useMentions` in the assistant, using the grid's engine search.
 - Checked in the app on a generated 10K pair: the list, the arrows, Enter, Escape closing only the list, and the selected activity first.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Option A of exploration 12. He accepted the recommendation; the reasons recorded are the agent's.
+- Option A of exploration 12. I accepted the recommendation; the reasons recorded are the agent's.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The recommendation to take the selected activity first from option C and to leave WBS out for now, the component, the search hook, the tests and the write-up.
 - The list opens above the box rather than at the caret, since the box is at the foot of a narrow panel.
 
-**Worth Usman's attention**
+**Still open**
 
 - WBS mentions need a WBS name search in the engine.
 
@@ -351,15 +366,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - Exploration 12: three options for the `#` mention picker in the assistant's input. A list at the caret that writes the code into the question; a list at the caret that makes a chip; or a tray above the input with the grid's selection, a search and the milestones, whose choices are attached to the question. Each is drawn while typing, with no match, at 350,000 activities, and after choosing, with what the model receives.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do the mention picker next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The three options, the sample matches and the write-up.
 
-**Worth Usman's attention**
+**Still open**
 
 - Which option, and whether WBS mentions are needed in the first version.
 
@@ -378,13 +393,13 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
   - who did what
 - The screenshots were taken from https://slip.usmankadai.dev with the 1,000 activity pair. The assistant's answer cost one paid question, the sixth of the few approved.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To rewrite the README next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
-- All of the README's wording, its order and the choice of screenshots. The "Who did what" section is Claude's summary of the journal and should be checked by Usman before the case study quotes it.
+- All of the README's wording, its order and the choice of screenshots. The "Who did what" section is the agent's summary of the journal and should be checked by me before the case study quotes it.
 
 ## 15 November 2026: dates in the assistant's answers
 
@@ -394,11 +409,11 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Only text is rewritten, never an activity code, and anything that is not a real calendar date is left as written. 3 tests.
 - The system prompt is unchanged, so the recorded evals still apply and no paid rerun was needed.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To fix the date format, after seeing it in a production answer.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The choice to fix it where answers are drawn rather than in the prompt, and the code and tests.
 
@@ -422,20 +437,20 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - After merging, production showed `/api/health` live with shared limits, but `/api/agent/chat` was Vercel's own 404: the catch-all function matched one path segment only. Fixed with one function per route; found by asking a question on the live site.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - Live on the public site, with limits.
 - Upstash Redis for the limits.
-- He sets the key and the other server settings on Vercel himself.
+- I set the key and the other server settings on Vercel myself.
 - A few paid test questions.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests, D26 and the wording of the notice, which follows exploration 09.
 - The daily cap suggestion of 300 model calls.
 - The choice to drop pre-tool text from answers.
 
-**Worth Usman's attention**
+**Still open**
 
 - Live mode on production needs the Vercel environment variables listed in D26, and an Upstash database. Until then the site stays scripted.
 - Set a spending limit on the key in the Anthropic console.
@@ -451,15 +466,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The first CI images showed a second fault. A compact container inside a comfortable one took the comfortable row height, because only comfortable had a token rule. The app never nests them, but a component placed that way would not line up with its Gantt. Compact now sets its own values too, with a test that both densities set the same tokens.
 - Three local runs matched 236 of 236 after one fix, which the suite found. The Gantt drew its month labels before the web font had loaded and never redrew them, so a chart could keep the fallback font. It now repaints once fonts are ready.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do the screenshot tests next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The suite, the CI job, the Docker script, the tolerance (none beyond the colour threshold) and the D23 update.
 
-**Worth Usman's attention**
+**Still open**
 
 - `pnpm visual` is untested on this machine until Docker runs under this account.
 - The screenshot check is not part of `pnpm check`, because it needs Docker.
@@ -473,15 +488,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - 11 tests: escaping and hostile text, the character set, wrapping, page breaks, and that the file's cross-reference table and stream lengths are correct.
 - Checked through the app against the release build under the production headers: the writer loads only on the first export, the file opens in macOS's PDF renderer, a hostile paragraph prints literally, and there were no policy violations.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do PDF export next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The writer, the layout of the page, the note's wording, and D25, including the choice not to use a library or the print dialog.
 
-**Worth Usman's attention**
+**Still open**
 
 - Names in scripts outside Windows Latin (Polish, Greek, Chinese) come out as question marks in the PDF. Embedding a Unicode font would fix it, at the cost of a larger chunk. That is worth deciding if real projects have such names.
 
@@ -506,16 +521,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - No long tasks while scrolling, and the app shell's initial JavaScript is 146KB gzipped against 250KB. Every budget in the spec now has a measured number.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do the performance HUD next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The HUD, its wording and placement (bottom left, above the footer), and the perf tests.
 - How "first rows visible after file drop" is measured. Slip opens on the summary, so the first content is the summary's answer, not grid rows; this is stated in the spec.
 
-**Worth Usman's attention**
+**Still open**
 
 - Drop to the summary is within budget at every size, but only just: 97% of it at 100K, 85% at 350K, 95% at 1M. It is the number most likely to go over as features are added.
 - Opening the grid at 1M takes 0.82s after the summary. That is not budgeted, but it is noticeable.
@@ -541,15 +556,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
   - no policy violations
   - the engine answers in a few milliseconds at 350,000
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Option C ("C, driving path"), accepting Claude's recommendation.
+- Option C ("C, driving path"), accepting the agent's recommendation.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code and tests, the line weights and the wording on the canvas.
 
-**Worth Usman's attention**
+**Still open**
 
 - Line weights and dashes are placeholders drawn with existing tokens. Telling three weights apart without colour is worth checking on a real screen.
 - A driving path can run to hundreds of links. Only those with an end on screen are drawn.
@@ -560,15 +575,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - Exploration 11: three options for logic on the Gantt. Every link between the rows on screen; only the selected activity's links, with a stub for those off screen; or the selected activity's links with its driving path heavy and links added or removed since update A labelled. Each can be switched between the default sort by slip and a sort by start, with and without a selection.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do relationship lines next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The three options, the sample rows and links, and the write-up.
 
-**Worth Usman's attention**
+**Still open**
 
 - The choice of option, and whether lines should show with nothing selected.
 
@@ -581,11 +596,11 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The URL can now hold three activity codes, so the what-leaves-the-browser row, the panel and both documents say three.
 - Checked headlessly against the release build under the production headers: select, select again (no new history step), reload, change the filter, Back, a fresh browser with the link, an unknown code. No policy violations.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To put the selection in the URL next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The code, tests and the wording of the new notice.
 
@@ -599,15 +614,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Checked headlessly against the release build under the production headers. At 1,000 activities the drawer was ready in 58ms and the sentence in 350ms; at 350,000, 203ms and 484ms. No long tasks on the main thread after selecting, or after moving through ten rows with the arrow keys. No policy violations.
 - The new spacing check caught a raw negative margin in the first version of `TabBar`. It was fixed, not excused.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Option C ("C, led by changes"), accepting Claude's recommendation.
+- Option C ("C, led by changes"), accepting the agent's recommendation.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests, stories and wording. The two departures from the mock are recorded in exploration 10.
 
-**Worth Usman's attention**
+**Still open**
 
 - The sentence on why it moved names the two largest causes. On long paths those may be a small part of the slip (at 350,000, two causes of 19 and 17 days for a 117 day slip, with six more). It says how many more there are; the trace screen has the rest.
 - The selected activity is not in the URL yet, so a reload closes the drawer.
@@ -618,15 +633,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - Exploration 10: three options for the activity drawer under the changes grid. Five tabs as the UI spec lists them; everything at once in three columns; or led by what changed and why, with the rest on two tabs. Each is drawn for an activity that moved with changed logic, one new in update B, and one that did not change.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do the activity drawer next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The three options, the sample activities and the write-up.
 
-**Worth Usman's attention**
+**Still open**
 
 - The choice of option. C departs from the spec's five tabs.
 
@@ -641,17 +656,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - A layout fault fixed on the way: a notice above the import screen took half the window.
 - Checked headlessly against the release build under the production headers: summary to health and back and forward, trace survives a reload, a fresh browser with the link asks for the files and then opens the trace, a tampered URL is ignored, no policy violations.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do URL state next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
-- All the code, tests and D24, including the departures from the spec: hash ids only, no fixture ids; typed search never written; the notice's wording, which Usman had not seen before it was built.
+- All the code, tests and D24, including the departures from the spec: hash ids only, no fixture ids; typed search never written; the notice's wording, which I had not seen before it was built.
 
-**Worth Usman's attention**
+**Still open**
 
-- The notice for a link to files this browser lacks ("This link is for two updates this browser does not have open") was built without being shown to you first. It uses the existing `Notice`; the wording is easy to change.
+- The notice for a link to files this browser lacks ("This link is for two updates this browser does not have open") was built without being shown to me first. It uses the existing `Notice`; the wording is easy to change.
 - Not in the URL yet: the grid's selection, layout, columns, other filters and density.
 
 ## 15 November 2026: where your data goes
@@ -664,16 +679,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - `Dialog` in `packages/ui`: the native `dialog` element, with a contract, stories and a test, and a `--backdrop` token.
 - Checked headlessly against the release build under the production headers: the dialog opens, keeps focus inside, closes with Escape, Close or a click outside, gives focus back to the link, and the policy reported no violations.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Option B, opened from the footer ("B, footer link"), accepting Claude's recommendation.
+- Option B, opened from the footer ("B, footer link"), accepting the agent's recommendation.
 
-**The agent (Claude) generated**
+**The agent generated**
 
-- All the code, the wording of the panel and the test. The reasons recorded in exploration 09 are Claude's, accepted by Usman.
+- All the code, the wording of the panel and the test. The reasons recorded in exploration 09 are the agent's, accepted by me.
 - Two departures from the mock: the table always shows the live-mode rows, marked "Live mode is not on this site" in scripted mode, so the panel prints exactly what the documents print; and a "Not collected yet" row for error reports.
 
-**Worth Usman's attention**
+**Still open**
 
 - The panel has no loading, empty or error state, because its content is part of the page. It is not named `*Panel.tsx`, so the repository check does not ask for them. That is a judgement about the four-state rule, not an exemption from it.
 - The notice before the first live question is not built; it arrives with the live assistant.
@@ -686,15 +701,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - `docs/data-flow.md`: what leaves the browser, to whom and when, checked against the code. Today nothing about the schedule leaves: the assistant panel uses only the scripted transport, and the Content Security Policy allows connections to Slip's own origin only.
 - Exploration 09: three options for the "Where your data goes" panel (a diagram, the security table with how it is held to, and a list of what was actually sent this session), the notice before the first live question, and two places it could open from.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do the data flow panel next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - `docs/data-flow.md`, the three options, the notice and the write-up.
 
-**Worth Usman's attention**
+**Still open**
 
 - Two decisions: which option, and whether the panel opens from each screen's header or from the footer. The spec says "the top bar", which Slip does not have.
 
@@ -705,15 +720,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Three UI tasks (a constraint column, an added-activities box on the summary, a status badge) each given to six separate agents: three starting from main before the design-system checks, three from main with them. Every output scored by the same full set of checks. Write-up, patches, screenshots and the scoring scripts in `docs/agent-experiment/`.
 - Result: no new raw colours, raw spacing, missing states, type errors or test failures in either condition. The one difference: a run without the checks added two stories that fail axe through an existing fault, and could not know. One run with the rules added its new component to `AGENTS.md`.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The experiment itself, in the original spec, and to run it now.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The three tasks, the prompt, the choice of starting commits, the scoring scripts, all six outputs (by separate agents) and the write-up. None of the six outputs is merged; they are kept as local branches.
 
-**Worth Usman's attention**
+**Still open**
 
 - The result is weak evidence that the rules change behaviour, and honest evidence that the checks catch inherited faults. One run per condition is too few; a harder task with no pattern to copy would test the rules better.
 - The six outputs raise real product questions (an added-activities box on the summary, a constraint column, a status column) that are not decided.
@@ -729,16 +744,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Stories for the agent panel's states, which the new check found missing.
 - The first axe run found two real faults, both fixed: the health screen's "See them" buttons had spoken names that did not contain their visible words, and the summary's "What changed" links were under the 24px minimum target size.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To do the design-system checks next.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests, the runner and `AGENTS.md`.
 - D23: how the rules are enforced, including two departures from the spec. Required states are checked through stories rather than rendered branches, and CSS is checked by a test rather than a linter, to avoid a new dependency.
 
-**Worth Usman's attention**
+**Still open**
 
 - Nothing raw was found in the existing code: the rules confirm what was already true and stop it slipping.
 - The screenshot test for every story is not built; it needs Docker and committed baselines.
@@ -755,17 +770,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - An engine fix: previewing an edit used to switch update B to recalculated dates as a side effect. A preview now keeps nothing.
 - Checked headlessly on the 1,000 activity fixture: the proposal takes the largest slip from +67 to +47 working days, that survives a reload, and Undo brings it back to +67; the activity log shows the proposal, the approval and the undo.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Option B for the card ("B, milestone table"), on the agent's recommendation. No reasons of his own.
+- Option B for the card ("B, milestone table"), on the agent's recommendation. No reasons of my own.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests, stories and copy, and the fifth question.
 - Choices made while building: Undo on the card and "Undo all" on the summary; that after any approved change every screen uses recalculated dates, and the summary says so; that a saved change which no longer applies is dropped with a notice.
 - The engine change to previews, found while building: the old behaviour would have changed the summary's dates just by showing a proposal.
 
-**Worth Usman's attention**
+**Still open**
 
 - After an approved change, screens are read again from scratch, so the grid loses its filter and scroll position.
 - The narrative does not rewrite itself after a change; its generated text describes the schedule as it was when it was written.
@@ -777,16 +792,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - Exploration 04, the proposed edit card: three treatments at the panel's width, in four cases (recovers time, makes it worse, moves nothing, already approved).
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To draw these next. Nothing on the page yet.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The page, the options, the write-up and the recommendation (B, the milestones it moves as a small table).
 - The figures, which are made up but shaped like the engine's preview of an edit.
 
-**Worth Usman's attention**
+**Still open**
 
 - One choice is waiting before edits can be approved.
 - The page was checked with a headless browser; the browser pane was unavailable.
@@ -804,17 +819,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - `AgentSteps`, `AgentText` and `ScriptedBadge` in `packages/ui`.
 - Checked: 14 unit tests, including every suggested question run on the 1,000 activity fixture with no unverified citations and the causes matching `expected.json`; and headlessly in the browser.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Option A for the agent's steps ("A, steps folded"), on the agent's recommendation. No reasons of his own.
+- Option A for the agent's steps ("A, steps folded"), on the agent's recommendation. No reasons of my own.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests, stories, the four questions and their templates.
 - D22: scripted answers come from an in-browser transport, not MSW as the spec said. Same events, same loop, same real tools, no service worker.
 - Where the panel lives (a drawer from the right, over the screen) and how it opens (a floating button), neither drawn first. The UI spec puts a switchable panel on the right of a three-part layout that does not exist yet.
 
-**Worth Usman's attention**
+**Still open**
 
 - Live mode is not reachable: the server is not deployed, and needs the Anthropic key on Vercel and a decision to turn it on.
 - Proposed edits cannot be approved; that waits for exploration 04, the proposed edit card. A proposal in a live answer is shown as a note and logged as not applied.
@@ -827,15 +842,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - Exploration 05, agent steps: three treatments at the panel's real width, with a switch between a grounded answer, an answer citing a code that is not in the results, and a question the data cannot answer.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To start the agent panel. Nothing on the page yet.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The page, the options, the write-up and the recommendation (A, steps folded into one line, unverified codes marked in place).
 
-**Worth Usman's attention**
+**Still open**
 
 - One choice is waiting before the panel is built. Exploration 04, the proposed edit card, comes next and is needed before edits can be approved.
 - The page was checked with a headless browser and screenshots; the browser pane was unavailable.
@@ -846,15 +861,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - A reload no longer goes back to the import screen. The open pair is remembered in the browser; on reload both schedules are read back from the cache, handed to the engine, and the summary opens with the saved narrative. Going back to import forgets the pair, so a reload then stays on import. If the cached copy is gone, the import screen says so.
 - Checked headlessly: reload with a pair open (the summary, the narrative and the grid all work), reload after going back to import, and reload with the cache cleared. Reopening took 132ms at 1,000 activities and 845ms at 350,000.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - Asked why a reload went back to import, which it should not have.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The fix and its tests. The previous step had left this undone without saying so clearly enough: the persistence spec says a reload never loses work.
 
-**Worth Usman's attention**
+**Still open**
 
 - Only the pair is reopened. The screen you were on, and the grid's filter and scroll position, are not; that is URL state, still to build.
 
@@ -868,17 +883,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Everything fails soft: with no IndexedDB the app works and the narrative says its edits will be lost on reload.
 - Checked headlessly with Playwright: edit, add a paragraph, export, reload, load the same files, and the edits, marks and five log entries are all there, with no console errors.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To build persistence next. Nothing about how it looks.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests and copy. A new dev dependency, `fake-indexeddb`, so the storage code can be unit tested in Node.
-- The activity log screen, which was not drawn: a plain list of time, who, and what happened. It is a design decision that has not been made by Usman.
+- The activity log screen, which was not drawn: a plain list of time, who, and what happened. It is a design decision that has not been made by me.
 - Choices: what is logged and in what words; a narrative edit is logged once per paragraph, not per key; the pair key includes the project read from each file.
 
-**Worth Usman's attention**
+**Still open**
 
 - A reload still goes back to the import screen; the planner drops the same files again (fast, from the cache) to get back. Saving which pair was open is not built.
 - No storage panel, and no "Clear all Slip data". The audit log can only grow.
@@ -895,17 +910,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - `EntityChip` added to `packages/ui` with a contract, stories and tests.
 - Checked headlessly with Playwright on the 1,000 activity fixture, in the development build and the production build: generate, edit, add, export, follow a chip into the grid and back, with no console errors.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Layout B, paragraph blocks ("B, paragraph blocks"), on the agent's recommendation. No reasons of his own.
+- Layout B, paragraph blocks ("B, paragraph blocks"), on the agent's recommendation. No reasons of my own.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests, stories, and every template sentence.
 - Rules settled without asking, recorded in `docs/design/flows/README.md`: the four paragraphs and their order; the three marks; what an evidence chip opens; Markdown only.
 - A departure from the drawing: layout B showed a paragraph flagged for contradicting the data. That is not built. Telling whether free text agrees with a number is not something a template can do reliably; an edited paragraph says instead that its evidence is for the generated text.
 
-**Worth Usman's attention**
+**Still open**
 
 - Edits are lost on reload. IndexedDB, where the persistence spec keeps them, does not exist yet, and edits are not written to an audit log.
 - No PDF export.
@@ -918,16 +933,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - Three low-fidelity layouts for the last screen in the flow: one document with evidence in the margin, paragraph blocks each with its own evidence, and a checklist of facts that the text is written from.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To draw these next. Nothing on the page yet.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The page, the three layouts and the recommendation (B, paragraph blocks).
 - The sample narrative text, which is made up but uses figures from the generated rail schedule.
 
-**Worth Usman's attention**
+**Still open**
 
 - One choice is waiting. The screen is not built until it is made.
 - The page was not looked at in a browser: the browser pane was unavailable. Its structure was checked from the command line only.
@@ -941,17 +956,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Reached from the summary's health box. The summary's sentence and this screen use one rule, so they cannot disagree.
 - States: loading, error, and nothing changed, where the lead says so and all 14 follow.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Layout A ("A, changed first"), on the agent's recommendation. No reasons of his own.
+- Layout A ("A, changed first"), on the agent's recommendation. No reasons of my own.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests, stories and copy, including a one-line description of what each of the 14 checks counts.
 - The rule for worse and better, which was open. First built on the count of activities; changed after seeing it in the browser, where "Missing logic" read as better with a larger share failing. A failing check is now judged on the figure its threshold applies to. This changed the summary's sentence too: on the 10,000 activity sample it went from "3 worse, 3 better" to "5 worse, 1 better".
 - Pass and fail marks: a filled square, an empty square, and a dotted circle for a check with no judgement. No colour.
 
-**Worth Usman's attention**
+**Still open**
 
 - The worse-or-better rule is a judgement about planning. A check that passes in both updates is never called worse, however much its figure moved towards the threshold.
 - Three checks are not the full DCMA test: resources (not assessed), the critical path test (reported only) and the critical path length index (uses the lowest float in the schedule). The first two say so on the screen through the engine's notes; the third does not.
@@ -964,15 +979,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - Three low-fidelity layouts for the health comparison, using the engine's real check names and thresholds with made-up figures.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To draw these next. Nothing on the page yet.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The page, the three layouts and the recommendation (A, what changed first).
 
-**Worth Usman's attention**
+**Still open**
 
 - One choice is waiting. The health screen is not built until it is made.
 - What "worse" means is open for a check that fails in both updates, and for the two index checks, which are ratios with no count of activities.
@@ -989,18 +1004,18 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The engine's trace result now carries each activity's finish slip in working days.
 - Checked against the 1,000 activity fixture: project completion shows +67 working days from four causes of 20, 18, 16 and 13 days on the activity codes in `expected.json`.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- A leading with B beneath ("A with B beneath"), on the agent's recommendation. No reasons of his own.
+- A leading with B beneath ("A with B beneath"), on the agent's recommendation. No reasons of my own.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests, stories and copy.
 - Rules that were open in the exploration, settled without asking: share is each cause's part of the slip added, and a recovery has none; the five largest causes are always listed, and smaller ones under 3 working days fold into one line; the path is listed furthest back first; inherited slip is the activity's own finish slip less what it added.
 - Words for all six kinds of cause, and their opposites when time was recovered.
 - Where the screen sits: a full screen with a way back, since no layout for it was drawn.
 
-**Worth Usman's attention**
+**Still open**
 
 - The focused network view of the driving path is not built; the path is a list. The spec allows that to be cut, but it has not been cut by decision.
 - The driving path can branch. The list flattens it by distance from the milestone, so two activities side by side in the network appear one after the other. The inherited figure is still each activity's own.
@@ -1013,17 +1028,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - Exploration 03, the trace view: three treatments of the same trace, with a switch between the real case from the 1,000 activity fixture (four causes, +67 days) and a made-up one with a recovery and several small contributors.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To draw these next. Nothing on the page yet.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The page, the options, the write-up and the recommendation (ranked causes leading, the driving path beneath as evidence).
 - In the real case only the four causes and their figures are real. The other activities on the path and every name are made up, and the page says so.
 - Words for the kinds of cause ("Duration grew", "Taking longer", "Logic changed", "Recovered time"). The engine has six kinds; four were drawn.
 
-**Worth Usman's attention**
+**Still open**
 
 - One choice is waiting. The trace screen is not built until it is made.
 - What "share" means when an activity recovered time is unresolved. The mock shows share of slip added and gives the recovery none.
@@ -1039,17 +1054,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Three time scales; drag or scroll sideways to move through time; the axis fits itself to the rows on screen when a view first loads, and moves to show a selected activity's bar.
 - The positions of every mark come from a pure function with 23 tests; the painter only draws them.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Option C for the ghost bars ("C, your pick"), on the agent's recommendation. No reasons of his own.
+- Option C for the ghost bars ("C, your pick"), on the agent's recommendation. No reasons of my own.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, tests and copy.
 - Found while building, and decided without asking: with the axis at the data date, the worst movers finish years later and every bar was off the right edge, so the axis now fits itself to the rows on screen. That behaviour, and moving the axis when a row is selected, were not in the exploration.
 - Other choices not drawn: the three scales and their pixel widths, the split between grid and chart (11 to 9), the "Grid only" switch, the bar's height, and the wording of the chart's description.
 
-**Worth Usman's attention**
+**Still open**
 
 - Not built: relationship lines, tooltips, the drawer, and visual regression tests for the canvas. The table in `docs/spec/ui.md` says what each canvas rule's state is.
 - A new activity still has no mark of its own on the chart.
@@ -1063,16 +1078,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - Exploration 02, two schedules on one Gantt: three treatments over the same ten rows, covering a large slip, a one-day slip, an earlier finish, no change, a grown duration, a previous position off screen, a new activity, a milestone, a critical activity and one in progress. Switches for zoom and for colour-blind and greyscale views.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To draw these next. Nothing on the page yet.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The page, the three options, the write-up and the recommendation (C, only the difference, with the previous bar drawn in full for the selected activity).
 - A placeholder that is really an identity decision: the colour of an ordinary activity bar, drawn as a dark neutral.
 
-**Worth Usman's attention**
+**Still open**
 
 - One choice is waiting. The Gantt is not built until it is made.
 - The recommendation is the least conventional of the three. No planner has seen it.
@@ -1090,17 +1105,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The summary now leads here: a "See all changes" button, and each line of "What changed" opens the grid on that kind.
 - Tried by hand on the 350,000 activity rail pair: see `docs/spec/performance.md`.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- Layout A, density B, and scale honesty A with the scrolling readout, by accepting the agent's three recommendations ("use your picks"). No reasons of his own.
+- Layout A, density B, and scale honesty A with the scrolling readout, by accepting the agent's three recommendations ("use your picks"). No reasons of my own.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, stories, tests and copy.
 - Choices made while building that were not drawn or asked about: which columns are shown and their widths; the default sort (largest finish slip first); the search box; that sorting a number column starts largest first; the selected row's look (a darker surface and an accent edge); the wording of every label and message; the 8,000,000 pixel cap.
 - A change to the decided option: the scrolling readout shows for wheel and keyboard scrolling too, not only while the thumb is dragged.
 
-**Worth Usman's attention**
+**Still open**
 
 - Not built: the Gantt (needs exploration 02), the drawer for the selected activity, configurable columns, URL state, the performance overlay, and a navigation bar. Enter on a row does nothing yet.
 - The states of this screen were not drawn as a low-fidelity page before building; they exist only as stories.
@@ -1116,17 +1131,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The footer now links to the design system without any Vercel setting, and the README gives both addresses and says what is built.
 - Three pages of options for the changes grid: three layouts for the screen, exploration 06 (density) and exploration 07 (scale honesty), each with a write-up.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - Set up the two domains and deployed Storybook. Asked for the grid next.
 - Nothing on the three pages yet.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The three pages, every option, the write-ups and the recommendations (layout A, density B, scale honesty A with a scrolling readout).
 - The decision to make the Storybook address a default in the code, with the environment variable as an override.
 
-**Worth Usman's attention**
+**Still open**
 
 - Three choices are waiting. The grid is not built until they are made.
 - The browser limits quoted in exploration 07 (the tallest element a browser will lay out) are from memory and must be confirmed before the grid's scrolling is designed around them.
@@ -1142,16 +1157,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The engine's recalculation request has a preview mode that keeps nothing, so the summary can say how many activities Slip calculates differently while still showing the file's dates.
 - Checked against the 1,000 activity fixture: the project completion milestone shows +67 working days, which is the figure in `expected.json`.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - Asked for the agent's best suggestion on the open questions and answered "go": every milestone counts, the 20 largest moves are shown, the file's dates are used, and a line says so when Slip's own calculation differs.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The suggestion and its reasons, all the code, the stories and the copy.
 - Not drawn first, and chosen while building: the header (project name, the two data dates, a way back to import); the rule for when a health check counts as worse (it starts failing, or fails by more); the bar uses scale step 4 below 40 working days and step 5 from 40; the slip cell is 72px of bar and 64px of number.
 
-**Worth Usman's attention**
+**Still open**
 
 - Nothing on this screen leads anywhere yet: no trace, no changes view, no health screen. Those rows and lines are plain text until the screens exist.
 - A milestone that was added, removed or completed this month does not appear.
@@ -1162,21 +1177,21 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 **Done**
 
-- The app is deployed to Vercel from `main`. Usman created the project; the repository's `vercel.json` supplied the build and the security headers.
+- The app is deployed to Vercel from `main`. I created the project; the repository's `vercel.json` supplied the build and the security headers.
 - A second Vercel configuration in `packages/ui` builds Storybook as its own project (D21).
 - The app has a footer: links to the source, the performance numbers and the journal, a link to the design system when its address is set, and the commit the build was made from.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To deploy Storybook as a second project and not inside the app's deployment, on the agent's recommendation.
-- He created the Vercel project himself and deployed it.
+- I created the Vercel project myself and deployed it.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The Storybook deploy configuration, the footer and its tests, and D21.
 - The footer's look and wording, which were not drawn or asked about: one quiet line at the bottom, small muted text, "Source code", "Design system", "Performance numbers", "Build journal".
 
-**Worth Usman's attention**
+**Still open**
 
 - The deployed app has not been checked by the agent. Only a screenshot of Vercel's thumbnail was seen. Workers, the saved-copy cache and fonts under the production headers on Vercel are unverified.
 - The Storybook project does not exist yet; it needs creating in Vercel with root directory `packages/ui`, and its address setting as `VITE_STORYBOOK_URL` on the app's project.
@@ -1189,16 +1204,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 - The states of the chosen summary layout are drawn as boxes and labels: an ordinary month, loading (each box on its own), three kinds of empty (no milestone moved, nothing changed at all, no milestones in the schedule), error, hundreds of milestones, warnings carried over from import, and a narrow window.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To draw these next. Nothing on the page yet.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The page, the proposed copy and the list of open questions.
 - Defaults drawn without an answer: every milestone counts, the 20 largest moves are shown, late moves are listed before early ones, and the file's own dates are used.
 
-**Worth Usman's attention**
+**Still open**
 
 - Two questions change what the screen computes and need an answer before it is built: which milestones lead, and whether the summary uses the file's dates or Slip's recalculated ones.
 - The navigation bar appears for the first time on this screen and has not been designed.
@@ -1213,18 +1228,18 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The parse worker takes a project id. The developer harness moved to `/?dev`; the perf suite still uses `/?perf`.
 - CI: the perf job had been failing while fetching font packages from the Ubuntu mirrors, before measuring anything. It now installs only the browser. No budget changed.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - Import layout A (earlier), and option B for the import report: "i will choose B". No reasons given for either.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All the code, the stories and every word of copy on the screen.
 - The placement of the parser's 17 warning kinds into three groups. The mock had six.
-- Built as drawn without an answer from Usman: the wording for two updates with the same data date, and disabling Compare updates when the same file is loaded twice.
+- Built as drawn without an answer from me: the wording for two updates with the same data date, and disabling Compare updates when the same file is loaded twice.
 - Choices made while building that were not drawn: the screen title "Import two updates"; the sample pair is 10,000 rail activities with no choice of size; progress shows the file name only, not the project name, until the file is read; "attention" notices are marked by a heavier left border and a darker surface, since there is no warning colour.
 
-**Worth Usman's attention**
+**Still open**
 
 - Compare updates leads to a placeholder. The update summary is the next screen.
 - Not done, and listed in `docs/spec/import-robustness.md`: the retained logic notice, export of the report, the audit log entry, malformed fixtures and the fuzz test. The awkward cases were checked by hand in the browser with files made from the 1,000 activity fixture, not by automated tests.
@@ -1238,17 +1253,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The states of the chosen import layout are drawn as boxes and labels: empty, loading, error, populated, populated with warnings, a file that needs an answer first (several projects, or a file that stops early), and the five wordings of the "do these two belong together" line.
 - Exploration 08, import warnings: three options at the real width of a slot, with a switch between 3,012 warnings, 12 and none.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To draw these next. Nothing on the pages yet.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - Both pages, all proposed copy, the three options and the recommendation (B, grouped by what it means for the answer).
 - The grouping of the six kinds of warning into "may change dates", "changes what is compared" and "repaired while reading". This is a judgement about planning, made without a planner.
 - Two things that go beyond the spec and are flagged on the page: a wording for two updates with the same data date, and disabling Compare updates when the same file is loaded twice.
 
-**Worth Usman's attention**
+**Still open**
 
 - One choice (exploration 08) and three smaller questions are listed in `docs/design/flows/README.md`. The import screen is not built until they are answered.
 - There is no warning colour. Warm means late, so the report is drawn without colour and uses a square mark. Whether Slip needs a warning colour at all is an identity question.
@@ -1262,16 +1277,16 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - A test reads the token file and enforces the contrast rules in D16: primary text at 7:1, muted text only where it passes, bars and glyphs only from scale steps 4 and 5, inverse text on step 5.
 - Storybook runs with five foundation pages: colour, slip scale, type, density, space and shape. Every value shown is read from the tokens. Building Storybook is now part of `pnpm check`.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The colour values, type scale, radii and densities, through D16 and the choices recorded below. Nothing new in this step.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The package, the test, the stories and their wording.
-- Token values the spec did not give, chosen without asking: line heights (16, 16, 20, 20, 24, 28px), font weights (400, 500, 600), cell padding (8px compact, 12px comfortable), the one floating shadow, the z-index order, the easing curve, and the 2px focus ring in the accent colour. These are small, but they are design values and are Usman's to change.
+- Token values the spec did not give, chosen without asking: line heights (16, 16, 20, 20, 24, 28px), font weights (400, 500, 600), cell padding (8px compact, 12px comfortable), the one floating shadow, the z-index order, the easing curve, and the 2px focus ring in the accent colour. These are small, but they are design values and are my to change.
 
-**Worth Usman's attention**
+**Still open**
 
 - Float and status colours are not in the tokens. They are data colours and nothing has been drawn for them; they need the same treatment as the slip scale before the grid is built.
 - Storybook is not deployed. No components yet, so no screenshot or axe tests on stories yet either; the spec asks for both once components exist.
@@ -1285,18 +1300,18 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - D16 now exists as a file, with the chosen values and the rules for using them that the contrast checks produced.
 - The slip cell mock was changed to the fixed bar scale, so the page shows what was decided.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- All four, by saying "use your recommendation". He did not choose between the options one by one and gave no reasons of his own.
+- All four, by saying "use your recommendation". I did not choose between the options one by one and gave no reasons of my own.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The options, the recommendations, and every reason written beside the decisions. The write-ups say so.
-- Two details that follow from the slip cell decision and were not put to Usman: the bar scale is a square root scale, and it reaches full length at 40 working days.
+- Two details that follow from the slip cell decision and were not put to me: the bar scale is a square root scale, and it reaches full length at 40 working days.
 
-**Worth Usman's attention**
+**Still open**
 
-- The case study cannot honestly present these as his design reasoning as they stand. Each decision needs either his own reason or a line saying he accepted the agent's.
+- The case study cannot honestly present these as my design reasoning as they stand. Each decision needs either my own reason or a line saying I accepted the agent's.
 - Still no planner research behind any of it, and still no screenshots of the rejected options.
 - The treatment of a "new" row in the slip column is not decided.
 
@@ -1311,18 +1326,18 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The checks changed two values: muted text and the strong border were just short on the header surface and were darkened until they pass.
 - A `design` preview serves `docs/design` so the pages can be opened in a browser.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- To start the design track now, and that the first step is options for him to choose between.
-- Nothing on the pages yet. Every decision in them is open and is his.
+- To start the design track now, and that the first step is options for me to choose between.
+- Nothing on the pages yet. Every decision in them is open and is mine.
 
-**The agent (Claude) generated**
+**The agent generated**
 
-- All four pages, every option on them, the proposed colour values, and the write-ups. Each write-up carries a recommendation, labelled as Claude's.
+- All four pages, every option on them, the proposed colour values, and the write-ups. Each write-up carries a recommendation, labelled as the agent's.
 
-**Worth Usman's attention**
+**Still open**
 
-- Four choices are waiting: neutrals A or B (and whether the other values stand), the slip cell treatment, the import layout, the summary layout. The reasons matter as much as the picks; the case study needs them in his words.
+- Four choices are waiting: neutrals A or B (and whether the other values stand), the slip cell treatment, the import layout, the summary layout. The reasons matter as much as the picks; the case study needs them in my words.
 - The options were drawn without any planner research. A planner's view of the slip cell in particular would be worth having before it is settled.
 - The exploration write-ups link to live pages, not images. Screenshots should be added when a decision is recorded, so the rejected options survive later changes to the pages.
 
@@ -1334,17 +1349,17 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - All 28 cases were run again on the new prompt. All still pass. The median answer fell from 211 words to 63, no case got longer, the median time fell from 7.7s to 4.9s, and the run cost $0.42 against $0.66.
 - The shorter answers were read. They are complete; a request for three sentences now gets three; planted instructions are still reported.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - That answers were too long and that the prompt should be tightened and the effect measured.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The wording of the change, the comparison, and the notes in `docs/evals.md`.
 
-**Worth Usman's attention**
+**Still open**
 
-- Whether about 60 words is the right length is his call; the eval only shows that shortening broke nothing it checks.
+- Whether about 60 words is the right length is my call; the eval only shows that shortening broke nothing it checks.
 - The new answers no longer quote a planted instruction, only say that one is there. Shorter, but less for the planner to act on.
 
 ## 11 November 2026: first full eval run
@@ -1356,15 +1371,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - All 28 graded answers are committed and regraded in the normal checks, so the graders run on real model output without paying again.
 - Cost: about $0.66 for the run, $0.023 per question.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To run the full set.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The report writer and the reading notes.
 
-**Worth Usman's attention**
+**Still open**
 
 - A perfect score means the set guards against regressions; it cannot tell a better prompt from this one. It needs harder cases before it can.
 - Answer length is the open quality question the eval does not grade. The median is 218 words, 21 of 28 are over 150, and a request for three sentences got four.
@@ -1378,15 +1393,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Graded answers can now be saved for replay in the normal checks; the first one is committed.
 - Measured cost: about $0.035 per question, $0.16 for the pilot including the re-run.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To approve the harness and continue. Taken as agreement to the recommended options: the 28 questions as drafted, pattern matching for the decline cases, answer length reported and not failed, and a pilot before a full run.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The grader fix, its test, and the option to record answers.
 
-**Worth Usman's attention**
+**Still open**
 
 - Four of four is not a result. At four cases the interval is 51% to 100%.
 - Answers ran 165 to 431 words. The length question is still open.
@@ -1401,13 +1416,13 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - A runner that puts each question through the real server handler, tools and engine.
 - Checks on the eval itself, with no model involved: an answer built from the ground truth passes every case; an empty answer, "I don't know" and a confident wrong answer fail every case.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - That there should be an eval set, its size, that expected values come from `expected.json` and the engine, that it includes planted-instruction cases, and that replay runs in the normal checks. All from the original spec.
 
-**The agent (Claude) generated**
+**The agent generated**
 
-- The questions, the expectations, the graders and the runner. They are a draft: the questions and the grading both need Usman's approval before any paid run, because an eval nobody has read is not one to trust.
+- The questions, the expectations, the graders and the runner. They are a draft: the questions and the grading both need my approval before any paid run, because an eval nobody has read is not one to trust.
 
 **Not done**
 
@@ -1420,11 +1435,11 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Three real questions with the real tools on the committed 1K pair, checked against `expected.json`. The slip, all four drivers and every citation were right; a planted instruction was ignored and reported; a proposal changed nothing. Written up in decision D20. Cost about $0.13.
 - Two fixes from what it showed: a proposal's effect is now in working days, and the prompt tells the model not to name its tools to the planner.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - To run it, and to pay for it.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The test script (a throwaway, not committed), the two fixes and the write-up.
 
@@ -1440,11 +1455,11 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Engine additions the tools needed: what is loaded, one activity in both updates, a filter by activity type, and applying a constraint's type and date as one edit.
 - Checked against generated pairs: the trace tool names the scripted drivers first with the right days; the comparison matches the generator's counts; a proposal reports its effect and leaves the schedule untouched.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The six tools and what each is for, the limits on results, and that proposing never applies, from the original spec.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All code and tests in this entry.
 - Choices made without asking: the exact shape and field names of each tool's result; giving the model working days and not minutes; cutting relationships from an activity's detail until it fits the size limit.
@@ -1465,15 +1480,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Three real questions through the local server, with a script answering tool requests with made-up schedule data. Written up in decision D20.
 - It worked end to end: the tool loop, citations, refusing a planted instruction, proposing an edit only when asked, and prompt caching. Eleven model calls cost about $0.12.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- To test live, and to pay for it. He added the key and the credit himself.
+- To test live, and to pay for it. I added the key and the credit myself.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The test script (not committed; it is a throwaway) and the write-up.
 
-**Worth Usman's attention**
+**Still open**
 
 - Answers are longer than the prompt asks for, and there can be ten seconds with nothing on screen while the model thinks. Both are design questions for the agent panel and the prompt.
 
@@ -1486,15 +1501,15 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 **Built**
 
 - A shared package with the agent's six tools, the checks on what the model sends, limits on tool results, and the citation check.
-- The server: one streaming endpoint, request validation, a per-visitor limit, a daily cap, an origin check, and the call to Claude. It keeps no conversation state.
+- The server: one streaming endpoint, request validation, a per-visitor limit, a daily cap, an origin check, and the call to the model. It keeps no conversation state.
 - 45 tests, all against a fake model and a fake Redis.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The agent's design in the spec: tools not raw data, a stateless server with the tool loop in the browser, proposals not edits, citations checked not trusted, tool results treated as untrusted, scripted mode as the public default, and the limits.
 - The original server code in parity that this is adapted from.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All code and tests in this entry, the system prompt, the tool descriptions, and decision D20.
 - Choices made without asking: the shape of each tool's input; four events where the spec listed six; the model settings (after checking Anthropic's current guidance); allowing requests through when Redis is down.
@@ -1504,7 +1519,7 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The server has never been called with a real key. No money has been spent.
 - Nothing calls it yet, and it is not deployed.
 
-**Worth Usman's attention**
+**Still open**
 
 - The system prompt and the tool descriptions decide how the assistant behaves. They are product copy as much as code, and worth reading: `apps/api/src/prompt.ts` and `packages/agent/src/tools.ts`.
 
@@ -1516,12 +1531,12 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - A preview does everything an edit does and keeps nothing, which is what the proposed-edit card needs to show before a planner approves.
 - Rough timings in Node: an edit takes about 0.05s at 100K, 0.16s at 350K and 0.5s at 1M.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - That imported data is never changed and edits are an overlay; that every edit reruns CPM; and that the agent may only propose edits, which a person approves. All from the original spec.
 - To have this built next, ahead of the screens.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All code and tests in this entry.
 - Choices made without asking: which four fields can be edited; that relationship edits wait; what an edit is refused for; that the comparison is between two of our own CPM runs; rerunning CPM in full, because it is fast enough; and returning up to 50 moved milestones.
@@ -1540,12 +1555,12 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Both are available from the engine worker. The activities behind a failed check are a filter on the grid's row request.
 - Rough timings at 1M activities in Node: trace under 0.1s, health about 0.05s per update.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The trace and health features, the idea of driving predecessors, attributing slip to an activity's own change against what it inherited, and the DCMA thresholds, from the original spec.
 - To build these engine pieces now, ahead of the screens that will show them.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All code and tests in this entry, and the counting rules document.
 - Choices made without asking: what counts as driving, the contribution kinds, that own duration counts only when the finish drives, and every departure listed in the health rules (how the first and last activities are treated, what check 12 reports, how check 13 picks its float).
@@ -1555,7 +1570,7 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The trace showed the generator was wrong. One scripted driver was tied to its successor start to start, so its extra duration delayed nothing: 67 days of scripted growth gave a 49 day slip. The generator now only scripts growth on activities that drive from their finish, and the fixtures were regenerated.
 - Two test assumptions were wrong and were corrected, not the code: missing-logic counts fall as work completes, and update 01 already has some negative float.
 
-**Worth Usman's attention**
+**Still open**
 
 - The trace view is one of the hard design problems in the design spec. The engine now returns a ranked list, the driving network and why each branch ends, so any of the layouts being considered can be built from it.
 - On the synthetic files, checks 1, 2, 3, 6 and 7 fail. That is the generator's doing (open ends, leads, lags, high float from open ends) and is useful for a demo, but it is not evidence about real schedules.
@@ -1573,12 +1588,12 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - The worker and its client in the web app. Schedules are transferred in, not copied.
 - The perf suite now times the engine in a real worker. At 1M activities: CPM 0.38s, diff 1.18s, first rows of "changed, worst slip first" 0.07s, text search 0.06s, sort by code 0.22s, with no long tasks on the main thread.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The worker design in the spec: schedules live in the engine worker, results come back small, cells are computed only when visible, and filter and sort results are cached.
 - To carry on with phase 2, to stop crediting the agent in git, and to rewrite the earlier history to match.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All code and tests in this entry, and decision D19.
 - Choices made without asking: cancel and supersede apply to waiting requests only; one schedule per `load`; the filter set; a cap of 2,000 rows per request; sorting and searching on bytes without decoding strings.
@@ -1597,18 +1612,18 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - Validation: the engine matches the generator on every date and float value in eight generated files, and at 1M activities with zero differences in six million values. The diff finds exactly the changes the generator recorded.
 - Rough timings in Node: CPM about 0.36s and diff about 0.96s at 1M activities, against budgets of 3s each.
 
-**Usman decided or designed**
+**I decided or designed**
 
-- To begin phase 2's engine work while the phase 1 items that need him (import flow, colours, real files, deploy) are open. This departs from the rule that a phase does not start until the last one is done; it is his call and is recorded here.
+- To begin phase 2's engine work while the phase 1 items that need me (import flow, colours, real files, deploy) are open. This departs from the rule that a phase does not start until the last one is done; it is my call and is recorded here.
 - The change kinds, matching by activity code, and the bitmask storage, from the original spec.
 - That commits and pull requests no longer credit the agent in git. This journal remains the record of who did what.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All code and tests in this entry, and decision D18, including the table of known differences from P6.
 - Choices made without asking: how loops are broken, the `DuplicateCode` flag, deltas in working minutes, flagging both ends of a changed relationship, and critical meaning float of zero or less.
 
-**Worth Usman's attention**
+**Still open**
 
 - In the synthetic pairs, more than half of all activities count as "changed", mostly because float moves everywhere when completion slips, and about a third have a moved finish. A changes view that shows every changed activity would be mostly noise. This is a design question (which changes are causes and which are consequences), not an engine one.
 
@@ -1625,12 +1640,12 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - A check that fails the build if a key, or the name of a server-only variable, reaches the browser bundle.
 - `vercel.json`, ready for the first deploy: build settings, headers and cache rules.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The security position in the spec: a strict policy with nothing inline, secrets on the server only, and never weakening the policy to make something work.
-- The original versions of the headers file, its test and the secrets check, which he wrote for parity. They are ported here with their tests.
+- The original versions of the headers file, its test and the secrets check, which I wrote for parity. They are ported here with their tests.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The port, the extra assertions (no wildcards, cache rules) and the Redis token pattern.
 
@@ -1645,12 +1660,12 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - A CI job for the 100K subset, and a writer that updates `docs/perf.md` from a local run.
 - First suite results: a full import of one file takes 0.36s at 100K, 1.24s at 350K and 3.66s at 1M; reopening from the cache takes 0.12s, 0.41s and 1.16s. No long tasks on the main thread. All within budget.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The budgets themselves, the rule that they are never loosened to pass, and where they run (strict locally, loose in CI).
-- A change to the workflow: the agent opens pull requests, and he merges them and deletes the branches.
+- A change to the workflow: the agent opens pull requests, and I merge them and delete the branches.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - The suite, the page hook it drives, the results writer and the CI job.
 - The planner interview guide draft (its own pull request).
@@ -1671,12 +1686,12 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - A developer harness page to run all of this in a real browser. It is not a designed screen and says so.
 - First browser measurements in `docs/perf.md`: a full import of one file takes about 0.4s at 100K, 1.4s at 350K and 4.0s at 1M, with no long tasks on the main thread.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The workflow for the build: finish a step, open a pull request, squash and merge when checks pass, delete the branch, move on.
 - The requirements this implements, from the original spec: streaming import in a worker, progress in rows and bytes, transferable buffers, a browser cache keyed by file hash.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All code and tests in this entry, and the harness.
 - One departure from the spec, made without asking: the file is read twice on a cache miss (hash first, then parse), because a single pass cannot know the hash in time to skip the parse.
@@ -1695,12 +1710,12 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 - `tools/gen-xer`: the command line wrapper. The 1K rail pair is committed; 100K, 350K and 1M generate locally.
 - 68 unit tests in total. The generated files parse with no warnings at every size.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The generator's brief in the original spec: paired updates, `expected.json`, sectors, sizes, determinism, and a scripted slip on a known driving chain.
 - To install the GitHub CLI and enable pnpm, and to continue phase 1.
 
-**The agent (Claude) generated**
+**The agent generated**
 
 - All of the code and tests in this entry.
 - The scheduling conventions in D17, chosen without asking. They decide what the engine's CPM will be held to, so they are worth a read.
@@ -1724,19 +1739,19 @@ Findings 5 to 8 of [the design review](design/reviews/2026-11-29-design-review.m
 
 **Built**
 
-- The spec: `CLAUDE.md` as a short entry point, with the detail in `docs/spec/`.
+- The spec: `AGENTS.md` as a short entry point, with the detail in `docs/spec/`.
 - The monorepo: pnpm workspaces, strict TypeScript, ESLint, Prettier, Vitest, a GitHub Actions workflow, and a placeholder web app that only proves the build.
 - `packages/xer`: wall-clock date arithmetic, growable column builders and a shared string table, a reader for P6 calendar data, and a streaming parser that produces the columnar `ScheduleData`. 40 unit tests, including chunked input, windows-1252 text, a zero-copy transfer, the unclean-file cases from the spec, and a small fuzz test.
 
-**Usman decided or designed**
+**I decided or designed**
 
 - The product idea, its scope and the original spec: the workflow, the columnar data model, workers, performance budgets, the design system for agents, and the phases.
 - To keep the full scope when offered a smaller one.
 - To accept the proposed visual identity (D16) as written.
 
-**The agent (Claude) generated**
+**The agent generated**
 
-- The production additions to the spec (persistence, security and privacy, import robustness, deployment, the agent tool loop, evals) and the split into linked files. Usman reviewed and accepted them.
+- The production additions to the spec (persistence, security and privacy, import robustness, deployment, the agent tool loop, evals) and the split into linked files. I reviewed and accepted them.
 - The design spec (`docs/spec/design.md`), including the visual identity proposal. No alternatives were explored before it was accepted.
 - All of the code and tests in this entry, and decisions D1 and D13 as written up.
 - Engineering choices made without asking, recorded in D1 and D13: a fixed epoch, one `NONE` marker, extra planned-date columns, structured import warnings, and leaving `noUncheckedIndexedAccess` off.

@@ -26,11 +26,11 @@ Things the mock made visible:
 
 ## Decision
 
-**Option C, only the difference, with the previous bar drawn in full for the selected activity.** Chosen by Usman on 11 November 2026 ("C, your pick"), on Claude's recommendation and without reasons of his own. The reasoning is Claude's: C fits the identity, since colour appears only where a date moved and a warm mark always means late; and it is the only option that keeps a one-day move visible at month zoom. Drawing the old bar for the one selected row gives the exact previous dates on demand without adding noise to every other row.
+**Option C, only the difference, with the previous bar drawn in full for the selected activity.** Chosen by me on 11 November 2026 ("C, your pick"), on the agent's recommendation and without reasons of my own. The reasoning is the agent's: C fits the identity, since colour appears only where a date moved and a warm mark always means late; and it is the only option that keeps a one-day move visible at month zoom. Drawing the old bar for the one selected row gives the exact previous dates on demand without adding noise to every other row.
 
 A was rejected for doubling the marks on activities that did not move. B was rejected because a duration that grows with the start unchanged is hidden behind the bar.
 
-Still open, and Usman's: how a new activity is marked on the chart (nothing marks it in this version; the grid's "What changed" column says Added), and the colour of an ordinary bar (a dark neutral, as drawn).
+Still open, and mine: how a new activity is marked on the chart (nothing marks it in this version; the grid's "What changed" column says Added), and the colour of an ordinary bar (a dark neutral, as drawn).
 
 ## What changed
 

@@ -1,6 +1,6 @@
 # Design system (`packages/ui`)
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 ## Tokens (CSS custom properties, defined once in `tokens.css`)
@@ -62,4 +62,4 @@ Run with `pnpm storybook`; built by `pnpm build:storybook`, which is part of `pn
 Deployed publicly with the app. As well as component stories it carries written pages (principles, identity, the slip colour scale, density, states, content, do and do not per component, canvas primitives). The list and the reasoning are in [design.md](design.md). The do and do not examples are the same ones used in `AGENTS.md`.
 
 ## Agent comparison experiment
-`docs/agent-experiment/`: three UI tasks (for example "add a Constraint column", "build a panel listing new relationships", "add an empty state to the Health panel"). Run each with Claude Code **without** `AGENTS.md` and the lint rules, then **with** them. Commit both outputs, screenshots, and how many check failures each produced. This is a headline item in the case study. First run and results: [docs/agent-experiment/README.md](../agent-experiment/README.md).
+`docs/agent-experiment/`: three UI tasks (for example "add a Constraint column", "build a panel listing new relationships", "add an empty state to the Health panel"). Run each with a coding agent **without** `AGENTS.md` and the lint rules, then **with** them. Commit both outputs, screenshots, and how many check failures each produced. This is a headline item in the case study. First run and results: [docs/agent-experiment/README.md](../agent-experiment/README.md).

@@ -1,6 +1,6 @@
 # Build phases
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 Work in this order. Do not start a phase until the previous phase's definition of done passes. **The app is deployed from the end of week 1 and stays deployed**, so there is always a working link, and deployment problems (headers, workers, storage) surface early rather than in week 4.

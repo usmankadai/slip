@@ -1,6 +1,6 @@
 # Real-world files and import robustness
 
-Part of the Slip spec. Start at [CLAUDE.md](../../CLAUDE.md).
+Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 
 
 Synthetic files are clean. Real exports are not. The import must never crash, hang or silently produce wrong numbers. Every case below has a fixture in `fixtures/malformed/` or `fixtures/real/` and a test.

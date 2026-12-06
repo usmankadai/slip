@@ -24,13 +24,13 @@ Things the drawing made visible:
 - The trace is the awkward case for A and C; B handles it naturally as one more step on the path.
 - Ask fits best as the bar's last button. It should not be the only filled button if Finish update is on the bar too, so in B it is plain.
 
-## Recommendation (Claude's)
+## Recommendation (the agent's)
 
 **A**, with the trace shown as a short path under the bar only when one is open. Planners move between the summary, the changes and health back and forth while they review, and A makes each of those one click and always visible; the flow's order matters less than reaching any screen at once. Finish update can keep some weight as the last tab.
 
 ## Decision
 
-**Option A**, chosen by Usman on 29 November 2026 ("A, screens as tabs"). He accepted the recommendation, so the reasons are Claude's: planners move between the summary, the changes and health back and forth while they review, and A makes each of those one click and always in view.
+**Option A**, chosen by me on 29 November 2026 ("A, screens as tabs"). I accepted the recommendation, so the reasons are the agent's: planners move between the summary, the changes and health back and forth while they review, and A makes each of those one click and always in view.
 
 ## What changed
 

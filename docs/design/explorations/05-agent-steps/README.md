@@ -26,7 +26,7 @@ Things the mock made visible:
 
 ## Decision
 
-**Option A, steps folded into one line; unverified codes marked in place.** Chosen by Usman on 14 November 2026 ("A, steps folded"), on Claude's recommendation and without reasons of his own. The reasoning is Claude's: only activity codes can be checked against the data mechanically, so A marks only what can honestly be checked, where it is written; B and C imply a sentence-by-sentence matching the screen cannot verify.
+**Option A, steps folded into one line; unverified codes marked in place.** Chosen by me on 14 November 2026 ("A, steps folded"), on the agent's recommendation and without reasons of my own. The reasoning is the agent's: only activity codes can be checked against the data mechanically, so A marks only what can honestly be checked, where it is written; B and C imply a sentence-by-sentence matching the screen cannot verify.
 
 Built as drawn, with one addition: under an answer with unverified codes, a line says how many there were and why they are marked.
 

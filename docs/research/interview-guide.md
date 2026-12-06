@@ -1,6 +1,6 @@
 # Planner interview guide
 
-A draft for Usman to edit before the first call. The aim is to learn how planners review a schedule update today, so Slip is designed around what they do and not around what we assume. Rules for using what is learned are in [docs/spec/design.md](../spec/design.md).
+A draft for me to edit before the first call. The aim is to learn how planners review a schedule update today, so Slip is designed around what they do and not around what we assume. Rules for using what is learned are in [docs/spec/design.md](../spec/design.md).
 
 ## Who to talk to
 

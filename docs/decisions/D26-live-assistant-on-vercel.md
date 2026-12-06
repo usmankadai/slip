@@ -4,7 +4,7 @@ Date: 15 November 2026. Status: accepted.
 
 ## Context
 
-The agent server (`apps/api`, D20) and the panel (D22) existed, but the public site could only give scripted answers. Usman chose, on 15 November 2026, to run the live assistant on the public site with limits; to store the limits in Upstash Redis; to set the key and other server settings on Vercel himself; and to allow a few paid test questions.
+The agent server (`apps/api`, D20) and the panel (D22) existed, but the public site could only give scripted answers. I chose, on 15 November 2026, to run the live assistant on the public site with limits; to store the limits in Upstash Redis; to set the key and other server settings on Vercel myself; and to allow a few paid test questions.
 
 ## Decision
 

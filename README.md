@@ -134,11 +134,11 @@ Set a spending limit on the API key in the Anthropic console. The server limits 
 
 ## Who did what
 
-Usman decided the product, its scope and the spec, and chose every screen's layout from options drawn for him: thirteen design explorations, each with three or four options, in [docs/design/explorations/](docs/design/explorations/) and shown with each decision under [Design process](https://slip-design-system.usmankadai.dev/?path=/story/design-process-about--overview) in Storybook. The visual identity was accepted as first proposed, without alternatives ([D16](docs/decisions/D16-visual-identity.md)). The engineering decisions and their reasons are recorded in [docs/decisions/](docs/decisions/README.md). The journal records the split for every step, including where Usman accepted a recommendation rather than choosing for his own reasons.
+I decided the product, its scope and the spec, and chose every screen's layout from options drawn for me: thirteen design explorations, each with three or four options, in [docs/design/explorations/](docs/design/explorations/) and shown with each decision under [Design process](https://slip-design-system.usmankadai.dev/?path=/story/design-process-about--overview) in Storybook. The visual identity was accepted as first proposed, without alternatives ([D16](docs/decisions/D16-visual-identity.md)). The engineering decisions and their reasons are recorded in [docs/decisions/](docs/decisions/README.md). The journal records the split for every step, including where I accepted a recommendation rather than choosing for my own reasons.
 
 ## Where things are
 
-- [CLAUDE.md](CLAUDE.md): the rules every change follows, and a map of the spec
+- [AGENTS.md](AGENTS.md): the rules every change follows, and a map of the spec
 - [docs/spec/](docs/spec/): the detailed spec
 - [docs/decisions/](docs/decisions/README.md): decisions and their reasons
 - [docs/design/](docs/design/): low-fidelity flows and design explorations
