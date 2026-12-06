@@ -38,7 +38,7 @@ function Who({ decided, quote }: { decided: Decided; quote?: string | undefined 
   return (
     <p className={styles.who}>
       {DECIDED[decided]}
-      {quote ? <> His words when choosing: &ldquo;{quote}&rdquo;.</> : null}
+      {quote ? <> My words when choosing: &ldquo;{quote}&rdquo;.</> : null}
     </p>
   );
 }
@@ -243,18 +243,18 @@ export function OverviewPage() {
             The problem is written down first: the planner&apos;s question, and what makes it hard.
           </li>
           <li>
-            Claude draws the options, each with what it does well and what it does badly, and
+            The agent draws the options, each with what it does well and what it does badly, and
             recommends one.
           </li>
-          <li>Usman chooses. Nothing is built until he has.</li>
+          <li>I choose. Nothing is built until I have.</li>
           <li>
             The choice is recorded beside the drawing, with whose reasons it rests on, and the spec
             is updated.
           </li>
         </ol>
         <p className={styles.who}>
-          Said plainly: in {accepted} of the {decidedCount} decided explorations Usman accepted the
-          recommendation, so the reasons recorded are Claude&apos;s. Each page says which.
+          Said plainly: in {accepted} of the {decidedCount} decided explorations I accepted the
+          recommendation, so the reasons recorded are the agent&apos;s. Each page says which.
         </p>
       </section>
       <section className={styles.section} aria-labelledby="list">

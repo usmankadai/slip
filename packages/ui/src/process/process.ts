@@ -5,13 +5,13 @@
 
 /** Whose reasons the decision rests on. */
 export type Decided =
-  /** Usman chose, and the reasons recorded are his. */
+  /** I chose, and the reasons recorded are mine. */
   | 'own'
-  /** Usman chose an option, without giving reasons; the reasons recorded are Claude's. */
+  /** I chose an option, without giving reasons; the reasons recorded are the agent's. */
   | 'chose'
-  /** Usman accepted Claude's recommendation; the reasons recorded are Claude's. */
+  /** I accepted the agent's recommendation; the reasons recorded are the agent's. */
   | 'accepted'
-  /** Not decided yet: the options are drawn and wait for Usman. */
+  /** Not decided yet: the options are drawn and wait for me. */
   | 'waiting';
 
 export interface Option {
@@ -36,7 +36,7 @@ export interface Exploration {
   chosen: string[];
   decision: string;
   decided: Decided;
-  /** Usman's words when he chose, if recorded. */
+  /** My words when I chose, if recorded. */
   quote?: string;
   why: string[];
   /** Stories that show what was built from it. */
@@ -614,13 +614,13 @@ export const LAYOUTS: Layout[] = [
 ];
 
 export const DECIDED: Record<Decided, string> = {
-  own: 'Chosen by Usman, for his own reasons.',
+  own: 'Chosen by me, for my own reasons.',
   chose:
-    "Chosen by Usman. He gave no reasons, so the reasons below are Claude's, and he has not yet put them in his own words.",
+    "Chosen by me. I gave no reasons, so the reasons below are the agent's, and I have not yet put them in my own words.",
   accepted:
-    "Usman accepted Claude's recommendation. The reasons below are Claude's, which he accepted.",
+    "I accepted the agent's recommendation. The reasons below are the agent's, which I accepted.",
   waiting:
-    "Not decided yet. The options wait for Usman; the reasons below are Claude's, for its recommendation.",
+    "Not decided yet. The options wait for me; the reasons below are the agent's, for its recommendation.",
 };
 
 /** Where the drawings are served in Storybook (staticDirs in .storybook/main.ts). */
