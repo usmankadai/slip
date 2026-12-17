@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Dialog } from '@slip/ui';
+import { monitoringEnabled } from '../monitoring/report.ts';
 import { WhereDataGoes } from '../features/dataflow/WhereDataGoes.tsx';
 import { OPEN_DATA_FLOW } from '../features/dataflow/flows.ts';
 import { useAssistantMode } from '../features/agent/mode.ts';
@@ -45,7 +46,7 @@ export function Footer() {
         <span className={styles.build}>Local build</span>
       )}
       <Dialog open={dataFlow} onClose={() => setDataFlow(false)} title="Where your data goes">
-        <WhereDataGoes mode={mode} />
+        <WhereDataGoes mode={mode} monitoring={monitoringEnabled()} />
       </Dialog>
     </footer>
   );

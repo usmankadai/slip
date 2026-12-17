@@ -19,7 +19,14 @@ function Answer({ text }: { text: string }) {
  * Where your data goes (exploration 09, option B): the table from the security spec, and what
  * holds it true. Its content is fixed in the bundle, so it has no loading, empty or error state.
  */
-export function WhereDataGoes({ mode }: { mode: AssistantMode }) {
+export function WhereDataGoes({
+  mode,
+  monitoring = false,
+}: {
+  mode: AssistantMode;
+  /** Whether this build reports errors (VITE_SENTRY_DSN is set). */
+  monitoring?: boolean;
+}) {
   return (
     <div className={styles.panel}>
       <p className={styles.lead}>{leadSentence(mode)}</p>
@@ -41,6 +48,9 @@ export function WhereDataGoes({ mode }: { mode: AssistantMode }) {
                   {flow.data}
                   {flow.liveOnly && mode === 'scripted' ? (
                     <span className={styles.note}>Live mode is not on this site.</span>
+                  ) : null}
+                  {flow.monitoringOnly && !monitoring ? (
+                    <span className={styles.note}>Error reporting is not on for this site.</span>
                   ) : null}
                 </th>
                 <Answer text={flow.stays} />
@@ -68,6 +78,13 @@ export function WhereDataGoes({ mode }: { mode: AssistantMode }) {
             page and run in this browser.
           </li>
         )}
+        {monitoring ? (
+          <li>
+            Error reports go through Slip&apos;s own server to Sentry, so the page still connects
+            only to itself. They are cleaned in this browser first, keeping only the error, where it
+            happened and the browser; the server passes on nothing else, and not your IP address.
+          </li>
+        ) : null}
         <li>
           Like any website, the host (Vercel) sees requests for the page and its files, with your IP
           address and the page address. The address names the two files by a short id made from

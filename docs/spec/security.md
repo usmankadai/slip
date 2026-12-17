@@ -12,11 +12,11 @@ Planlab sells to organisations that ask where their data goes. Slip should be ab
 | Edits, the activity log and the narrative | Yes | Never | Never |
 | Questions to the assistant, live mode | Yes | In transit, not stored | Yes |
 | Rows the assistant asks for, live mode: activity codes and dates, and names unless you turn them off | Yes | In transit, not stored | Yes |
-| Anything, scripted mode | Yes | Never | Never |
+| Anything about the schedule, scripted mode | Yes | Never | Never |
 | The page address: the two files' short ids, at most three activity codes, and how the grid is set out | Yes | With each page load, as for any website; not stored by Slip | Never |
-| Error reports | Not collected yet | Never | Never |
+| Error reports: what failed, where in Slip's code, the browser and the page address without its query. Never schedule content | Not kept | In transit to Sentry, not stored | Never |
 
-When error reporting is added (Sentry, with the scrubber), its row becomes: scrubbed events go to Sentry, never to Anthropic. The in-app panel and `docs/data-flow.md` print this same table from `apps/web/src/features/dataflow/flows.ts`; a test fails if they differ.
+Error reports are sent only when the build sets `VITE_SENTRY_DSN`. They are scrubbed in the browser and go through Slip's server to Sentry, never to Anthropic ([D29](../decisions/D29-error-reports-through-slips-server.md)). The in-app panel and `docs/data-flow.md` print this same table from `apps/web/src/features/dataflow/flows.ts`; a test fails if they differ.
 
 Do not write "the schedule never leaves the browser" anywhere without the live-mode qualification. The accurate claim is: the files are never uploaded, and in live mode only the rows the agent asks for are sent to answer the question.
 
@@ -24,7 +24,7 @@ Do not write "the schedule never leaves the browser" anywhere without the live-m
 - A setting, "Send activity names to the assistant", defaults to on. When off, tool results replace names with codes only and the agent is told names are withheld. Built on 17 November 2026 as a switch under the question box in live mode; changing it starts a new conversation so earlier rows are not resent ([D27](../decisions/D27-withholding-activity-names.md)).
 
 ## Application security
-- **Headers:** a strict Content Security Policy with no inline scripts or styles (`default-src 'self'`; `script-src 'self'`; `style-src 'self'`; `worker-src 'self'`; `connect-src 'self'` plus the Sentry ingest host only when configured; `frame-ancestors 'none'`; `object-src 'none'`), plus `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. One shared list is used by the preview server (so Playwright runs under it) and by production; a unit test fails if they differ. An e2e test asserts there are no CSP violations during the main workflow, including workers and the MSW service worker.
+- **Headers:** a strict Content Security Policy with no inline scripts or styles (`default-src 'self'`; `script-src 'self'`; `style-src 'self'`; `worker-src 'self'`; `connect-src 'self'`, with error reports sent through Slip's own server rather than to Sentry's host ([D29](../decisions/D29-error-reports-through-slips-server.md)); `frame-ancestors 'none'`; `object-src 'none'`), plus `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. One shared list is used by the preview server (so Playwright runs under it) and by production; a unit test fails if they differ. An e2e test asserts there are no CSP violations during the main workflow, including workers and the MSW service worker.
 - **Secrets:** `ANTHROPIC_API_KEY`, the Redis token and any other secret are server-only and never `VITE_`-prefixed. `pnpm check:secrets` fails the build if the bundle contains a key pattern or a secret's variable name. `.env` is gitignored; `.env.example` lists every variable with a comment.
 - **Untrusted file content:** everything from an XER is rendered as text. Never use `dangerouslySetInnerHTML` with schedule or model content. Agent text is rendered through a small allow-list Markdown renderer (no raw HTML, no images, links shown but not auto-fetched).
 - **Exports:** CSV cells that start with `=`, `+`, `-` or `@` are prefixed with a single quote to prevent formula injection. PDF and Markdown exports escape content.

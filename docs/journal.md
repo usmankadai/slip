@@ -2,6 +2,30 @@
 
 What was built, what I decided or designed, and what an agent generated. Newest first.
 
+## 17 December 2026: error reporting
+
+**Done**
+
+- **Sentry, off until a DSN is set.** `@sentry/browser` (pinned to 11.23.0) loads after the page has loaded, as its own chunk, and only in a build with `VITE_SENTRY_DSN`. Every kind of data collection is off, and so are tracing, sessions, replay and console capture.
+- **A scrubber that keeps only what is safe** (`apps/web/src/monitoring/scrub.ts`, ported from switchboard): the error, where in the code, the browser, Slip's tags and the page address without its query. Quoted text is removed from messages. Its tests put an activity name in every field an event can carry and check none survives.
+- **Reports go through Slip's own server.** `POST /api/monitor` forwards only error events, only to the configured project, without the visitor's headers or IP address. The Content Security Policy stays `connect-src 'self'` (D29).
+- **Worker errors keep their stack.** An unexpected error in the parse, engine or generate worker now comes back to the main thread with its name, message and stack, and is reported with the worker's name. Errors React cannot recover from are reported too.
+- "Where your data goes" has the error report row, in the panel, `docs/data-flow.md` and the security spec; the panel says when error reporting is not on for the site.
+
+**I decided or designed**
+
+- To build error reporting now.
+
+**The agent generated**
+
+- The code, the tests and D29, including two departures from the spec: reports go through Slip's server rather than adding Sentry's host to the security policy, and real-user timings are not sent.
+- The wording of the error report row and the new line under "How this is held to", and "Anything about the schedule, scripted mode" in place of "Anything, scripted mode", since error reports now leave the browser in scripted mode too.
+
+**Still open**
+
+- The wording above needs my approval.
+- Error reporting is off until I create a Sentry project, set `VITE_SENTRY_DSN` on Vercel and turn on "Prevent storing of IP addresses" in Sentry.
+
 ## 6 December 2026: AGENTS.md and a docs tidy
 
 **Done**

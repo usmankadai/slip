@@ -8,7 +8,7 @@ Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 - **Preview:** every pull request gets a Vercel preview deploy in scripted mode.
 - **Production:** `main` deploys automatically after CI passes. Live mode is switched on by environment variables only.
 - All configuration is by environment variable, documented in `.env.example`. Missing optional variables (key, Redis, Sentry) switch the feature off cleanly; they never crash start-up.
-- `GET /health` on the API returns the build commit and which optional features are configured (booleans only, no values).
+- `GET /health` on the API returns the build commit and which optional features are configured (booleans only, no values): `live`, `sharedLimits` and `monitoring`.
 - The footer of the app shows the build commit and links to the repository, `docs/perf.md` and the case study.
 
 ## What is deployed today
@@ -38,9 +38,10 @@ Every job runs without secrets. A newer push cancels the older run. Jobs:
 `pnpm check` runs the same things locally. Branch protection on `main` requires all jobs.
 
 ## Monitoring
-- **Sentry** only when `VITE_SENTRY_DSN` is set, loaded by dynamic import after first paint. All default data collection (request bodies, headers, cookies, query strings) is off. A scrubber (port switchboard's) runs on every event and breadcrumb and removes query strings and anything that could be schedule content; error messages in `packages/xer` and `packages/engine` are written to contain indices and counts, never names. Worker errors are forwarded to the main thread and reported with the worker's name.
+- **Sentry** only when `VITE_SENTRY_DSN` is set, loaded by dynamic import after the page's `load` event. All data collection (user details, request bodies, headers, cookies, query strings) is off, and so are tracing, sessions, replay and console capture. A scrubber (ported from switchboard) runs on every event and breadcrumb and keeps only what is known to be safe: the error, where in the code, the browser, Slip's tags and the page address without its query. Error messages in `packages/xer` and `packages/engine` are written to contain indices and counts, never names. Unexpected worker errors are forwarded to the main thread with their stack and reported with the worker's name. Reports go through `POST /api/monitor` on Slip's own origin, which forwards only error events to the configured project ([D29](../decisions/D29-error-reports-through-slips-server.md)).
+- **To switch it on:** create a Sentry project, set `VITE_SENTRY_DSN` in the Vercel project, and turn on "Prevent storing of IP addresses" in the Sentry project's security settings.
 - **Server logs:** one JSON line per request: route, status, duration, model call count, input, output and cache-read token counts, rate-limit outcome. No content.
-- **Real-user performance:** import, CPM and diff timings and the activity count bucket (100K, 350K, 1M) are recorded locally and shown in the HUD. They are sent nowhere unless Sentry is on, and then only as numbers.
+- **Real-user performance:** import, CPM and diff timings and the activity count bucket (100K, 350K, 1M) are recorded locally and shown in the HUD. They are not sent, with Sentry on or off: performance tracing is off ([D29](../decisions/D29-error-reports-through-slips-server.md)).
 
 ## Release
 - Semantic version in the root `package.json`, a `CHANGELOG.md` updated per phase, and a git tag when a phase's definition of done passes.

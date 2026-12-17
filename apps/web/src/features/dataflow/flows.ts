@@ -15,6 +15,8 @@ export interface Flow {
   anthropic: string;
   /** Applies only when the assistant is live. */
   liveOnly?: boolean;
+  /** Applies only when error reporting is switched on for the build (VITE_SENTRY_DSN). */
+  monitoringOnly?: boolean;
 }
 
 export const FLOW_HEADINGS = [
@@ -46,14 +48,25 @@ export const FLOWS: readonly Flow[] = [
     anthropic: 'Yes',
     liveOnly: true,
   },
-  { data: 'Anything, scripted mode', stays: 'Yes', server: 'Never', anthropic: 'Never' },
+  {
+    data: 'Anything about the schedule, scripted mode',
+    stays: 'Yes',
+    server: 'Never',
+    anthropic: 'Never',
+  },
   {
     data: "The page address: the two files' short ids, at most three activity codes, and how the grid is set out",
     stays: 'Yes',
     server: 'With each page load, as for any website; not stored by Slip',
     anthropic: 'Never',
   },
-  { data: 'Error reports', stays: 'Not collected yet', server: 'Never', anthropic: 'Never' },
+  {
+    data: "Error reports: what failed, where in Slip's code, the browser and the page address without its query. Never schedule content",
+    stays: 'Not kept',
+    server: 'In transit to Sentry, not stored',
+    anthropic: 'Never',
+    monitoringOnly: true,
+  },
 ];
 
 /** The rows as plain cells, headings first, for comparing with a Markdown table. */
