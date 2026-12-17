@@ -103,14 +103,31 @@ describe('RequestQueue', () => {
       code: 'not-loaded',
       message: 'Update A is not loaded.',
     });
-    // An unexpected error is not passed on word for word.
-    expect(replies[1]).toEqual({
+    // An unexpected error's message is not shown as it is; it travels apart, for error reporting.
+    expect(replies[1]).toMatchObject({
       requestId: 2,
       ok: false,
       code: 'failed',
       message: 'The request failed.',
+      detail: { name: 'Error', message: 'secret internal detail' },
     });
+    expect(replies[0]).not.toHaveProperty('detail');
     expect(replies[2]).toEqual({ requestId: 3, ok: true, result: 'fine' });
     expect(queue.pending).toBe(0);
+  });
+
+  it('reports the cause of a failed job, not the wrapper', () => {
+    const { queue, replies, drain } = setup(() => {
+      throw new EngineError('failed', 'The engine could not complete the request.', {
+        cause: new TypeError('x is undefined'),
+      });
+    });
+    queue.push({ requestId: 1, request: 'any' });
+    drain();
+    expect(replies[0]).toMatchObject({
+      code: 'failed',
+      message: 'The engine could not complete the request.',
+      detail: { name: 'TypeError', message: 'x is undefined' },
+    });
   });
 });

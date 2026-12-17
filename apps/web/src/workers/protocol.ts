@@ -1,5 +1,6 @@
 /** Messages between the main thread and the import and generate workers. */
 import type { Expected, GenOptions } from '@slip/gen';
+import type { ErrorDetail } from '@slip/engine';
 import type { ScheduleData, XerErrorCode } from '@slip/xer';
 
 export type ImportPhase = 'hashing' | 'parsing' | 'caching';
@@ -34,10 +35,11 @@ export type ImportResponse =
       cached: boolean;
       timings: ImportTimings;
     }
-  | { type: 'error'; code: ImportErrorCode; message: string };
+  /** `detail` is set only for an unexpected error, for error reporting. */
+  | { type: 'error'; code: ImportErrorCode; message: string; detail?: ErrorDetail };
 
 export type GenerateRequest = { type: 'generate'; options: GenOptions };
 
 export type GenerateResponse =
   | { type: 'done'; update01: Blob; update02: Blob; expected: Expected; generateMs: number }
-  | { type: 'error'; message: string };
+  | { type: 'error'; message: string; detail?: ErrorDetail };

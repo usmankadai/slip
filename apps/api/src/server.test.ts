@@ -73,6 +73,8 @@ function harness(
     now: () => clock.now,
     appOrigin: ORIGIN,
     commit: 'abc1234',
+    sentryDsn: undefined,
+    fetch: () => Promise.reject(new Error('no network in tests')),
     ...overrides,
   };
   return { deps, logs, requests, clock };
@@ -537,7 +539,12 @@ describe('origin and other routes', () => {
   it('reports health as true or false, never values', async () => {
     const h = harness();
     const response = await createApp(h.deps).request('/health');
-    expect(await response.json()).toEqual({ commit: 'abc1234', live: true, sharedLimits: false });
+    expect(await response.json()).toEqual({
+      commit: 'abc1234',
+      live: true,
+      sharedLimits: false,
+      monitoring: false,
+    });
     expect((await createApp(h.deps).request('/nope')).status).toBe(404);
     expect((await createApp(h.deps).request('/agent/chat')).status).toBe(404);
   });

@@ -4,8 +4,12 @@ import { SECURITY_HEADERS } from '../../config/securityHeaders.ts';
 
 export default defineConfig({
   plugins: [react()],
-  // Vercel sets the commit when it builds. Locally it is empty and the footer says so.
-  define: { __BUILD_COMMIT__: JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA ?? '') },
+  // Vercel sets the commit and environment when it builds. Locally the commit is empty and the
+  // footer says so; error reports name the environment so previews are told apart from production.
+  define: {
+    __BUILD_COMMIT__: JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA ?? ''),
+    __BUILD_ENV__: JSON.stringify(process.env.VERCEL_ENV ?? 'development'),
+  },
   worker: { format: 'es' },
   // Never inline an asset as a data: URI. The small font subsets would otherwise be
   // inlined, and the Content Security Policy only allows fonts from our own origin.

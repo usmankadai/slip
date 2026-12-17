@@ -13,7 +13,7 @@ Part of the Slip spec. Start at [AGENTS.md](../../AGENTS.md).
 - **Mocking:** MSW serves the scripted agent mode in the browser and the API in tests
 - **Testing:** Vitest (unit), Playwright (e2e, visual regression, performance), `@axe-core/playwright` (accessibility)
 - **Design system:** Storybook, CSS custom properties for tokens, CSS Modules for component styles
-- **Monitoring:** Sentry, off unless a DSN is set, loaded with a dynamic import, with a scrubber ([deployment](deployment.md))
+- **Monitoring:** Sentry (`@sentry/browser`), off unless a DSN is set, loaded with a dynamic import, with a scrubber, reporting through Slip's own server ([deployment](deployment.md), [D29](../decisions/D29-error-reports-through-slips-server.md))
 - **Lint and format:** ESLint (flat config) with custom rules in `tools/eslint-plugin-slip`, Prettier
 - **Hosting:** Vercel: the web app as a static build, `apps/api` as a function. Preview deploy for every pull request.
 

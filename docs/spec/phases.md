@@ -41,7 +41,7 @@ Work in this order. Do not start a phase until the previous phase's definition o
 - Scripted mode over MSW; data flow panel and first-use notice
 - Evals: question set, replay in CI, one live run with the report committed
 - `packages/ui/AGENTS.md`, component contracts, custom lint rules, visual and axe suites, perf budgets in CI
-- Sentry with the scrubber
+- Sentry with the scrubber (built 17 December 2026, [D29](../decisions/D29-error-reports-through-slips-server.md); on once the DSN is set)
 - Agent comparison experiment
 - Case study and demo recording
 

@@ -19,3 +19,5 @@ type Story = StoryObj<typeof WhereDataGoes>;
 export const Scripted: Story = { args: { mode: 'scripted' } };
 /** Once the live assistant is connected. */
 export const Live: Story = { args: { mode: 'live' } };
+/** A build with error reporting switched on. */
+export const WithErrorReporting: Story = { args: { mode: 'live', monitoring: true } };

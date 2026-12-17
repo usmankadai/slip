@@ -17,9 +17,30 @@ export interface Envelope<Request> {
   supersedes?: string;
 }
 
+/**
+ * What went wrong inside a job that failed unexpectedly, for error reporting on the main thread.
+ * The message is passed as it is; the reporter scrubs it before anything leaves the browser.
+ */
+export interface ErrorDetail {
+  name: string;
+  message: string;
+  stack?: string;
+}
+
+/** The detail of an unexpected error: its cause if it has one, else the error itself. */
+export function errorDetail(error: unknown): ErrorDetail | undefined {
+  const inner = error instanceof Error && error.cause !== undefined ? error.cause : error;
+  if (!(inner instanceof Error)) return undefined;
+  return {
+    name: inner.name,
+    message: inner.message,
+    ...(inner.stack === undefined ? {} : { stack: inner.stack }),
+  };
+}
+
 export type Outcome<Result> =
   | { requestId: number; ok: true; result: Result }
-  | { requestId: number; ok: false; code: string; message: string };
+  | { requestId: number; ok: false; code: string; message: string; detail?: ErrorDetail };
 
 export class RequestQueue<Request, Result> {
   private waiting: Envelope<Request>[] = [];
@@ -87,14 +108,17 @@ export class RequestQueue<Request, Result> {
           });
         } catch (error) {
           const known = error as { code?: unknown; message?: unknown };
+          const code = typeof known?.code === 'string' ? known.code : 'failed';
+          const detail = code === 'failed' ? errorDetail(error) : undefined;
           this.reply({
             requestId: envelope.requestId,
             ok: false,
-            code: typeof known?.code === 'string' ? known.code : 'failed',
+            code,
             message:
               typeof known?.message === 'string' && typeof known?.code === 'string'
                 ? known.message
                 : 'The request failed.',
+            ...(detail === undefined ? {} : { detail }),
           });
         }
       }

@@ -44,5 +44,8 @@ export function depsFromEnv(env: Env, write: (line: string) => void = console.lo
     now: () => Date.now(),
     appOrigin: env.APP_ORIGIN,
     commit: env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? env.COMMIT ?? 'dev',
+    // The same setting the browser build reads: one DSN, so the two cannot disagree.
+    sentryDsn: env.VITE_SENTRY_DSN || undefined,
+    fetch: (input, init) => fetch(input, init),
   };
 }

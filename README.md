@@ -71,7 +71,6 @@ The full table, with what holds it true, is in the app under "Where your data go
 - **Checked against real P6 exports, but small and unprogressed ones.** On 142 public P6 exports whose stored dates are current, Slip's dates match P6's to the minute (9,336 activities); one more file's stored dates are out of date ([D28](docs/decisions/D28-cpm-against-real-p6-exports.md)). None of these files has progress, constraints or holidays inside its dates, and the largest has 92 activities.
 - **No export back to XER.** The narrative exports as Markdown or PDF. The PDF uses Windows Latin fonts, so names in other scripts print as a question mark; the Markdown keeps them.
 - **Designed for desktop.** Every screen also works on a tablet and a phone, but the Gantt needs about 1,040px of room and steps aside below that. Measured in Chromium only.
-- **Not built yet:** error reporting.
 
 ## How it is built
 

@@ -7,6 +7,7 @@
  * Reading the file twice costs about a second at 1M activities and saves the
  * whole parse on every later open of the same file.
  */
+import { errorDetail } from '@slip/engine';
 import { Sha256, XerError, XerParser, decode, encode } from '@slip/xer';
 import { readCached, writeCached } from '../storage/scheduleCache.ts';
 import type { ImportErrorCode, ImportPhase, ImportRequest, ImportResponse } from './protocol.ts';
@@ -148,6 +149,7 @@ self.onmessage = (event: MessageEvent<ImportRequest>) => {
       code = 'out-of-memory';
       message = 'There was not enough memory to import this file. Closing other tabs may help.';
     }
-    send({ type: 'error', code, message });
+    const detail = code === 'failed' ? errorDetail(error) : undefined;
+    send({ type: 'error', code, message, ...(detail === undefined ? {} : { detail }) });
   });
 };
