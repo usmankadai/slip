@@ -1,14 +1,18 @@
 /**
- * The agent server: two routes on Hono. Everything it needs from outside
+ * The agent server: three routes on Hono (the assistant, health and error reports). Everything it needs from outside
  * is in `deps`, so tests build the same app with fakes.
  */
 import { Hono } from 'hono';
 import { handleChat, type ChatDeps } from './handleChat.ts';
+import { handleMonitor } from './monitor.ts';
 
 export interface AppDeps extends ChatDeps {
   /** The one origin allowed to call the API from a browser, for example "https://slip.example". */
   appOrigin: string | undefined;
   commit: string;
+  /** The browser's Sentry DSN. Error reports are passed on only to it; unset turns /monitor off. */
+  sentryDsn: string | undefined;
+  fetch: typeof fetch;
 }
 
 const CORS_HEADERS = {
@@ -44,6 +48,9 @@ export function createApp(deps: AppDeps): Hono {
   });
 
   app.post('/agent/chat', (c) => handleChat(c.req.raw, deps));
+  app.post('/monitor', (c) =>
+    handleMonitor(c.req.raw, { dsn: deps.sentryDsn, fetch: deps.fetch, log: deps.log }),
+  );
 
   // Says which optional parts are configured, as true or false, never their values.
   app.get('/health', (c) =>
@@ -52,6 +59,7 @@ export function createApp(deps: AppDeps): Hono {
         commit: deps.commit,
         live: deps.env.live && Boolean(deps.env.apiKey) && Boolean(deps.env.model),
         sharedLimits: deps.guards.shared,
+        monitoring: Boolean(deps.sentryDsn),
       },
       200,
       { 'Cache-Control': 'no-store' },
