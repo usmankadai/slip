@@ -2,6 +2,29 @@
 
 What was built, what I decided or designed, and what an agent generated. Newest first.
 
+## 17 December 2026: readable stack traces in Sentry
+
+**Done**
+
+- **Source maps go to Sentry, never to the site.** Production builds with a Sentry auth token write hidden source maps, upload them with `@sentry/vite-plugin` (pinned to 11.23.0) and remove them from the output. Every other build is unchanged (D30).
+- **Workers included.** Each built file carries a debug ID that ties it to its map. A worker sends its IDs with the detail of an unexpected error, and the main thread adds them before reporting, so worker stacks are readable too.
+- **The scrubber keeps the debug IDs** (`debug_meta`), limited to each file's address and ID.
+- **Guards.** `pnpm check:secrets` now also fails on a Sentry token, the token's variable name, a `.map` file or a `sourceMappingURL` in the output, and the Vercel build runs it.
+- Tested on a local build with the upload switched off: every file, the three workers included, had a debug ID, and no map or map link was left. The upload itself runs only on Vercel with the token.
+
+**I decided or designed**
+
+- To add source maps for readable stack traces, after seeing the first test error's minified stack.
+- Creating the Sentry token and adding it to Vercel is mine to do.
+
+**The agent generated**
+
+- The code, the tests and D30, including passing worker debug IDs to the main thread and letting `debug_meta` through the scrubber, which the upload needs to work.
+
+**Still open**
+
+- Readable stacks start once the token, org and project are set on Vercel for production and the site is redeployed. Then a test error confirms it.
+
 ## 17 December 2026: error reporting
 
 **Done**
