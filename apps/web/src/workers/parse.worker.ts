@@ -11,6 +11,7 @@ import { errorDetail } from '@slip/engine';
 import { Sha256, XerError, XerParser, decode, encode } from '@slip/xer';
 import { readCached, writeCached } from '../storage/scheduleCache.ts';
 import type { ImportErrorCode, ImportPhase, ImportRequest, ImportResponse } from './protocol.ts';
+import { withDebugIds } from './debugIds.ts';
 
 const PROGRESS_INTERVAL_MS = 100;
 
@@ -149,7 +150,7 @@ self.onmessage = (event: MessageEvent<ImportRequest>) => {
       code = 'out-of-memory';
       message = 'There was not enough memory to import this file. Closing other tabs may help.';
     }
-    const detail = code === 'failed' ? errorDetail(error) : undefined;
+    const detail = code === 'failed' ? withDebugIds(errorDetail(error)) : undefined;
     send({ type: 'error', code, message, ...(detail === undefined ? {} : { detail }) });
   });
 };

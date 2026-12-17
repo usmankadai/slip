@@ -25,6 +25,11 @@ export interface ErrorDetail {
   name: string;
   message: string;
   stack?: string;
+  /**
+   * The worker's map of debug IDs, so the main thread can match the stack to uploaded source maps.
+   * Added by the app's worker that sends the detail; the engine never sets it.
+   */
+  debugIds?: Record<string, string>;
 }
 
 /** The detail of an unexpected error: its cause if it has one, else the error itself. */

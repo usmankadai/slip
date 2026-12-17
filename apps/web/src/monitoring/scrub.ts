@@ -34,7 +34,12 @@ const EVENT_KEYS = new Set([
   'request',
   'breadcrumbs',
   'type',
+  'debug_meta',
 ]);
+
+/** A debug ID as the Sentry bundler plugin writes it: a UUID. */
+const DEBUG_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const MAX_DEBUG_IMAGES = 50;
 
 /** Contexts that describe the browser, not the user or the schedule. */
 const CONTEXT_KEYS = new Set(['browser', 'os', 'device', 'culture', 'runtime', 'trace']);
@@ -132,7 +137,35 @@ export function scrubEvent<T extends object>(event: T): T {
     out.breadcrumbs = out.breadcrumbs.map(scrubBreadcrumb).filter((crumb) => crumb !== null);
   } else delete out.breadcrumbs;
 
+  const debugMeta = scrubDebugMeta(out.debug_meta);
+  if (debugMeta) out.debug_meta = debugMeta;
+  else delete out.debug_meta;
+
   return out as T;
+}
+
+/**
+ * Which uploaded source map belongs to each of Slip's files (D30): the file's address without its
+ * query, and its debug ID. Nothing else of debug_meta is kept.
+ */
+function scrubDebugMeta(value: unknown): Json | null {
+  if (!isObject(value) || !Array.isArray(value.images)) return null;
+  const images = value.images
+    .filter(
+      (image): image is Json =>
+        isObject(image) &&
+        image.type === 'sourcemap' &&
+        typeof image.code_file === 'string' &&
+        typeof image.debug_id === 'string' &&
+        DEBUG_ID.test(image.debug_id),
+    )
+    .slice(0, MAX_DEBUG_IMAGES)
+    .map((image) => ({
+      type: 'sourcemap',
+      code_file: stripQuery(String(image.code_file)).slice(0, MAX_TEXT),
+      debug_id: image.debug_id,
+    }));
+  return images.length > 0 ? { images } : null;
 }
 
 /**

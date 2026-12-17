@@ -25,7 +25,7 @@ Do not write "the schedule never leaves the browser" anywhere without the live-m
 
 ## Application security
 - **Headers:** a strict Content Security Policy with no inline scripts or styles (`default-src 'self'`; `script-src 'self'`; `style-src 'self'`; `worker-src 'self'`; `connect-src 'self'`, with error reports sent through Slip's own server rather than to Sentry's host ([D29](../decisions/D29-error-reports-through-slips-server.md)); `frame-ancestors 'none'`; `object-src 'none'`), plus `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. One shared list is used by the preview server (so Playwright runs under it) and by production; a unit test fails if they differ. An e2e test asserts there are no CSP violations during the main workflow, including workers and the MSW service worker.
-- **Secrets:** `ANTHROPIC_API_KEY`, the Redis token and any other secret are server-only and never `VITE_`-prefixed. `pnpm check:secrets` fails the build if the bundle contains a key pattern or a secret's variable name. `.env` is gitignored; `.env.example` lists every variable with a comment.
+- **Secrets:** `ANTHROPIC_API_KEY`, the Redis token, the build-only `SENTRY_AUTH_TOKEN` and any other secret are server-only and never `VITE_`-prefixed. `pnpm check:secrets` fails the build if the bundle contains a key pattern, a secret's variable name or a source map ([D30](../decisions/D30-source-maps-for-sentry.md)). `.env` is gitignored; `.env.example` lists every variable with a comment.
 - **Untrusted file content:** everything from an XER is rendered as text. Never use `dangerouslySetInnerHTML` with schedule or model content. Agent text is rendered through a small allow-list Markdown renderer (no raw HTML, no images, links shown but not auto-fetched).
 - **Exports:** CSV cells that start with `=`, `+`, `-` or `@` are prefixed with a single quote to prevent formula injection. PDF and Markdown exports escape content.
 - **Input limits:** the import rejects files over a stated size cap (start at 2GB) and non-XER content, with a clear error ([import robustness](import-robustness.md)).
@@ -35,7 +35,7 @@ Do not write "the schedule never leaves the browser" anywhere without the live-m
 ## What is built (10 November 2026)
 
 - `config/securityHeaders.ts` is the one list of headers. `vite preview` serves it, `vercel.json` repeats it, and a unit test fails if they differ. The same test checks that the policy allows nothing inline, nothing evaluated and no wildcards.
-- `pnpm check:secrets` scans the built bundle for key patterns and the names of server-only variables. It is part of `pnpm check` and of the CI build job.
+- `pnpm check:secrets` scans the built bundle for key patterns and the names of server-only variables. It is part of `pnpm check`, of the CI build job and of the Vercel build.
 - `vercel.json` also sets the cache rules from [persistence](persistence.md): hashed assets for a year, the page itself never.
 - Checked by hand in Chromium against the release build: the import and generate workers and the browser cache all work under the policy, with no violations reported.
 - Not yet: an automated end-to-end test that fails on any policy violation (it arrives with the end-to-end suite), `pnpm audit` in CI, Dependabot, and the CSV export rule. Markdown export escapes its content (`escapeMarkdown`) and PDF export writes every string escaped ([D25](../decisions/D25-pdf-without-a-library.md)); both have tests with hostile text.

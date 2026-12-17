@@ -80,6 +80,19 @@ describe('scrubEvent', () => {
       state: { name: NAME },
     },
     extra: { row: { name: NAME } },
+    debug_meta: {
+      images: [
+        {
+          type: 'sourcemap',
+          code_file: 'https://slip.example/assets/index-abc.js?v=1',
+          debug_id: '0d2b6c1e-7a4f-4c2e-9b1d-3f5a6e7c8d90',
+          extra: NAME,
+        },
+        { type: 'sourcemap', code_file: 'https://slip.example/a.js', debug_id: NAME },
+        { type: 'macho', code_file: NAME, debug_id: '0d2b6c1e-7a4f-4c2e-9b1d-3f5a6e7c8d90' },
+      ],
+      sdk_info: { name: NAME },
+    },
     breadcrumbs: [
       { category: 'ui.click', message: `button[aria-label="${NAME}"]` },
       { category: 'console', message: NAME },
@@ -139,6 +152,23 @@ describe('scrubEvent', () => {
     expect(scrubbed.breadcrumbs).toEqual([
       { category: 'navigation', data: { from: '/', to: '/changes' } },
     ]);
+  });
+
+  it('keeps only the source map images, as file address and debug ID', () => {
+    expect(scrubbed.debug_meta).toEqual({
+      images: [
+        {
+          type: 'sourcemap',
+          code_file: 'https://slip.example/assets/index-abc.js',
+          debug_id: '0d2b6c1e-7a4f-4c2e-9b1d-3f5a6e7c8d90',
+        },
+      ],
+    });
+  });
+
+  it('drops debug_meta that holds no valid source map image', () => {
+    const bare = scrubEvent({ event_id: 'a', debug_meta: { images: [{ type: 'sourcemap' }] } });
+    expect(bare).not.toHaveProperty('debug_meta');
   });
 
   it('does not change the original event', () => {

@@ -11,6 +11,9 @@ export const FORBIDDEN: [RegExp, string][] = [
   [/sk-ant-[a-z0-9]/i, 'an Anthropic API key'],
   [/ANTHROPIC_API_KEY/, 'the name of the server-only Anthropic key variable'],
   [/UPSTASH_REDIS_REST_TOKEN/, 'the name of the server-only Redis token variable'],
+  [/sntry[su]_[A-Za-z0-9]/, 'a Sentry auth token'],
+  [/SENTRY_AUTH_TOKEN/, 'the name of the build-only Sentry token variable'],
+  [/sourceMappingURL=/, 'a link to a source map, which are uploaded to Sentry, never served (D30)'],
 ];
 
 function files(dir: string): string[] {
@@ -26,6 +29,9 @@ if (!existsSync(DIST)) {
 }
 
 const all = files(DIST);
+// Source maps go to Sentry and are removed from the build (D30); none may be served.
+const maps = all.filter((path) => path.endsWith('.map')).map((path) => `${path}: is a source map`);
+
 const problems = all
   .filter((path) => /\.(js|html|css|map|json|txt)$/.test(path))
   .flatMap((path) => {
@@ -33,7 +39,8 @@ const problems = all
     return FORBIDDEN.filter(([pattern]) => pattern.test(text)).map(
       ([, why]) => `${path}: contains ${why}`,
     );
-  });
+  })
+  .concat(maps);
 
 if (problems.length > 0) {
   console.error('Secrets check failed. The browser bundle must never contain these:');
