@@ -10,6 +10,7 @@
  * dropped rather than held, since a page in trouble should not also fill its memory.
  */
 import type { ErrorDetail } from '@slip/engine';
+import { adoptDebugIds } from '../workers/debugIds.ts';
 
 type Sentry = typeof import('@sentry/browser');
 
@@ -76,6 +77,7 @@ export function reportError(
 
 /** An Error rebuilt from the detail a worker sent back, so its stack shows where it failed. */
 export function errorFromDetail(detail: ErrorDetail): Error {
+  adoptDebugIds(detail.debugIds);
   const error = new Error(detail.message);
   error.name = detail.name;
   if (detail.stack !== undefined) error.stack = detail.stack;

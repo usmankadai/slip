@@ -7,6 +7,7 @@
 import { errorDetail } from '@slip/engine';
 import { generatePair, writeXer, type Update } from '@slip/gen';
 import type { GenerateRequest, GenerateResponse } from './protocol.ts';
+import { withDebugIds } from './debugIds.ts';
 
 function toBlob(update: Update): Blob {
   const encoder = new TextEncoder();
@@ -29,7 +30,7 @@ self.onmessage = (event: MessageEvent<GenerateRequest>) => {
       generateMs: performance.now() - started,
     };
   } catch (error) {
-    const detail = errorDetail(error);
+    const detail = withDebugIds(errorDetail(error));
     response = {
       type: 'error',
       message: error instanceof Error ? error.message : 'Generation failed.',
