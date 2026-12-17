@@ -294,8 +294,8 @@ export type EngineErrorCode = 'not-loaded' | 'bad-request' | 'out-of-memory' | '
 export class EngineError extends Error {
   readonly code: EngineErrorCode;
 
-  constructor(code: EngineErrorCode, message: string) {
-    super(message);
+  constructor(code: EngineErrorCode, message: string, options?: { cause?: unknown }) {
+    super(message, options);
     this.name = 'EngineError';
     this.code = code;
   }
@@ -421,7 +421,10 @@ export class EngineSession {
           'There was not enough memory, or a date fell outside the range the engine can schedule.',
         );
       }
-      throw new EngineError('failed', 'The engine could not complete the request.');
+      // The cause goes back to the main thread for error reporting, which scrubs it.
+      throw new EngineError('failed', 'The engine could not complete the request.', {
+        cause: error,
+      });
     }
   }
 
