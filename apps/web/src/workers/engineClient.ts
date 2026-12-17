@@ -6,6 +6,7 @@
 import type { EngineRequest, EngineResult } from '@slip/engine';
 import { getTransferList, type ScheduleData } from '@slip/xer';
 import type { EngineMessage, EngineReply } from './engineProtocol.ts';
+import { errorFromDetail, errorFromWorkerEvent, reportError } from '../monitoring/report.ts';
 
 /** 'cancelled' and 'superseded' are normal: the caller asked for something newer. 'crashed' means the worker is gone. */
 export class EngineRequestError extends Error {
@@ -61,9 +62,15 @@ export class EngineClient {
       engineStats.lastType = waiting.type;
       engineStats.lastMs = performance.now() - waiting.sent;
       if (reply.ok) waiting.resolve(reply.result);
-      else waiting.reject(new EngineRequestError(reply.code, reply.message));
+      else {
+        if (reply.detail) {
+          reportError(errorFromDetail(reply.detail), 'engine-worker', { request: waiting.type });
+        }
+        waiting.reject(new EngineRequestError(reply.code, reply.message));
+      }
     };
-    worker.onerror = () => {
+    worker.onerror = (event) => {
+      reportError(errorFromWorkerEvent(event), 'engine-worker');
       this.failAll('crashed', 'The engine stopped unexpectedly.');
       this.onCrash?.();
     };

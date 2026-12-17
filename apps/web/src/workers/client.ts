@@ -1,6 +1,7 @@
 /** Promise wrappers around the import and generate workers. One worker per job; it is terminated when done. */
 import type { Expected, GenOptions } from '@slip/gen';
 import type { ScheduleData } from '@slip/xer';
+import { errorFromDetail, errorFromWorkerEvent, reportError } from '../monitoring/report.ts';
 import type {
   GenerateRequest,
   GenerateResponse,
@@ -52,11 +53,13 @@ export function importSchedule(
         resolve(message);
       } else {
         finish();
+        if (message.detail) reportError(errorFromDetail(message.detail), 'parse-worker');
         reject(new ImportError(message.code, message.message));
       }
     };
-    worker.onerror = () => {
+    worker.onerror = (event) => {
       finish();
+      reportError(errorFromWorkerEvent(event), 'parse-worker');
       reject(new ImportError('failed', 'The import worker stopped unexpectedly.'));
     };
     worker.postMessage({
@@ -80,10 +83,14 @@ export function generateSchedules(options: GenOptions): Promise<GeneratedPair> {
     worker.onmessage = (event: MessageEvent<GenerateResponse>) => {
       worker.terminate();
       if (event.data.type === 'done') resolve(event.data);
-      else reject(new Error(event.data.message));
+      else {
+        if (event.data.detail) reportError(errorFromDetail(event.data.detail), 'generate-worker');
+        reject(new Error(event.data.message));
+      }
     };
-    worker.onerror = () => {
+    worker.onerror = (event) => {
       worker.terminate();
+      reportError(errorFromWorkerEvent(event), 'generate-worker');
       reject(new Error('The generate worker stopped unexpectedly.'));
     };
     worker.postMessage({ type: 'generate', options } satisfies GenerateRequest);

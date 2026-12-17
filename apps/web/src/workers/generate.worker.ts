@@ -4,6 +4,7 @@
  * import worker then reads them like any dropped file, so this path
  * exercises the real parser.
  */
+import { errorDetail } from '@slip/engine';
 import { generatePair, writeXer, type Update } from '@slip/gen';
 import type { GenerateRequest, GenerateResponse } from './protocol.ts';
 
@@ -28,9 +29,11 @@ self.onmessage = (event: MessageEvent<GenerateRequest>) => {
       generateMs: performance.now() - started,
     };
   } catch (error) {
+    const detail = errorDetail(error);
     response = {
       type: 'error',
       message: error instanceof Error ? error.message : 'Generation failed.',
+      ...(detail === undefined ? {} : { detail }),
     };
   }
   self.postMessage(response);

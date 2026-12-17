@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@sentry/browser": "11.23.0",
     "@slip/agent": "workspace:*",
     "@slip/engine": "workspace:*",
     "@slip/gen": "workspace:*",
